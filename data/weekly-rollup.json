@@ -1,67 +1,59 @@
 {
-"generated_at": "2026-11-29T00:40:03.222867Z",
+"generated_at": "2026-11-30T00:40:23.641708Z",
 "window_days": 7,
-"total_items": 1002,
+"total_items": 977,
 "daily_counts": {
-"2026-11-22": 60,
 "2026-11-23": 67,
 "2026-11-24": 171,
 "2026-11-25": 193,
 "2026-11-26": 167,
 "2026-11-27": 172,
 "2026-11-28": 147,
-"2026-11-29": 25
+"2026-11-29": 25,
+"2026-11-30": 35
 },
 "source_counts": {
-"amz123": 265,
-"retailtimes_uk": 117,
+"amz123": 241,
+"retailtimes_uk": 114,
 "ennews": 111,
-"wearesellers": 96,
+"wearesellers": 92,
 "cifnews": 66,
-"pymnts_us": 59,
+"pymnts_us": 63,
 "hmrc_uk": 59,
 "insideretail_au": 39,
-"smartcompany_au": 34,
+"smartcompany_au": 36,
 "channelx": 23,
 "tamebay": 23,
 "amzdh": 18,
 "retailbiz_au": 17,
 "ecommercemag_fr": 13,
 "jdn_fr": 12,
-"amalert": 10,
+"amalert": 11,
 "amazon_newsroom": 10,
 "internetretailing_au": 10,
-"modernretail_us": 9,
+"modernretail_us": 8,
 "ecommercenews": 6,
 "ecommercenews_nl": 2,
 "gs_amazon": 2,
 "amazon_seller_blog": 1
 },
 "label_counts": {
-"not_cross": 623,
-"fee_logistics": 29,
-"policy_update": 38,
-"seller_action": 65,
-"general": 138,
-"listing_product": 34,
-"tiktok": 14,
+"advertising": 33,
+"not_cross": 600,
+"general": 140,
+"listing_product": 32,
+"policy_update": 35,
+"seller_action": 64,
 "walmart": 8,
-"advertising": 31,
+"fee_logistics": 29,
 "temu": 3,
-"platform_trend": 16,
+"platform_trend": 17,
+"tiktok": 13,
 "compliance_deadline": 2,
 "domestic_ecommerce_noise": 1
 },
-"uk_related_count": 220,
+"uk_related_count": 217,
 "top_signals": [
-{
-"title": "亚马逊企业购英国上线采购返点，自有品牌最高返4%",
-"url": "https://www.amz123.com/kx/UEVaWzD7",
-"site_id": "amz123",
-"score": 1.0,
-"label": "listing_product",
-"time": "2026-11-22T00:40:43.881959Z"
-},
 {
 "title": "欧盟零毁林法规强制合规临近，亚马逊催收溯源资料",
 "url": "https://www.amz123.com/kx/w3vwmcNB",
@@ -93,6 +85,14 @@
 "score": 0.93,
 "label": "fee_logistics",
 "time": "2026-11-26T00:41:07.503965Z"
+},
+{
+"title": "Wayfair FBA多渠道配送模式全解析丨Wayfair平台政策⑦",
+"url": "https://www.cifnews.com/article/190288",
+"site_id": "cifnews",
+"score": 0.88,
+"label": "policy_update",
+"time": "2026-11-24T00:40:27.844580Z"
 }
 ]
 }
