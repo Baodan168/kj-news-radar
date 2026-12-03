@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-02T00:40:30.283665Z",
+"generated_at": "2026-12-03T00:40:08.332940Z",
 "window_days": 7,
-"total_items": 895,
+"total_items": 1071,
 "daily_counts": {
 "2026-11-26": 167,
 "2026-11-27": 172,
@@ -9,48 +9,49 @@
 "2026-11-29": 25,
 "2026-11-30": 35,
 "2026-12-01": 175,
-"2026-12-02": 174
+"2026-12-02": 174,
+"2026-12-03": 176
 },
 "source_counts": {
-"amz123": 201,
-"retailtimes_uk": 112,
-"ennews": 110,
-"wearesellers": 76,
-"hmrc_uk": 64,
-"pymnts_us": 56,
-"cifnews": 52,
-"insideretail_au": 43,
-"smartcompany_au": 38,
-"channelx": 19,
-"tamebay": 19,
-"retailbiz_au": 17,
-"amazon_newsroom": 16,
-"ecommercemag_fr": 16,
-"amalert": 13,
+"amz123": 234,
+"retailtimes_uk": 137,
+"ennews": 133,
+"wearesellers": 88,
+"hmrc_uk": 79,
+"pymnts_us": 66,
+"cifnews": 59,
+"insideretail_au": 50,
+"smartcompany_au": 44,
+"amalert": 22,
+"amazon_newsroom": 21,
+"channelx": 21,
+"tamebay": 21,
+"ecommercemag_fr": 20,
+"retailbiz_au": 20,
+"amzdh": 20,
 "internetretailing_au": 10,
-"amzdh": 10,
-"modernretail_us": 7,
+"modernretail_us": 9,
 "jdn_fr": 6,
-"ecommercenews": 5,
+"ecommercenews": 6,
 "gs_amazon": 3,
 "ecommercenews_nl": 2
 },
 "label_counts": {
-"not_cross": 548,
-"general": 126,
-"policy_update": 36,
-"fee_logistics": 19,
-"tiktok": 22,
+"not_cross": 664,
+"general": 152,
+"policy_update": 43,
+"fee_logistics": 21,
+"tiktok": 24,
 "compliance_deadline": 2,
-"seller_action": 57,
-"platform_trend": 16,
+"seller_action": 67,
+"platform_trend": 21,
 "domestic_ecommerce_noise": 1,
 "walmart": 9,
-"listing_product": 28,
-"temu": 4,
-"advertising": 27
+"listing_product": 31,
+"temu": 5,
+"advertising": 31
 },
-"uk_related_count": 217,
+"uk_related_count": 270,
 "top_signals": [
 {
 "title": "欧盟零毁林法规强制合规临近，亚马逊催收溯源资料",
@@ -77,20 +78,20 @@
 "time": "2026-12-02T00:40:30.283665Z"
 },
 {
+"title": "亚马逊欧洲FBM退款新规将于12月10日生效",
+"url": "https://www.amz123.com/kx/Y139Ss20",
+"site_id": "amz123",
+"score": 1.0,
+"label": "policy_update",
+"time": "2026-12-03T00:40:08.332940Z"
+},
+{
 "title": "亚马逊12月10日起调整FBM退货规则：拒收将丧失索赔资格",
 "url": "https://www.amz123.com/kx/kEefBhN9",
 "site_id": "amz123",
 "score": 0.97,
 "label": "policy_update",
 "time": "2026-11-28T00:40:32.904831Z"
-},
-{
-"title": "亚马逊斥资1250万欧元在卢森堡启用欧洲首个IT物流中心",
-"url": "https://www.amz123.com/kx/YvYMgVdk",
-"site_id": "amz123",
-"score": 0.93,
-"label": "fee_logistics",
-"time": "2026-11-26T00:41:07.503965Z"
 }
 ]
 }
