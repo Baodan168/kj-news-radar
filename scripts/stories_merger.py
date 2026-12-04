@@ -31,7 +31,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-__all__ = ["merge_stories", "rank_hot_topics", "title_similarity"]
+__all__ = ["merge_stories", "rank_hot_topics", "title_similarity", "classify_stories"]
 
 # CJK 统一表意文字(含扩展A) + 假名 + 谚文, 覆盖中日韩标题
 _CJK_RUN_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]+")
@@ -438,3 +438,56 @@ if __name__ == "__main__":
     assert all(o == n for o, n in zip(originals, stories)), "rank_hot_topics 不应修改入参"
 
     print("ALL TESTS PASSED")
+
+# ---------- 台账复现判定 (2026-12-04 全面升级) ----------
+# 对照 2026 新闻雷达共识: "是否同一事件"是推理问题; 跨日重复报道用 30 天
+# 台账识别 new/update/repeat, 老闻重炒(repeat)不再占据精选版面。
+# 纯标准库; registry 持久化由调用方(update_crossborder.py)负责。
+
+def classify_stories(
+    stories: list[dict[str, Any]],
+    registry: dict[str, Any],
+    similarity_threshold: float = 0.35,
+    evolve_threshold: float = 0.60,
+    window_days: int = 30,
+) -> list[dict[str, Any]]:
+    """用 30 天台账给每个故事打 new/update/repeat 标签, 并回写台账。
+
+    registry 结构: {key: {"titles": [...≤3条样本], "first": "YYYY-MM-DD",
+                          "last": "YYYY-MM-DD", "count": n}}
+    判定: 与台账样本最大 Jaccard >= 0.35 视为同一事件;
+          相似度 < 0.60 (标题明显演进) => update, 否则 repeat。
+    返回 stories(原对象就地加 status/prev_count 字段)。"""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entries = list(registry.items())
+    for st in stories:
+        toks = _tokenize(st.get("primary_title") or "")
+        best_key, best_sim = None, 0.0
+        if toks:
+            for key, ent in entries:
+                sim = max((title_similarity(st.get("primary_title") or "", t)
+                           for t in ent.get("titles", [])), default=0.0)
+                if sim > best_sim:
+                    best_key, best_sim = key, sim
+        if best_sim >= similarity_threshold and best_key:
+            st["status"] = "update" if best_sim < evolve_threshold else "repeat"
+            st["repeat_of"] = best_key
+            ent = registry[best_key]
+            st["prev_count"] = ent.get("count", 1)
+            ent["count"] = ent.get("count", 1) + 1
+            ent["last"] = today
+            titles = ent.setdefault("titles", [])
+            if st.get("primary_title") and st["primary_title"] not in titles:
+                titles.append(st["primary_title"])
+                del titles[:-3]
+        else:
+            st["status"] = "new"
+            key = hashlib.sha1((st.get("primary_title") or "").encode("utf-8")).hexdigest()[:12]
+            registry[key] = {"titles": [st.get("primary_title") or ""],
+                             "first": today, "last": today, "count": 1}
+            st["repeat_of"] = key
+    # 修剪: last 超过窗口的台账条目删除
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=window_days)).strftime("%Y-%m-%d")
+    for key in [k for k, v in registry.items() if v.get("last", "") < cutoff]:
+        del registry[key]
+    return stories
