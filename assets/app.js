@@ -955,6 +955,9 @@ function pickCrossItems(items, maxPicks = 10) {
     const url = it.url || "";
     if (!url.startsWith("http")) continue;
 
+    // 2026-12-04 台账降噪: repeat=30天内已报过的老闻重炒, 不进精选(信号流仍可见)
+    if (it.story_status === "repeat") continue;
+
     // 影响维度过滤
     if (state.impactFilter && it.cross_label !== state.impactFilter) continue;
 
@@ -1052,6 +1055,8 @@ function renderCrossPicks() {
             ${sourceHits}
           </div>
           <div class="pick-row-title">${esc(pick.title_zh || pick.title)}</div>
+          ${pick.story_status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
+          ${(() => { const e = state.enrichMap && state.enrichMap[pick.url]; return e ? `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>` : ""; })()}
         </div>
       </a>`;
   });
@@ -1269,7 +1274,7 @@ async function init() {
     }
 
     // 并行加载 AI 数据、来源状态、政策日历
-    const [aiRes, statusRes, policyRes] = await Promise.allSettled([
+    const [aiRes, statusRes, policyRes, enrichRes] = await Promise.allSettled([
       fetch("data/latest-24h.json").then(r => {
         if (!r.ok) throw new Error(`AI data HTTP ${r.status}`);
         return r.json();
@@ -1282,7 +1287,14 @@ async function init() {
         if (!r.ok) throw new Error(`Policy calendar HTTP ${r.status}`);
         return r.json();
       }),
+      // 2026-12-04 情报增强层(LLM每日生成,失败/缺文件静默——主流程不依赖)
+      fetch("data/stories-enriched.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
     ]);
+
+    // 2026-12-04 情报增强层: {items:[{url,tier,sites,topic,action}]} → url 索引
+    if (enrichRes.status === "fulfilled" && enrichRes.value && Array.isArray(enrichRes.value.items)) {
+      state.enrichMap = Object.fromEntries(enrichRes.value.items.map(x => [x.url, x]));
+    }
 
     // 处理 AI 数据
     if (aiRes.status === "fulfilled" && aiRes.value) {
