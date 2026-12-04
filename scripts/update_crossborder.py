@@ -1956,6 +1956,30 @@ def main() -> int:
     try:
         # 1) 故事合并：同一事件多源报道合并为故事线（借鉴 aihot stories）
         stories = merge_stories(items_all_enriched)
+        from stories_merger import classify_stories
+        # 2026-12-04 台账复现判定: 30天窗口 new/update/repeat (老闻重炒不再占精选)
+        imp_reg: dict[str, Any] = {}
+        try:
+            import json as _json, os as _os
+            _reg_path = _os.environ.get("KJ_REGISTRY_PATH") or str(
+                Path.home() / ".hermes" / "state" / "kj_story_registry.json")
+            if _os.path.exists(_reg_path):
+                imp_reg = _json.loads(open(_reg_path, encoding="utf-8").read())
+            stories = classify_stories(stories, imp_reg)
+            pathlib.Path(_reg_path).parent.mkdir(parents=True, exist_ok=True)
+            open(_reg_path, "w", encoding="utf-8").write(
+                _json.dumps(imp_reg, ensure_ascii=False))
+            _new = sum(1 for s2 in stories if s2.get("status") == "new")
+            _rep = sum(1 for s2 in stories if s2.get("status") == "repeat")
+            _upd = sum(1 for s2 in stories if s2.get("status") == "update")
+            print(f"[INFO] 台账判定: new {_new} / update {_upd} / repeat {_rep} (台账 {len(imp_reg)} 条)")
+        except Exception as e:
+            print(f"[WARN] 台账判定失败(不影响主数据): {e}")
+        # 台账标签回注条目: items 与 items_all_enriched 是同一对象引用,
+        # latest-24h 重写在后面(模式5), 前端据此降噪
+        for _st in stories:
+            for _it in _st.get('items', []):
+                _it['story_status'] = _st.get('status', 'new')
         stories_payload = {
             "generated_at": iso(now),
             "total_stories": len(stories),
