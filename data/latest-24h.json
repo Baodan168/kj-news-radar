@@ -1,57 +1,69 @@
 {
-"generated_at": "2026-12-09T00:41:03.672208Z",
+"generated_at": "2026-12-10T00:40:35.150156Z",
 "window_hours": 24,
-"total_items": 31,
-"total_items_cross_raw": 70,
-"total_items_raw": 184,
-"total_items_all_mode": 176,
+"total_items": 50,
+"total_items_cross_raw": 137,
+"total_items_raw": 372,
+"total_items_all_mode": 358,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3050,
+"archive_total": 3238,
 "site_count": 31,
-"source_count": 16,
+"source_count": 18,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
+"count": 8,
+"raw_count": 77
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
 "count": 7,
-"raw_count": 37
+"raw_count": 15
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"count": 7,
+"raw_count": 33
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 5,
-"raw_count": 10
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 4,
-"raw_count": 16
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"count": 3,
-"raw_count": 6
+"raw_count": 22
 },
 {
 "site_id": "amzdh",
 "site_name": "AMZDH",
+"count": 4,
+"raw_count": 18
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"count": 4,
+"raw_count": 45
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
+"count": 3,
+"raw_count": 14
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "count": 2,
-"raw_count": 8
+"raw_count": 15
 },
 {
 "site_id": "insideretail_au",
 "site_name": "Inside Retail AU",
 "count": 2,
-"raw_count": 10
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"count": 2,
-"raw_count": 22
+"raw_count": 18
 },
 {
 "site_id": "amazon_newsroom",
@@ -60,34 +72,40 @@
 "raw_count": 2
 },
 {
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
+"site_id": "channelx",
+"site_name": "ChannelX",
 "count": 1,
-"raw_count": 7
+"raw_count": 14
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"count": 1,
+"raw_count": 5
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"count": 1,
+"raw_count": 8
 },
 {
 "site_id": "pymnts_us",
 "site_name": "PYMNTS",
 "count": 1,
-"raw_count": 10
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"count": 1,
-"raw_count": 8
+"raw_count": 20
 },
 {
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "count": 1,
-"raw_count": 25
+"raw_count": 50
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
-"count": 0,
-"raw_count": 8
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"count": 1,
+"raw_count": 1
 },
 {
 "site_id": "ecommercenews",
@@ -105,28 +123,757 @@
 "site_id": "jdn_fr",
 "site_name": "JDN Retail",
 "count": 0,
-"raw_count": 1
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"count": 0,
-"raw_count": 3
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"count": 0,
-"raw_count": 4
+"raw_count": 6
 },
 {
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "count": 0,
-"raw_count": 2
+"raw_count": 3
+},
+{
+"site_id": "sp_api",
+"site_name": "SP-API Changelog",
+"count": 0,
+"raw_count": 1
 }
 ],
 "items": [
+{
+"id": "7de9e0847ed1bcb014ad49d1427c92e33400956f",
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "英国站收到法国库存VAT通知，法国站未运营但FBA有3件库存(库龄 456 天)，移除后还需要法国 VAT 吗",
+"url": "https://www.wearesellers.com/question/127293",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 1.0,
+"cross_label": "policy_update",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"fba",
+"vat",
+"库存"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_market_scores": {
+"uk": 0.35,
+"eu": 0.3
+},
+"cross_platforms": [
+"fba"
+],
+"cross_sites": [
+"uk",
+"eu"
+],
+"title_zh": "英国站收到法国库存VAT通知，法国站未运营但FBA有3件库存(库龄 456 天)，移除后还需要法国 VAT 吗"
+},
+{
+"id": "3e9e01af0df64dd62008687300a15140606b6314",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊欧洲站2027年费用调整：促销费改为月度结算",
+"url": "https://www.amz123.com/kx/0XJiG48J",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.97,
+"cross_label": "fee_logistics",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {
+"eu": 0.38
+},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [
+"eu"
+],
+"title_zh": "亚马逊欧洲站2027年费用调整：促销费改为月度结算"
+},
+{
+"id": "61d166771b9b88982ac60fe6d20b2a9412d3a04c",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊两起合规卖家视频认证遭误判",
+"url": "https://www.amz123.com/kx/joS6xikU",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.97,
+"cross_label": "policy_update",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家",
+"合规"
+],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊两起合规卖家视频认证遭误判"
+},
+{
+"id": "787d0e3b9d3a26447c3210e37fb518aa60589d87",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊升级合规验证功能 卖家可同时向多家机构询价 报告验证费用上限200美元",
+"url": "https://www.amz123.com/kx/hXSrzzN0",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.97,
+"cross_label": "policy_update",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家",
+"合规"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊升级合规验证功能 卖家可同时向多家机构询价 报告验证费用上限200美元"
+},
+{
+"id": "e7ee6be1684d39fcb4d6353c0e348813ffe6242d",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊欧洲站2027年费用调整：部分家居佣金降至8%",
+"url": "https://www.amz123.com/kx/3TfrQIht",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.97,
+"cross_label": "fee_logistics",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {
+"eu": 0.38
+},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [
+"eu"
+],
+"title_zh": "亚马逊欧洲站2027年费用调整：部分家居佣金降至8%"
+},
+{
+"id": "61f546e4b9e27eb7d9d63e177e752c5525822b4a",
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "亚马逊德国站仅开站未填欧代，收到 GPSR 欧盟负责人通知：是否必须办理？",
+"url": "https://www.wearesellers.com/question/127295",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.96,
+"cross_label": "policy_update",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"gpsr",
+"亚马逊"
+],
+"cross_why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
+"cross_market_scores": {
+"eu": 0.3
+},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [
+"eu"
+],
+"title_zh": "亚马逊德国站仅开站未填欧代，收到 GPSR 欧盟负责人通知：是否必须办理？"
+},
+{
+"id": "b7318030610dffc6820d0280731339452d3157e4",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊、eBay、Etsy发布TOP100卖家榜单",
+"url": "https://www.amz123.com/kx/MbyZs83i",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.93,
+"cross_label": "seller_action",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"ebay",
+"etsy",
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_why": "卖家运营相关信号",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊",
+"etsy",
+"ebay"
+],
+"cross_sites": [],
+"title_zh": "亚马逊、eBay、Etsy发布TOP100卖家榜单"
+},
+{
+"id": "ef34f03854fbcb8594b0d9b5aa60b30a265386e7",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊物流2027年1月5日起涨价 基础费率平均上调6.1%",
+"url": "https://www.amz123.com/kx/xGMga5zQ",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.93,
+"cross_label": "fee_logistics",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊",
+"物流"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊物流2027年1月5日起涨价 基础费率平均上调6.1%"
+},
+{
+"id": "bac0f48b48e2cedc5201bf75ebb1bdad1657f696",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊在奥斯汀测试四足配送机器人，可爬楼梯完成末端配送",
+"url": "https://www.amz123.com/kx/CABwNAG3",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.81,
+"cross_label": "fee_logistics",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊"
+],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊在奥斯汀测试四足配送机器人，可爬楼梯完成末端配送"
+},
+{
+"id": "07e249ef6609155a8f528fc90a0515f66d391bd3",
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "MyLevis+12套提示词，跑通亚马逊选品-Listing-广告搭建全流程（附使用教程和Skill文件）",
+"url": "https://www.wearesellers.com/question/124280",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.79,
+"cross_label": "advertising",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊",
+"listing",
+"选品"
+],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "MyLevis+12套提示词，跑通亚马逊选品-Listing-广告搭建全流程（附使用教程和Skill文件）"
+},
+{
+"id": "5d26eac6f0e2219b8441fae9bea39f9cbefd4278",
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "亚马逊广告到底有没有必要强冲首页？",
+"url": "https://www.cifnews.com/article/190591",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.76,
+"cross_label": "advertising",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊"
+],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊广告到底有没有必要强冲首页？"
+},
+{
+"id": "db7727718d0b3dbbac7bb70946cefe3d7b8a4e32",
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "趣味主题汽车贴纸维权！卖家小心店铺资金冻结！",
+"url": "https://www.cifnews.com/article/190585",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.76,
+"cross_label": "seller_action",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"卖家",
+"卖家",
+"店铺"
+],
+"cross_why": "账号安全类信号，涉及封号/申诉风险",
+"cross_market_scores": {},
+"cross_platforms": [],
+"cross_sites": [],
+"title_zh": "趣味主题汽车贴纸维权！卖家小心店铺资金冻结！"
+},
+{
+"id": "6df50c384ea8cfc9b0b7cca0e094696557a0e5c6",
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "美国尾程快递集体涨价！跨境卖家明年成本又要涨了",
+"url": "https://www.amzdh.com/kjtt/10748.html",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.7,
+"cross_label": "seller_action",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"卖家",
+"跨境",
+"卖家",
+"快递"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_platforms": [],
+"cross_sites": [
+"us"
+],
+"title_zh": "美国尾程快递集体涨价！跨境卖家明年成本又要涨了"
+},
+{
+"id": "1249f48daa4bab61e65049ea104d1b19c9092f0d",
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "亚马逊卖家注意！2026 Q3中国税务报告升级，新增订单明细，比对预警来了",
+"url": "https://www.amzdh.com/kjtt/10747.html",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.7,
+"cross_label": "platform_trend",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "亚马逊卖家注意！2026 Q3中国税务报告升级，新增订单明细，比对预警来了"
+},
+{
+"id": "bdcd75fc2a938aba2ac535a33990a311747675cf",
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "个护出海新通路：CCEE雨果跨境展与PCE上海国际个人护理博览会达成战略合作",
+"url": "https://www.cifnews.com/article/190582",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.64,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"跨境"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {},
+"cross_platforms": [],
+"cross_sites": [],
+"title_zh": "个护出海新通路：CCEE雨果跨境展与PCE上海国际个人护理博览会达成战略合作"
+},
+{
+"id": "b750d61f073abefa5a907a971ddbc6c9ec7c547f",
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "别再用Excel死磕成本了！七款开源亚马逊AI技能，帮你把账算清楚",
+"url": "https://www.cifnews.com/article/190593",
+"published_at": null,
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.61,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"亚马逊"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {},
+"cross_platforms": [
+"亚马逊"
+],
+"cross_sites": [],
+"title_zh": "别再用Excel死磕成本了！七款开源亚马逊AI技能，帮你把账算清楚"
+},
+{
+"id": "23e3061d4c7a62820f637a04f074949e90c34dbd",
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "Avito开放批发交易免额外佣金，卖家可设阶梯价",
+"url": "https://www.ennews.com/news-150622.html",
+"published_at": "2026-12-09T17:33:24Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.76,
+"cross_label": "seller_action",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"卖家",
+"卖家",
+"批发"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_market_scores": {},
+"cross_platforms": [],
+"cross_sites": [],
+"title_zh": "Avito开放批发交易免额外佣金，卖家可设阶梯价"
+},
+{
+"id": "0f316a4410866971e19ae552fa99b7e731f1ffac",
+"site_id": "tamebay",
+"site_name": "TameBay",
+"source": "UK卖家资讯",
+"title": "Why your HMRC Self Assessment Statement due 31st Jan 2027 is misleading",
+"url": "https://channelx.world/2026/12/why-your-hmrc-self-assessment-statement-due-31st-jan-2027-is-misleading",
+"published_at": "2026-12-09T17:03:05Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"hmrc"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"uk": 0.35
+},
+"cross_platforms": [
+"ebay"
+],
+"cross_sites": [
+"uk"
+],
+"title_zh": "为什么您应于2027年1月31日提交的HMRC自行评估报表具有误导性"
+},
+{
+"id": "f012d2d380570b4f660c5c9a5037f4e8ffd96818",
+"site_id": "channelx",
+"site_name": "ChannelX",
+"source": "平台新闻",
+"title": "Claude blocked from Amazon Seller Central in browser (API still works)",
+"url": "https://channelx.world/2026/12/claude-blocked-from-amazon-seller-central-in-browser-api-still-works",
+"published_at": "2026-12-09T14:49:25Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.9,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"amazon",
+"seller"
+],
+"cross_why": "亚马逊官方后台更新，留意后台通知",
+"cross_market_scores": {},
+"cross_platforms": [
+"amazon"
+],
+"cross_sites": [],
+"title_zh": "Claude 在浏览器中被阻止访问亚马逊卖家中心（API 仍可正常使用）"
+},
+{
+"id": "84b437205e345600c2523687ae9c5cf6aba272bc",
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "UK Trade Tariff: duty suspensions and autonomous tariff quotas",
+"url": "https://www.gov.uk/guidance/duty-suspensions-and-tariff-quotas",
+"published_at": "2026-12-09T11:00:05Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_platforms": [],
+"cross_sites": [
+"uk"
+],
+"title_zh": "英国贸易关税：关税暂停和自主关税配额"
+},
+{
+"id": "5f27d5de6c612072e461145fc9e9da26c5f07378",
+"site_id": "tamebay",
+"site_name": "TameBay",
+"source": "UK卖家资讯",
+"title": "Royal Mail commits to hiring 20,000 young people by 2030",
+"url": "https://channelx.world/2026/12/royal-mail-commits-to-hiring-20000-young-people-by-2030",
+"published_at": "2026-12-09T09:44:14Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"royal mail"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"uk": 0.35
+},
+"cross_platforms": [
+"ebay"
+],
+"cross_sites": [
+"uk"
+],
+"title_zh": "英国皇家邮政承诺到2030年招聘2万名年轻人"
+},
+{
+"id": "12d198941266af7c91ac6e36695e5a2f3f0a9124",
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "跨境大卖被追缴超2600万元税款及滞纳金",
+"url": "https://www.ennews.com/article-32075-1.html",
+"published_at": "2026-12-09T09:35:24Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.64,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"跨境"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_market_scores": {},
+"cross_platforms": [],
+"cross_sites": [],
+"title_zh": "跨境大卖被追缴超2600万元税款及滞纳金"
+},
+{
+"id": "ecbf6932f36f7782618155cec018ad358c7db03b",
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Research: MTD for Income Tax Baseline Survey (£50,000+)",
+"url": "https://www.gov.uk/government/publications/mtd-for-income-tax-baseline-survey-50000",
+"published_at": "2026-12-09T09:30:00Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"tax"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_platforms": [],
+"cross_sites": [
+"uk"
+],
+"title_zh": "研究：所得税 MTD 基线调查（50,000 英镑以上）"
+},
+{
+"id": "ecfe96f401a7f167d726d85c1b232adec90e8556",
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Research: MTD for Income Tax Baseline Survey (£30,000 to £50,000)",
+"url": "https://www.gov.uk/government/publications/mtd-for-income-tax-baseline-survey-30000-to-50000",
+"published_at": "2026-12-09T09:30:00Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"tax"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_platforms": [],
+"cross_sites": [
+"uk"
+],
+"title_zh": "研究：所得税MTD基线调查（30,000英镑至50,000英镑）"
+},
+{
+"id": "cede4509bbc345931870be7129b1797503c33508",
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"source": "法国电商",
+"title": "Amazon inaugure son centre d’Eure-et-Loir : 1 000 emplois prévus",
+"url": "https://www.ecommercemag.fr/logistique-1222/amazon-inaugure-son-centre-deure-et-loir-1-000-emplois-prevus-61720",
+"published_at": "2026-12-09T08:00:50Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.61,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"amazon"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"eu": 0.35
+},
+"cross_platforms": [
+"amazon"
+],
+"cross_sites": [
+"eu"
+],
+"title_zh": "亚马逊在厄尔-卢瓦尔省开设物流中心：预计将创造 1000 个就业岗位"
+},
+{
+"id": "e401a1ab749897e11e647bb8e7767b97bdb6c5a6",
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"source": "澳洲零售",
+"title": "Australia Post data breach exposes details of five million customers",
+"url": "https://www.retailbiz.com.au/latest-news/australia-post-data-breach-exposes-details-of-five-million-customers",
+"published_at": "2026-12-09T03:01:40Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"australia post"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"au": 0.32
+},
+"cross_platforms": [],
+"cross_sites": [
+"au"
+],
+"title_zh": "澳大利亚邮政数据泄露事件暴露了500万客户的详细信息"
+},
+{
+"id": "e7bb1400cc885b36e5b0a8907aff2de1a3bfcc4f",
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "Small retailers seek answers from Australia Post over customer data breach",
+"url": "https://www.smartcompany.com.au/retail/small-retailers-seek-answers-australia-post-customer-data-breach",
+"published_at": "2026-12-09T00:58:31Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.6,
+"cross_label": "general",
+"cross_relevance_reason": "matched_ecommerce_signal",
+"cross_signals": [
+"australia post"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"au": 0.35
+},
+"cross_platforms": [],
+"cross_sites": [
+"au"
+],
+"title_zh": "小型零售商就客户数据泄露事件向澳大利亚邮政寻求答案"
+},
 {
 "id": "44c7ef95e01067792ee57f9e8c94d0329a65d0b5",
 "site_id": "amz123",
@@ -137,6 +884,9 @@
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"us"
+],
 "cross_is_related": true,
 "cross_score": 0.93,
 "cross_label": "fee_logistics",
@@ -152,9 +902,6 @@
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_sites": [
-"us"
-],
 "title_zh": "亚马逊美国站2027年2月起将取消仓储利用率附加费"
 },
 {
@@ -166,7 +913,8 @@
 "url": "https://www.cifnews.com/article/190572",
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.88,
 "cross_label": "seller_action",
@@ -181,7 +929,6 @@
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_sites": [],
 "title_zh": "一单省3美金，一夜倒扣30万！亚马逊启动佣金回溯，卖家该怎么做？"
 },
 {
@@ -194,6 +941,9 @@
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"eu"
+],
 "cross_is_related": true,
 "cross_score": 0.82,
 "cross_label": "listing_product",
@@ -210,35 +960,7 @@
 "cross_platforms": [
 "fbm"
 ],
-"cross_sites": [
-"eu"
-],
 "title_zh": "紧急预警｜欧洲 FBM 自动退款来了！退货丢件、拒收直接扣钱"
-},
-{
-"id": "af60f59d77d848b4f8f54b98a49aa523ab4c0209",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "2026跨境电商年度大会定档12月26日",
-"url": "https://www.amz123.com/kx/RuDGP84k",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.77,
-"cross_label": "seller_action",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"跨境",
-"跨境电商",
-"电商"
-],
-"cross_why": "卖家运营相关信号",
-"cross_market_scores": {},
-"cross_platforms": [],
-"cross_sites": [],
-"title_zh": "2026跨境电商年度大会定档12月26日"
 },
 {
 "id": "19b342b497c554bb0f5957f5a680d5b862e167ec",
@@ -250,6 +972,7 @@
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.75,
 "cross_label": "listing_product",
@@ -263,7 +986,6 @@
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_sites": [],
 "title_zh": "一个链接看明白：亚马逊AI 怎么看你的 Listing"
 },
 {
@@ -276,6 +998,7 @@
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.75,
 "cross_label": "listing_product",
@@ -289,61 +1012,7 @@
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_sites": [],
 "title_zh": "做了5年亚马逊的打工人，想做自己的副业单干，只有几万块， 选品应该从什么方向使劲？"
-},
-{
-"id": "458b5af97a1378bb114ca935c332f1de7892d7ae",
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "# Amazon运营案例分析 # 美国站猫抓板怎么重新推起来？9月广告转化健康、ACOS可控，但10月同预算下曝光、CTR、CVR同步下滑且ACOS走高，尝试否定词、优惠券、改主图、优化文案仍推不动……",
-"url": "https://www.wearesellers.com/question/127254",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.72,
-"cross_label": "advertising",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"amazon",
-"acos"
-],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_market_scores": {
-"us": 0.28
-},
-"cross_platforms": [
-"amazon"
-],
-"cross_sites": [
-"us"
-],
-"title_zh": "# Amazon运营案例分析 # 美国站猫抓板怎么重新推起来？9月广告转化健康、ACOS可控，但10月同预算下曝光、CTR、CVR同步下滑且ACOS走高，尝试否定词、优惠券、改主图、优化文案仍推不动……"
-},
-{
-"id": "be333af97fa4abfafea0631856a7cc076eade8e1",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "越南拟引导数字广告收入回流本土，跨境平台占据七成份额",
-"url": "https://www.amz123.com/kx/dVBVeuuJ",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.69,
-"cross_label": "advertising",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"跨境"
-],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_market_scores": {},
-"cross_platforms": [],
-"cross_sites": [],
-"title_zh": "越南拟引导数字广告收入回流本土，跨境平台占据七成份额"
 },
 {
 "id": "3fe607c5be0c700213fdd9b912d33d2a5b590d53",
@@ -354,7 +1023,8 @@
 "url": "https://www.cifnews.com/article/190574",
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.68,
 "cross_label": "seller_action",
@@ -367,135 +1037,7 @@
 "cross_why": "卖家运营相关信号",
 "cross_market_scores": {},
 "cross_platforms": [],
-"cross_sites": [],
 "title_zh": "头部卖家不到5%部署了这项能力，AI流量订单却已涨了5.5倍"
-},
-{
-"id": "aa88c241c002ff856b45ae896fe0deba56f66159",
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "亚马逊法人身份证明年8月到期，是趁现在产品销售淡季现在更换 还是等明年消费法案没过再去更换？",
-"url": "https://www.wearesellers.com/question/127245",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.64,
-"cross_label": "listing_product",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"亚马逊"
-],
-"cross_why": "产品/listing 相关变化，关注运营调整",
-"cross_market_scores": {},
-"cross_platforms": [
-"亚马逊"
-],
-"cross_sites": [],
-"title_zh": "亚马逊法人身份证明年8月到期，是趁现在产品销售淡季现在更换 还是等明年消费法案没过再去更换？"
-},
-{
-"id": "d883bc02aac1068ab776cb1f1c628e43789e2914",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "Wildberries发放第三笔补偿款，覆盖逾27万受损卖家",
-"url": "https://www.amz123.com/kx/L6hI7e6o",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.6,
-"cross_label": "seller_action",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"wildberries",
-"卖家",
-"卖家"
-],
-"cross_why": "卖家运营相关信号",
-"cross_market_scores": {},
-"cross_platforms": [
-"wildberries"
-],
-"cross_sites": [],
-"title_zh": "Wildberries发放第三笔补偿款，覆盖逾27万受损卖家"
-},
-{
-"id": "f838094c929ffaa05055003872d105f70ce32e83",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "Wildberries新增哈尔滨银行收款通道，提现费率0.8%",
-"url": "https://www.amz123.com/kx/1RD6xn22",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.6,
-"cross_label": "general",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"wildberries"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_market_scores": {},
-"cross_platforms": [
-"wildberries"
-],
-"cross_sites": [],
-"title_zh": "Wildberries新增哈尔滨银行收款通道，提现费率0.8%"
-},
-{
-"id": "fd0fcdd9dcd16997d404f1c7450974c8882fe377",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美客多巴西物流中心增至72个 物流地产竞争持续升温",
-"url": "https://www.amz123.com/kx/8VFDPoSK",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.6,
-"cross_label": "fee_logistics",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"美客多",
-"物流"
-],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_market_scores": {},
-"cross_platforms": [
-"美客多"
-],
-"cross_sites": [],
-"title_zh": "美客多巴西物流中心增至72个 物流地产竞争持续升温"
-},
-{
-"id": "308a1f6bfa8419ad88eeb7c856e542ada1a4d836",
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "2025年全球邮政收入达4432亿欧元，包裹占比升至27%",
-"url": "https://www.amz123.com/kx/6PX2780w",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.6,
-"cross_label": "general",
-"cross_relevance_reason": "matched_ecommerce_signal",
-"cross_signals": [
-"包裹",
-"邮政"
-],
-"cross_why": "跨境电商行业动态",
-"cross_market_scores": {},
-"cross_platforms": [],
-"cross_sites": [],
-"title_zh": "2025年全球邮政收入达4432亿欧元，包裹占比升至27%"
 },
 {
 "id": "8628a8ac78362aa1c2e29402e59f2d390063ffbe",
@@ -506,7 +1048,8 @@
 "url": "https://www.cifnews.com/article/190575",
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "seller_action",
@@ -520,7 +1063,6 @@
 "cross_platforms": [
 "独立站"
 ],
-"cross_sites": [],
 "title_zh": "暴涨903%！安克靠AI，把独立站流量玩出新高度"
 },
 {
@@ -533,6 +1075,7 @@
 "published_at": null,
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "seller_action",
@@ -548,31 +1091,7 @@
 "cross_platforms": [
 "ozon"
 ],
-"cross_sites": [],
 "title_zh": "重要通知｜Ozon 跨境卖家后台正式切换为 Lotmi！别搞错入口"
-},
-{
-"id": "c1fa0db4765bdd242e81f7c82c65f41bca5e23a8",
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "写给跨境人的 AI Agent 快速入门指南（手把手教你 10 软妹币跑通第一个 Agent 任务，建议收藏）",
-"url": "https://www.wearesellers.com/question/127210",
-"published_at": null,
-"first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
-"cross_is_related": true,
-"cross_score": 0.6,
-"cross_label": "general",
-"cross_relevance_reason": "matched_cross_border_signal",
-"cross_signals": [
-"跨境"
-],
-"cross_why": "跨境电商行业动态",
-"cross_market_scores": {},
-"cross_platforms": [],
-"cross_sites": [],
-"title_zh": "写给跨境人的 AI Agent 快速入门指南（手把手教你 10 软妹币跑通第一个 Agent 任务，建议收藏）"
 },
 {
 "id": "24279429b1a13d0b11a83df71588d688497bd9ff",
@@ -583,7 +1102,10 @@
 "url": "https://insideretail.com.au/digital/australia-post-hack-exposes-data-of-5-million-customers-202612",
 "published_at": "2026-12-08T21:34:41Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [
+"au"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -596,9 +1118,6 @@
 "au": 0.4
 },
 "cross_platforms": [],
-"cross_sites": [
-"au"
-],
 "title_zh": "澳大利亚邮政遭遇黑客攻击，500万客户数据泄露"
 },
 {
@@ -610,7 +1129,10 @@
 "url": "https://www.smartcompany.com.au/business-advice/australia-post-data-breach-exposes-five-million-customers-details-as-christmas-approaches",
 "published_at": "2026-12-08T21:23:58Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [
+"au"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -623,9 +1145,6 @@
 "au": 0.35
 },
 "cross_platforms": [],
-"cross_sites": [
-"au"
-],
 "title_zh": "随着圣诞节的临近，澳大利亚邮政的数据泄露事件暴露了500万客户的个人信息。"
 },
 {
@@ -638,8 +1157,11 @@
 "published_at": "2026-12-08T20:41:47Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"us"
+],
 "cross_is_related": true,
-"cross_score": 0.64,
+"cross_score": 0.6,
 "cross_label": "general",
 "cross_relevance_reason": "matched_cross_border_signal",
 "cross_signals": [
@@ -651,9 +1173,6 @@
 },
 "cross_platforms": [
 "amazon"
-],
-"cross_sites": [
-"us"
 ],
 "title_zh": "亚马逊在奥斯汀部署机器人与派送员协同工作"
 },
@@ -667,6 +1186,7 @@
 "published_at": "2026-12-08T16:25:58Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "fee_logistics",
@@ -681,7 +1201,6 @@
 "cross_platforms": [
 "ozon"
 ],
-"cross_sites": [],
 "title_zh": "Ozon向加里宁格勒卖家开放全俄自提点配送"
 },
 {
@@ -694,6 +1213,9 @@
 "published_at": "2026-12-08T15:40:19Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -706,9 +1228,6 @@
 "uk": 0.45
 },
 "cross_platforms": [],
-"cross_sites": [
-"uk"
-],
 "title_zh": "HMRC有关洗钱监督的电子邮件更新、视频和网络研讨会"
 },
 {
@@ -720,9 +1239,10 @@
 "url": "https://www.aboutamazon.com/news/entertainment/kai-cenat-amazon-prime-video-twitch-wondery",
 "published_at": "2026-12-08T14:44:38Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
-"cross_score": 0.71,
+"cross_score": 0.66,
 "cross_label": "general",
 "cross_relevance_reason": "matched_cross_border_signal",
 "cross_signals": [
@@ -733,7 +1253,6 @@
 "cross_platforms": [
 "amazon"
 ],
-"cross_sites": [],
 "title_zh": "创作者Kai Cenat与亚马逊签署开创性多年合约"
 },
 {
@@ -746,8 +1265,11 @@
 "published_at": "2026-12-08T12:31:25Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
-"cross_score": 0.78,
+"cross_score": 0.73,
 "cross_label": "policy_update",
 "cross_relevance_reason": "matched_cross_border_signal",
 "cross_signals": [
@@ -759,9 +1281,6 @@
 "uk": 0.65
 },
 "cross_platforms": [],
-"cross_sites": [
-"uk"
-],
 "title_zh": "进项增值税"
 },
 {
@@ -774,6 +1293,9 @@
 "published_at": "2026-12-08T12:28:00Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -788,9 +1310,6 @@
 "cross_platforms": [
 "ebay"
 ],
-"cross_sites": [
-"uk"
-],
 "title_zh": "Evri公布英国十大最繁忙的包裹柜"
 },
 {
@@ -803,6 +1322,9 @@
 "published_at": "2026-12-08T12:07:31Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -815,9 +1337,6 @@
 "uk": 0.3
 },
 "cross_platforms": [],
-"cross_sites": [
-"uk"
-],
 "title_zh": "DPD将成为切尔滕纳姆赛马节有史以来的首个冠名赞助商"
 },
 {
@@ -830,6 +1349,9 @@
 "published_at": "2026-12-08T10:51:53Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
 "last_seen_at": "2026-12-09T00:41:03.672208Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -842,9 +1364,6 @@
 "uk": 0.45
 },
 "cross_platforms": [],
-"cross_sites": [
-"uk"
-],
 "title_zh": "如果您是自雇人士， HMRC的电子邮件更新、视频和网络研讨会"
 },
 {
@@ -856,9 +1375,10 @@
 "url": "https://www.aboutamazon.com/news/retail/amazon-same-day-grocery-delivery-expansion",
 "published_at": "2026-12-08T10:50:27Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
-"cross_score": 0.71,
+"cross_score": 0.66,
 "cross_label": "general",
 "cross_relevance_reason": "matched_cross_border_signal",
 "cross_signals": [
@@ -869,7 +1389,35 @@
 "cross_platforms": [
 "amazon"
 ],
-"cross_sites": [],
+"title_zh": "亚马逊当日生鲜杂货配送服务现已覆盖3000多个城镇，并新增购物和配送功能"
+},
+{
+"id": "aa4f8dbadd413b93d239ba96b9cea2fd998a86d3",
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
+"title": "Amazon Same-Day fresh grocery delivery now reaches 3,000+ cities and towns, adds new shopping and delivery features",
+"url": "https://amalert.co.uk/updates/amazon-same-day-fresh-grocery-delivery-now-reaches-3-000-cities-and-towns-adds-new-shopping-and-delivery-features-337fe9d7",
+"published_at": "2026-12-08T10:50:27Z",
+"first_seen_at": "2026-12-10T00:40:35.150156Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_is_related": true,
+"cross_score": 0.66,
+"cross_label": "general",
+"cross_relevance_reason": "matched_cross_border_signal",
+"cross_signals": [
+"amazon"
+],
+"cross_why": "跨境电商行业动态",
+"cross_market_scores": {
+"uk": 0.55
+},
+"cross_platforms": [
+"amazon"
+],
+"cross_sites": [
+"uk"
+],
 "title_zh": "亚马逊当日生鲜杂货配送服务现已覆盖3000多个城镇，并新增购物和配送功能"
 },
 {
@@ -881,9 +1429,10 @@
 "url": "https://www.ennews.com/article-32074-1.html",
 "published_at": "2026-12-08T10:34:23Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [],
 "cross_is_related": true,
-"cross_score": 0.61,
+"cross_score": 0.6,
 "cross_label": "general",
 "cross_relevance_reason": "matched_cross_border_signal",
 "cross_signals": [
@@ -894,7 +1443,6 @@
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_sites": [],
 "title_zh": "又出BUG？亚马逊订单大面积延迟"
 },
 {
@@ -906,7 +1454,10 @@
 "url": "https://www.gov.uk/guidance/help-and-support-for-self-assessment",
 "published_at": "2026-12-08T09:42:15Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [
+"uk"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "general",
@@ -919,9 +1470,6 @@
 "uk": 0.45
 },
 "cross_platforms": [],
-"cross_sites": [
-"uk"
-],
 "title_zh": "HMRC针对个人报税的电子邮件更新、视频和网络研讨会"
 },
 {
@@ -933,7 +1481,10 @@
 "url": "https://insideretail.com.au/business/typo-to-close-all-stores-and-e-commerce-site-in-the-uk-202612",
 "published_at": "2026-12-08T03:14:24Z",
 "first_seen_at": "2026-12-09T00:41:03.672208Z",
-"last_seen_at": "2026-12-09T00:41:03.672208Z",
+"last_seen_at": "2026-12-10T00:40:35.150156Z",
+"cross_sites": [
+"au"
+],
 "cross_is_related": true,
 "cross_score": 0.6,
 "cross_label": "seller_action",
@@ -946,9 +1497,6 @@
 "au": 0.45
 },
 "cross_platforms": [],
-"cross_sites": [
-"au"
-],
 "title_zh": "Typo 将关闭其在英国的所有门店和电子商务网站"
 }
 ],
@@ -973,25 +1521,25 @@
 "site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
-"item_count": 3
-},
-{
-"site_id": "amazon_ads",
-"site_name": "Amazon Ads Blog",
-"tier": 1,
-"ok": true,
-"item_count": 1
+"item_count": 2
 },
 {
 "site_id": "sp_api",
 "site_name": "SP-API Changelog",
 "tier": 1,
 "ok": true,
-"item_count": 0
+"item_count": 1
 },
 {
 "site_id": "amalert",
 "site_name": "Amalert UK",
+"tier": 1,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "amazon_ads",
+"site_name": "Amazon Ads Blog",
 "tier": 1,
 "ok": true,
 "item_count": 0
@@ -1011,18 +1559,18 @@
 "item_count": 30
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"tier": 2,
-"ok": true,
-"item_count": 25
-},
-{
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "tier": 2,
 "ok": true,
 "item_count": 25
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"tier": 2,
+"ok": true,
+"item_count": 24
 },
 {
 "site_id": "ecomengine",
@@ -1043,7 +1591,7 @@
 "site_name": "Inside Retail AU",
 "tier": 2,
 "ok": true,
-"item_count": 19
+"item_count": 18
 },
 {
 "site_id": "kjds365",
@@ -1062,6 +1610,13 @@
 {
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -1088,57 +1643,43 @@
 "item_count": 10
 },
 {
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 10
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"tier": 2,
-"ok": true,
-"item_count": 7
-},
-{
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
-"tier": 2,
-"ok": true,
-"item_count": 5
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"tier": 2,
-"ok": true,
-"item_count": 5
-},
-{
 "site_id": "retailbiz_au",
 "site_name": "RetailBiz AU",
 "tier": 2,
 "ok": true,
-"item_count": 4
-},
-{
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"tier": 2,
-"ok": true,
-"item_count": 2
+"item_count": 8
 },
 {
 "site_id": "jdn_fr",
 "site_name": "JDN Retail",
 "tier": 2,
 "ok": true,
-"item_count": 1
+"item_count": 6
 },
 {
-"site_id": "ecommercenews_nl",
-"site_name": "EcommerceNews NL",
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"tier": 2,
+"ok": true,
+"item_count": 5
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"tier": 2,
+"ok": true,
+"item_count": 4
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"tier": 2,
+"ok": true,
+"item_count": 3
+},
+{
+"site_id": "ecommercenews",
+"site_name": "Ecommerce News Europe",
 "tier": 2,
 "ok": true,
 "item_count": 1
@@ -1158,6 +1699,13 @@
 "item_count": 0
 },
 {
+"site_id": "ecommercenews_nl",
+"site_name": "EcommerceNews NL",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "shopanbieter_de",
 "site_name": "Shopanbieter DE",
 "tier": 2,
@@ -1172,5 +1720,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 166
+"total_stories": 337
 }
