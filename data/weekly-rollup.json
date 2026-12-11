@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-10T00:40:35.150156Z",
+"generated_at": "2026-12-11T00:40:15.974823Z",
 "window_days": 7,
-"total_items": 941,
+"total_items": 1105,
 "daily_counts": {
 "2026-12-04": 169,
 "2026-12-05": 161,
@@ -9,48 +9,49 @@
 "2026-12-07": 35,
 "2026-12-08": 164,
 "2026-12-09": 184,
-"2026-12-10": 188
+"2026-12-10": 188,
+"2026-12-11": 164
 },
 "source_counts": {
-"amz123": 228,
-"retailtimes_uk": 121,
-"ennews": 114,
-"wearesellers": 69,
-"hmrc_uk": 60,
-"pymnts_us": 57,
-"cifnews": 49,
-"insideretail_au": 44,
-"smartcompany_au": 37,
-"channelx": 28,
-"tamebay": 28,
-"retailbiz_au": 18,
-"amzdh": 18,
+"amz123": 264,
+"retailtimes_uk": 146,
+"ennews": 136,
+"wearesellers": 78,
+"hmrc_uk": 76,
+"pymnts_us": 67,
+"cifnews": 54,
+"insideretail_au": 53,
+"smartcompany_au": 43,
+"channelx": 30,
+"tamebay": 30,
+"amzdh": 26,
+"retailbiz_au": 22,
+"modernretail_us": 15,
+"ecommercemag_fr": 14,
 "jdn_fr": 12,
-"ecommercemag_fr": 12,
-"modernretail_us": 11,
-"amalert": 10,
+"amalert": 11,
 "internetretailing_au": 10,
-"amazon_newsroom": 7,
+"amazon_newsroom": 9,
 "ecommercenews": 4,
+"marketplace_pulse": 2,
 "ecommercenews_nl": 2,
-"marketplace_pulse": 1,
 "sp_api": 1
 },
 "label_counts": {
-"not_cross": 601,
-"general": 118,
-"policy_update": 30,
-"fee_logistics": 34,
-"seller_action": 54,
-"advertising": 28,
-"tiktok": 26,
-"platform_trend": 15,
-"compliance_deadline": 3,
-"listing_product": 21,
+"not_cross": 711,
+"general": 147,
+"policy_update": 35,
+"fee_logistics": 35,
+"seller_action": 63,
+"advertising": 29,
+"tiktok": 27,
+"platform_trend": 16,
+"compliance_deadline": 5,
+"listing_product": 24,
 "walmart": 8,
-"domestic_ecommerce_noise": 3
+"domestic_ecommerce_noise": 5
 },
-"uk_related_count": 234,
+"uk_related_count": 281,
 "top_signals": [
 {
 "title": "亚马逊欧洲5站FBM/APRL退货自动退款：卖家索赔与海外仓应对指南",
@@ -69,6 +70,14 @@
 "time": "2026-12-10T00:40:35.150156Z"
 },
 {
+"title": "亚马逊英国站FBA价卡更新：燃油附加费升至2%",
+"url": "https://www.amz123.com/kx/10MKUCtD",
+"site_id": "amz123",
+"score": 1.0,
+"label": "general",
+"time": "2026-12-11T00:40:15.974823Z"
+},
+{
 "title": "亚马逊公布欧洲站2027年费率调整方案，家纺地毯类目佣金降至8%",
 "url": "https://www.amz123.com/kx/9oZ94XZl",
 "site_id": "amz123",
@@ -83,14 +92,6 @@
 "score": 0.97,
 "label": "fee_logistics",
 "time": "2026-12-08T00:40:28.591647Z"
-},
-{
-"title": "亚马逊欧洲站2027年费用调整：促销费改为月度结算",
-"url": "https://www.amz123.com/kx/0XJiG48J",
-"site_id": "amz123",
-"score": 0.97,
-"label": "fee_logistics",
-"time": "2026-12-10T00:40:35.150156Z"
 }
 ]
 }
