@@ -189,190 +189,190 @@
 },
 "2026-12-13": {
 "sites": {
-"hmrc_uk": {
+"amalert": {
 "ok": true,
-"items": 20,
-"ms": 187
-},
-"eu_single_market": {
-"ok": true,
-"items": 4,
-"ms": 771
+"items": 3,
+"ms": 740
 },
 "amazon_newsroom": {
 "ok": true,
 "items": 0,
-"ms": 1192
-},
-"about_amazon_uk": {
-"ok": true,
-"items": 4,
-"ms": 1193
+"ms": 829
 },
 "opss_uk": {
 "ok": true,
 "items": 5,
-"ms": 333
+"ms": 433
 },
-"sp_api": {
+"hmrc_uk": {
 "ok": true,
-"items": 1,
-"ms": 1351
-},
-"amalert": {
-"ok": true,
-"items": 3,
-"ms": 1448
+"items": 20,
+"ms": 1572
 },
 "gs_amazon": {
 "ok": true,
 "items": 30,
-"ms": 2329
+"ms": 2220
 },
-"ecomengine": {
+"sp_api": {
 "ok": true,
-"items": 20,
-"ms": 1235
-},
-"channelx": {
-"ok": true,
-"items": 3,
-"ms": 1394
+"items": 1,
+"ms": 2222
 },
 "ecommercenews": {
 "ok": true,
 "items": 1,
-"ms": 1549
-},
-"ecommercenews_nl": {
-"ok": true,
-"items": 0,
-"ms": 724
+"ms": 829
 },
 "eu_taxud": {
 "ok": true,
 "items": 6,
-"ms": 3555
+"ms": 2466
 },
-"t3n_de": {
+"ecomengine": {
+"ok": true,
+"items": 20,
+"ms": 1239
+},
+"eu_single_market": {
+"ok": true,
+"items": 4,
+"ms": 2146
+},
+"channelx": {
 "ok": true,
 "items": 3,
-"ms": 603
+"ms": 1667
 },
-"jdn_fr": {
+"ecommercenews_nl": {
 "ok": true,
 "items": 0,
-"ms": 1628
-},
-"tamebay": {
-"ok": true,
-"items": 3,
-"ms": 3492
+"ms": 1470
 },
 "logisticsmanager_uk": {
 "ok": true,
 "items": 5,
-"ms": 2738
+"ms": 1925
 },
-"marketplace_pulse": {
+"about_amazon_uk": {
 "ok": true,
-"items": 10,
-"ms": 3982
+"items": 4,
+"ms": 4544
 },
 "emarketing_fr": {
 "ok": true,
 "items": 8,
-"ms": 1598
+"ms": 1299
 },
-"retailbiz_au": {
+"t3n_de": {
 "ok": true,
-"items": 4,
-"ms": 982
+"items": 3,
+"ms": 1660
+},
+"tamebay": {
+"ok": true,
+"items": 3,
+"ms": 3878
+},
+"marketplace_pulse": {
+"ok": true,
+"items": 10,
+"ms": 4471
 },
 "ecommercemag_fr": {
 "ok": true,
 "items": 2,
-"ms": 3520
+"ms": 2405
 },
-"smartcompany_au": {
+"jdn_fr": {
 "ok": true,
-"items": 7,
-"ms": 2003
+"items": 0,
+"ms": 3411
+},
+"retailbiz_au": {
+"ok": true,
+"items": 4,
+"ms": 954
 },
 "retailtimes_uk": {
 "ok": true,
 "items": 25,
-"ms": 4951
+"ms": 6727
 },
-"insideretail_au": {
+"smartcompany_au": {
 "ok": true,
-"items": 8,
-"ms": 3507
-},
-"dynamicbiz_au": {
-"ok": true,
-"items": 8,
-"ms": 2523
+"items": 7,
+"ms": 4106
 },
 "modernretail_us": {
 "ok": true,
 "items": 1,
-"ms": 2229
+"ms": 3159
+},
+"dynamicbiz_au": {
+"ok": true,
+"items": 8,
+"ms": 4849
 },
 "ennews": {
 "ok": true,
 "items": 22,
-"ms": 384
-},
-"baijing": {
-"ok": true,
-"items": 10,
-"ms": 107
+"ms": 353
 },
 "kjds365": {
 "ok": true,
 "items": 10,
-"ms": 1090
+"ms": 595
 },
-"internetretailing_au": {
+"baijing": {
 "ok": true,
-"items": 5,
-"ms": 6691
-},
-"insidefmcg_au": {
-"ok": true,
-"items": 5,
-"ms": 7078
+"items": 10,
+"ms": 115
 },
 "amazon_seller_blog": {
 "ok": true,
 "items": 11,
-"ms": 28535
+"ms": 29627
+},
+"insidefmcg_au": {
+"ok": true,
+"items": 5,
+"ms": 28053
+},
+"internetretailing_au": {
+"ok": true,
+"items": 5,
+"ms": 28800
 },
 "amz123": {
 "ok": true,
 "items": 40,
-"ms": 25898
+"ms": 25835
 },
-"amzdh": {
+"insideretail_au": {
 "ok": true,
-"items": 10,
-"ms": 26324
+"items": 8,
+"ms": 29365
 },
 "cifnews": {
 "ok": true,
 "items": 30,
-"ms": 25820
+"ms": 25838
+},
+"amzdh": {
+"ok": true,
+"items": 10,
+"ms": 26397
 },
 "wearesellers": {
 "ok": true,
 "items": 25,
-"ms": 26287
+"ms": 26320
 }
 },
 "phases": {
-"collect_ms": 35621,
-"enrich_ms": 2237
+"collect_ms": 39535,
+"enrich_ms": 43
 }
 }
 }
