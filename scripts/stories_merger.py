@@ -454,7 +454,8 @@ def classify_stories(
     """用 30 天台账给每个故事打 new/update/repeat 标签, 并回写台账。
 
     registry 结构: {key: {"titles": [...≤3条样本], "first": "YYYY-MM-DD",
-                          "last": "YYYY-MM-DD", "count": n}}
+                          "last": "YYYY-MM-DD", "count": n,
+                          "seen": {"YYYY-MM-DD": "当日标题", ...≤10条, 逐日事件历史}}}
     判定: 与台账样本最大 Jaccard >= 0.35 视为同一事件;
           相似度 < 0.60 (标题明显演进) => update, 否则 repeat。
     返回 stories(原对象就地加 status/prev_count 字段)。"""
@@ -476,6 +477,11 @@ def classify_stories(
             st["prev_count"] = ent.get("count", 1)
             ent["count"] = ent.get("count", 1) + 1
             ent["last"] = today
+            seen = ent.setdefault("seen", {})
+            seen[today] = st.get("primary_title") or ""
+            if len(seen) > 10:
+                for _d in sorted(seen)[:-10]:
+                    seen.pop(_d, None)
             titles = ent.setdefault("titles", [])
             if st.get("primary_title") and st["primary_title"] not in titles:
                 titles.append(st["primary_title"])
@@ -484,7 +490,8 @@ def classify_stories(
             st["status"] = "new"
             key = hashlib.sha1((st.get("primary_title") or "").encode("utf-8")).hexdigest()[:12]
             registry[key] = {"titles": [st.get("primary_title") or ""],
-                             "first": today, "last": today, "count": 1}
+                             "first": today, "last": today, "count": 1,
+                             "seen": {today: st.get("primary_title") or ""}}
             st["repeat_of"] = key
     # 修剪: last 超过窗口的台账条目删除
     cutoff = (datetime.now(timezone.utc) - timedelta(days=window_days)).strftime("%Y-%m-%d")
