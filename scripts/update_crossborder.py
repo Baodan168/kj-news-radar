@@ -463,6 +463,43 @@ def _translate_via_deepl(title: str) -> str:
     return ""
 
 
+def _translate_batch_deepl(titles: list[str]) -> dict[str, str]:
+    """DeepL 批量翻译（v3.1：单次请求最多 50 条 text）。
+
+    逐条请求会撞免费档速率限制——实测 60 条连续请求尾部 429、
+    回退 MyMemory（2-4s/条 + 1s 强制 sleep）是 enrich 段 ~200s 的
+    真正大头。批量后 300 条 ≈ 8 次请求。返回 {原文: 译文}，
+    部分批次失败时只返回成功部分，剩余交给逐条回退路径。
+    """
+    key = os.environ.get("DEEPL_API_KEY", "")
+    if not key or not titles:
+        return {}
+    deepl_host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
+    out: dict[str, str] = {}
+    try:
+        for i in range(0, len(titles), 40):
+            chunk = titles[i:i + 40]
+            resp = requests.post(
+                f"https://{deepl_host}/v2/translate",
+                headers={"Authorization": f"DeepL-Auth-Key {key}"},
+                json={"text": [t[:500] for t in chunk], "target_lang": "ZH"},
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                print(f"  [WARN] DeepL batch {i//40} HTTP {resp.status_code}, 剩余走逐条回退")
+                break
+            translations = resp.json().get("translations") or []
+            if len(translations) != len(chunk):
+                break
+            for t, tr in zip(chunk, translations):
+                zh = (tr.get("text") or "").strip()
+                if zh and zh != t and has_cjk(zh):
+                    out[t] = zh
+    except Exception as e:
+        print(f"  [WARN] DeepL batch failed: {e}")
+    return out
+
+
 def _translate_via_mymemory(title: str) -> str:
     """MyMemory 免费接口翻译（DeepL 的故障回退路径）。"""
     try:
@@ -2021,6 +2058,22 @@ def enrich_and_stories(items_cross: list[dict[str, Any]], items_all: list[dict[s
 
     返回 (items_cross_enriched, items_all_enriched, items_all_raw_enriched, stories)。
     """
+    # v3.1: 批量预翻译——三条线的未译英文标题一次性批量过 DeepL 进缓存，
+    # 后续 enrich_items 全部缓存命中零网络（逐条请求会撞速率限制，见上）。
+    _seen_titles: set[str] = set()
+    _pending: list[str] = []
+    for _it in (*items_cross, *items_all, *scored_all):
+        _t = str(_it.get("title") or "")
+        if _t and _t not in title_cache and not has_cjk(_t) and _t not in _seen_titles:
+            _seen_titles.add(_t)
+            _pending.append(_t)
+    if _pending:
+        _t_batch = time.monotonic()
+        _batch = _translate_batch_deepl(_pending)
+        title_cache.update(_batch)
+        print(f"  [INFO] 批量预翻译: {len(_pending)} 条待译, DeepL 命中 {len(_batch)} "
+              f"({time.monotonic() - _t_batch:.1f}s), 残余 {len(_pending) - len(_batch)} 走逐条回退")
+
     items_cross_enriched = enrich_items(items_cross, title_cache)
     items_all_enriched = enrich_items(items_all, title_cache)
     items_all_raw_enriched = enrich_items(scored_all, title_cache)
