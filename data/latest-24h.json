@@ -1,15 +1,15 @@
 {
-"generated_at": "2026-12-12T14:47:59.997800Z",
+"generated_at": "2026-12-12T15:39:47.562138Z",
 "window_hours": 24,
 "total_items": 14,
-"total_items_cross_raw": 77,
-"total_items_raw": 242,
-"total_items_all_mode": 239,
+"total_items_cross_raw": 82,
+"total_items_raw": 258,
+"total_items_all_mode": 255,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3215,
-"site_count": 34,
-"source_count": 22,
+"archive_total": 3231,
+"site_count": 36,
+"source_count": 24,
 "site_stats": [
 {
 "site_id": "amz123",
@@ -33,7 +33,7 @@
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "count": 2,
-"raw_count": 10
+"raw_count": 13
 },
 {
 "site_id": "amalert",
@@ -154,6 +154,18 @@
 "site_name": "Inside FMCG AU",
 "count": 0,
 "raw_count": 5
+},
+{
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
+"count": 0,
+"raw_count": 3
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"count": 0,
+"raw_count": 10
 }
 ],
 "items": [
@@ -191,7 +203,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -268,8 +280,8 @@
 "cross_sites": [],
 "cross_why": "行业动态｜命中 amazon/亚马逊",
 "cross_platforms": [
-"amazon",
-"亚马逊"
+"亚马逊",
+"amazon"
 ],
 "cross_market_scores": {},
 "cross_signals": [
@@ -628,15 +640,15 @@
 "item_count": 3
 },
 {
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"tier": 1,
-"ok": true,
-"item_count": 2
-},
-{
 "site_id": "sp_api",
 "site_name": "SP-API Changelog",
+"tier": 1,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
 "item_count": 1
@@ -677,15 +689,15 @@
 "item_count": 20
 },
 {
-"site_id": "emarketing_fr",
-"site_name": "E-Marketing FR",
-"tier": 2,
-"ok": true,
-"item_count": 11
-},
-{
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -705,8 +717,15 @@
 "item_count": 10
 },
 {
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
+"site_id": "emarketing_fr",
+"site_name": "E-Marketing FR",
+"tier": 2,
+"ok": true,
+"item_count": 8
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "tier": 2,
 "ok": true,
 "item_count": 8
@@ -719,8 +738,8 @@
 "item_count": 8
 },
 {
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
 "item_count": 8
@@ -761,6 +780,13 @@
 "item_count": 3
 },
 {
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
+"tier": 2,
+"ok": true,
+"item_count": 3
+},
+{
 "site_id": "tamebay",
 "site_name": "TameBay",
 "tier": 2,
@@ -779,7 +805,7 @@
 "site_name": "Modern Retail",
 "tier": 2,
 "ok": true,
-"item_count": 2
+"item_count": 1
 },
 {
 "site_id": "ecommercenews",
@@ -789,15 +815,15 @@
 "item_count": 1
 },
 {
-"site_id": "jdn_fr",
-"site_name": "JDN Retail",
+"site_id": "ecommercenews_nl",
+"site_name": "EcommerceNews NL",
 "tier": 2,
 "ok": true,
 "item_count": 0
 },
 {
-"site_id": "ecommercenews_nl",
-"site_name": "EcommerceNews NL",
+"site_id": "jdn_fr",
+"site_name": "JDN Retail",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -810,5 +836,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 226
+"total_stories": 243
 }
