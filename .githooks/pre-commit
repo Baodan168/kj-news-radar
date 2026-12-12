@@ -1,0 +1,10 @@
+#!/bin/sh
+# v3 Phase 4：golden set 回归进 pre-commit —— 打分/准入规则退化在提交前拦截。
+# 启用方式（clone 后一次性）：git config core.hooksPath .githooks
+if ! python tools/eval/run_eval.py; then
+    echo ""
+    echo "✗ golden set 回归失败 —— 拒绝提交。"
+    echo "  修复打分/准入改动使 golden set 全绿后再提交；确属 golden set 预期过时"
+    echo "  则修订预期并在提交信息里说明依据。"
+    exit 1
+fi

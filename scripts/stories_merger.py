@@ -3,7 +3,7 @@
 
 解决的问题: 管道此前只做 URL 去重, 同一事件被多个源各报一次, 用户在
 时间线上看到 N 条重复信号。本模块把「标题相似 + 时间窗口内」的条目
-合并为一条故事 (story), 并提供多源信号×时间衰减的热点排名。
+合并为一条故事 (story)。
 
 合并规则:
 - 相似度: 标题分词后的 Jaccard 系数 >= similarity_threshold (默认 0.35)
@@ -20,9 +20,8 @@
 输出故事按 max_score 降序。纯标准库实现, 供 update_crossborder.py
 等管道脚本直接 import:
 
-    from stories_merger import merge_stories, rank_hot_topics
+    from stories_merger import merge_stories
     stories = merge_stories(items)          # items: list[dict]
-    top = rank_hot_topics(stories, top_n=10)
 """
 from __future__ import annotations
 
@@ -31,7 +30,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-__all__ = ["merge_stories", "rank_hot_topics", "title_similarity", "classify_stories"]
+__all__ = ["merge_stories", "title_similarity", "classify_stories"]
 
 # CJK 统一表意文字(含扩展A) + 假名 + 谚文, 覆盖中日韩标题
 _CJK_RUN_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]+")
@@ -111,6 +110,109 @@ def _jaccard(a: frozenset[str], b: frozenset[str]) -> float:
     return inter / (len(a) + len(b) - inter)
 
 
+# ─────────────────────────────────────────────────────────────
+# 实体重合度（v3 Phase 2 聚类 v2 第二信号，2026-12-12）
+#
+# 标题 Jaccard 对跨语言同事件报道失效："GPSR新规12月13日生效" 与
+# "EU GPSR rules take effect on 13 December" token 零重合，纯 Jaccard
+# 永远合并不了。实体集合把平台/政策/市场词与日期归一到 canonical key
+# （"12月13日" 与 "13 December" → 同一 date:12-13），双信号互补。
+# ─────────────────────────────────────────────────────────────
+
+# 平台/政策/市场实体别名 → canonical key（中英写法归一）
+_ENTITY_ALIASES: dict[str, str] = {
+    "amazon": "plat:amazon", "亚马逊": "plat:amazon",
+    "temu": "plat:temu", "shein": "plat:shein", "希音": "plat:shein",
+    "tiktok": "plat:tiktok", "shopee": "plat:shopee", "虾皮": "plat:shopee",
+    "lazada": "plat:lazada", "aliexpress": "plat:aliexpress", "速卖通": "plat:aliexpress",
+    "ebay": "plat:ebay", "walmart": "plat:walmart", "沃尔玛": "plat:walmart",
+    "ozon": "plat:ozon", "emag": "plat:emag", "拼多多": "plat:pdd",
+    "etsy": "plat:etsy", "jumia": "plat:jumia",
+    "mercadolibre": "plat:mlib", "美客多": "plat:mlib",
+    "coupang": "plat:coupang", "allegro": "plat:allegro",
+    "kaufland": "plat:kaufland", "fnac": "plat:fnac",
+    # 政策/合规实体
+    "gpsr": "pol:gpsr", "epr": "pol:epr", "vat": "pol:vat", "gst": "pol:gst",
+    "ppwr": "pol:ppwr", "ukca": "pol:ukca", "deleg": "pol:deleg",
+    "关税": "pol:tariff", "tariff": "pol:tariff", "合规": "pol:compliance",
+    "compliance": "pol:compliance", "召回": "pol:recall", "recall": "pol:recall",
+    "封号": "pol:suspension", "suspension": "pol:suspension", "下架": "pol:delist",
+    "黑五": "evt:bf", "black friday": "evt:bf",
+    "prime day": "evt:pd", "网一": "evt:cm", "cyber monday": "evt:cm",
+    # 市场实体
+    "英国站": "mkt:uk", "英区": "mkt:uk", "英国": "mkt:uk",
+    "欧洲站": "mkt:eu", "欧区": "mkt:eu", "欧盟": "mkt:eu", "欧洲": "mkt:eu",
+    "美国站": "mkt:us", "美区": "mkt:us", "美国": "mkt:us",
+    "澳洲站": "mkt:au", "澳区": "mkt:au", "澳洲": "mkt:au", "澳大利亚": "mkt:au",
+    "日本站": "mkt:jp", "日本": "mkt:jp", "德国站": "mkt:de", "德国": "mkt:de",
+    "法国站": "mkt:fr", "法国": "mkt:fr",
+}
+
+# 日期实体：中文"12月22日"/"2026年11月" 与英文"December 22"/"22 December"
+# 归一到同一 date 键，实现跨语言对齐
+_DATE_CN_RE = re.compile(r"(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]")
+_DATE_YM_CN_RE = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月")
+_MONTH_EN = (r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+             r"jul(?:y)?|aug(?:ust)?|sep(?:t)?(?:ember)?|oct(?:ober)?|"
+             r"nov(?:ember)?|dec(?:ember)?")
+_DATE_EN1_RE = re.compile(rf"({_MONTH_EN})\s+(\d{{1,2}})", re.IGNORECASE)
+_DATE_EN2_RE = re.compile(rf"(\d{{1,2}})\s+({_MONTH_EN})", re.IGNORECASE)
+_MONTH_NUM = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
+def _month_num(month_name: str) -> int:
+    return _MONTH_NUM.get(month_name.lower()[:3], 0)
+
+
+def _entity_set(title: str) -> frozenset[str]:
+    """标题实体集合：别名归一 + 日期跨语言归一。"""
+    t = str(title or "").lower()
+    if not t:
+        return frozenset()
+    ents: set[str] = set()
+    for alias, canon in _ENTITY_ALIASES.items():
+        if alias in t:
+            ents.add(canon)
+    for m in _DATE_CN_RE.finditer(t):
+        ents.add(f"date:{int(m.group(1))}-{int(m.group(2))}")
+    for m in _DATE_YM_CN_RE.finditer(t):
+        ents.add(f"date:{m.group(1)}-{int(m.group(2))}")
+    for m in _DATE_EN1_RE.finditer(t):
+        ents.add(f"date:{_month_num(m.group(1))}-{int(m.group(2))}")
+    for m in _DATE_EN2_RE.finditer(t):
+        ents.add(f"date:{_month_num(m.group(2))}-{int(m.group(1))}")
+    return frozenset(ents)
+
+
+def _similar_enough(tokens_a: frozenset[str], tokens_b: frozenset[str],
+                    ents_a: frozenset[str], ents_b: frozenset[str],
+                    threshold: float) -> bool:
+    """双信号连边判定：标题 Jaccard 主通道 + 实体重合辅通道。
+
+    辅通道门槛：实体 Jaccard >= 0.5、token Jaccard >= 0.10、双边实体各 >=2，
+    且必须共享至少一个 date: 实体。
+
+    共享日期是辅通道的核心约束（追根因而非调参）：实测「同主题不同事件」
+    与「跨语言同事件」的 j/ej 两个标量信号几乎相同（0.125/0.500 vs
+    0.105/0.500），任何静态阈值都无法区分——唯一语义区分特征是
+    「是否共享具体日期」。辅通道因此定位为专门修复「跨语言同日期
+    事件对齐」缺口（中文"12月13日执行" vs 英文"13 December"），
+    无日期的泛主题对齐仍交给主通道。
+    """
+    j = _jaccard(tokens_a, tokens_b)
+    if j >= threshold:
+        return True
+    if len(ents_a) >= 2 and len(ents_b) >= 2:
+        if not any(e.startswith("date:") for e in ents_a & ents_b):
+            return False
+        if _jaccard(ents_a, ents_b) >= 0.5 and j >= 0.10:
+            return True
+    return False
+
+
 def title_similarity(title_a: str, title_b: str) -> float:
     """两个标题的 Jaccard 相似度 (公开辅助函数, 便于调用方调试阈值)。"""
     return _jaccard(_tokenize(title_a), _tokenize(title_b))
@@ -138,10 +240,12 @@ def merge_stories(
 
     n = len(items)
     tokens = [_tokenize(it.get("title") or "") for it in items]
+    ents = [_entity_set(it.get("title") or "") for it in items]
     times = [_event_time(it) for it in items]
     window = timedelta(hours=window_hours)
 
     # ---- union-find: 相似 且 在窗口内 => 连边; 链式传递 ----
+    # 相似判定为双信号：标题 Jaccard 主通道 + 实体重合辅通道（v3 Phase 2）
     parent = list(range(n))
 
     def find(x: int) -> int:
@@ -165,7 +269,8 @@ def merge_stories(
                 continue
             if times[i] and times[j] and abs(times[i] - times[j]) > window:
                 continue
-            if _jaccard(tokens[i], tokens[j]) >= similarity_threshold:
+            if _similar_enough(tokens[i], tokens[j], ents[i], ents[j],
+                               similarity_threshold):
                 union(i, j)
 
     clusters: dict[int, list[int]] = {}
@@ -222,6 +327,9 @@ def merge_stories(
                 "primary_title": primary_title,
                 "primary_url": primary_item.get("url"),
                 "primary_site_id": primary_item.get("site_id"),
+                # 主条目本体引用（v3 Phase 2：stories 产物需要 slim 后的主条目，
+                # 避免消费方用 url 反查）
+                "primary": primary_item,
                 "item_count": len(seg),
                 "source_count": len(seen_sources),
                 "source_names": list(seen_sources.values()),
@@ -235,58 +343,6 @@ def merge_stories(
     stories.sort(key=lambda s: (s["max_score"], s["source_count"], s["item_count"]),
                  reverse=True)
     return stories
-
-
-def rank_hot_topics(
-    stories: list[dict[str, Any]],
-    top_n: int = 10,
-) -> list[dict[str, Any]]:
-    """多源信号×时间衰减排名。
-
-    score = source_count * 2 + item_count * 0.5 + max_score * 3 + freshness_bonus
-    freshness_bonus (按故事 latest_time 距今): 6h内 +2.0, 24h内 +1.0, 48h内 +0.5。
-    返回 top_n 个故事的副本 (不修改入参), 带 rank / hot_score / freshness_bonus。
-    """
-    if not stories:
-        return []
-    now = datetime.now(timezone.utc)
-
-    scored: list[dict[str, Any]] = []
-    for s in stories:
-        source_count = int(s.get("source_count") or 0)
-        item_count = int(s.get("item_count") or len(s.get("items") or []))
-        try:
-            max_score = float(s.get("max_score") or 0.0)
-        except (TypeError, ValueError):
-            max_score = 0.0
-
-        latest = _parse_time(s.get("latest_time"))
-        if latest is not None:
-            age_hours = max(0.0, (now - latest).total_seconds() / 3600.0)
-            if age_hours <= 6:
-                bonus = 2.0
-            elif age_hours <= 24:
-                bonus = 1.0
-            elif age_hours <= 48:
-                bonus = 0.5
-            else:
-                bonus = 0.0
-        else:
-            age_hours = None
-            bonus = 0.0
-
-        hot = source_count * 2 + item_count * 0.5 + max_score * 3 + bonus
-        entry = dict(s)
-        entry["hot_score"] = hot
-        entry["freshness_bonus"] = bonus
-        entry["age_hours"] = round(age_hours, 2) if age_hours is not None else None
-        scored.append(entry)
-
-    scored.sort(key=lambda d: (d["hot_score"], d.get("max_score") or 0.0), reverse=True)
-    top = scored[:max(0, int(top_n))]
-    for rank, entry in enumerate(top, start=1):
-        entry["rank"] = rank
-    return top
 
 
 if __name__ == "__main__":
@@ -309,8 +365,7 @@ if __name__ == "__main__":
          "site_name": "雨果跨境", "url": "https://www.cifnews.com/article/1001",
          "published_at": at_off(B, 1.0), "first_seen_at": at_off(B, 1.0),
          "cross_score": 0.72, "cross_label": "policy_update"},
-        # 注: 不能放在恰好6.0h处 — rank_hot_topics 内部第二次取 now() 会比
-        # fixture 的 now 晚几微秒, 精确边界值会跨档(6h+ε → 24h档), 测试必须放档位中间
+        # 注: 不能放在恰好6.0h处 — 边界值会因测试执行耗时跨档, 必须放档位中间
         {"title": "美国站FBA仓储费用标准调整 亚马逊发布公告", "site_id": "amzdh",
          "site_name": "AMZDH", "url": "https://www.amzdh.com/kjtt/1001.html",
          "published_at": at_off(B, 2.5), "first_seen_at": at_off(B, 2.5),
@@ -355,6 +410,16 @@ if __name__ == "__main__":
          "site_name": "亿恩网", "url": "https://www.ennews.com/article/1003",
          "published_at": at_off(B, 4.0), "first_seen_at": at_off(B, 4.0),
          "cross_score": 0.45, "cross_label": "compliance_deadline"},
+        # 故事F: 跨语言同事件（中文 vs 英文 token 近零重合，靠实体重合辅通道合并）
+        # 措辞避开故事E的共享骨架（新规/生效/自查），防止主通道 0.35 线误连
+        {"title": "德国站GPSR合规检查定于12月13日执行", "site_id": "amz123",
+         "site_name": "AMZ123", "url": "https://www.amz123.com/kx/g2",
+         "published_at": at_off(B, 1.0), "first_seen_at": at_off(B, 1.0),
+         "cross_score": 0.71, "cross_label": "compliance_deadline"},
+        {"title": "EU GPSR rules take effect on 13 December", "site_id": "opss_uk",
+         "site_name": "UK 产品安全局", "url": "https://x/g3",
+         "published_at": at_off(B, 2.0), "first_seen_at": at_off(B, 2.0),
+         "cross_score": 0.75, "cross_label": "compliance_deadline"},
     ]
 
     print("== 链式相似度验证 ==")
@@ -372,7 +437,7 @@ if __name__ == "__main__":
               f"score={s['max_score']:.2f} cat={s['category']} "
               f"src={s['source_names']} | {s['primary_title'][:32]}")
 
-    assert len(stories) == 5, f"应为5个故事, 实得{len(stories)}"
+    assert len(stories) == 6, f"应为6个故事, 实得{len(stories)}"
 
     story_a = next(s for s in stories if s["item_count"] == 4)
     assert story_a["source_count"] == 4, story_a["source_count"]
@@ -405,6 +470,18 @@ if __name__ == "__main__":
     assert story_c["item_count"] == 1, "不同事件(日本站佣金)不应并入故事A"
     assert title_similarity(items[1]["title"], items[6]["title"]) < 0.35
 
+    # 故事F: 跨语言对（实体重合辅通道合并；主标题最长者为英文条目）
+    story_f = next(s for s in stories if "13 December" in s["primary_title"])
+    assert story_f["item_count"] == 2, "跨语言同事件未通过实体通道合并"
+    assert story_f["source_count"] == 2
+    assert story_f["primary"]["title"].startswith("EU GPSR")
+    assert story_f["primary"]["url"] == "https://x/g3"
+    # 主通道不误并：日期不同(12-1 vs 12-13)的事件不得链式并入故事E
+    story_e_f = [s for s in stories if "GPSR" in str(s["primary_title"])
+                 or any("GPSR" in str(i["title"]) for i in s["items"])]
+    assert sum(s["item_count"] for s in story_e_f) == 5, \
+        f"GPSR 相关故事应共5条(E3+F2), 实得 {sum(s['item_count'] for s in story_e_f)}"
+
     assert [s["max_score"] for s in stories] == sorted(
         [s["max_score"] for s in stories], reverse=True), "故事未按 max_score 降序"
 
@@ -414,28 +491,6 @@ if __name__ == "__main__":
                              "url": "https://x/1", "published_at": ago(1.0),
                              "cross_score": 0.9, "cross_label": "general"}])
     assert len(single) == 1 and single[0]["item_count"] == 1
-
-    print("== rank_hot_topics ==")
-    top = rank_hot_topics(stories, top_n=3)
-    for s in top:
-        print(f"  #{s['rank']} hot={s['hot_score']:.2f} "
-              f"(bonus={s['freshness_bonus']}, age={s['age_hours']}h) "
-              f"{s['item_count']}条/{s['source_count']}源 | {s['primary_title'][:32]}")
-    assert len(top) == 3
-    assert [s["rank"] for s in top] == [1, 2, 3]
-    # A: 4源*2 + 4条*0.5 + 0.85*3 + 新鲜2.0 = 14.55, 必须第一
-    assert top[0]["item_count"] == 4
-    assert abs(top[0]["hot_score"] - 14.55) < 1e-9
-    # 链式故事E: 3源*2 + 3条*0.5 + 0.55*3 + 2.0 = 11.15 第二; 英文B 9.34 第三
-    assert top[1]["item_count"] == 3 and abs(top[1]["hot_score"] - 11.15) < 1e-9
-    assert top[2]["item_count"] == 2 and abs(top[2]["hot_score"] - 9.34) < 1e-9
-    # 50h 前的单条旧闻(故事D)拿不到新鲜加分, 不进 top3
-    assert all("亚马逊宣布调整美国站FBA仓储费用标准" != s["primary_title"]
-               or s["item_count"] > 1 for s in top)
-    assert rank_hot_topics([], top_n=5) == []
-    originals = [dict(s) for s in stories]
-    rank_hot_topics(stories)
-    assert all(o == n for o, n in zip(originals, stories)), "rank_hot_topics 不应修改入参"
 
     print("ALL TESTS PASSED")
 

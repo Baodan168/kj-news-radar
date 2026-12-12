@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "created_at": "2026-12-12",
+    "note": "打分/准入规则的回归基线。样本取自 2026-12-12 线上快照的真实标题。改规则后必须跑 tools/eval/run_eval.py，全绿才能进下一阶段。新增案例优先收录线上误判过的真实条目。v3 Phase 2（证据分级引擎）落地时逐条复核：expect 值是『该不该进精选』的人工判断，与打分实现无关，32/32 维持；why 中的括号分数为 v1 加法计分的历史实测，v2 证据分级下同案判定理由不变（一票否决/档位/阈值三通道）。",
+    "expect_values": {
+      "pick": "应进入跨境精选",
+      "reject": "应被精选拒绝（仍可留在全量视图）"
+    }
+  },
+  "cases": [
+    {
+      "id": "reject-promo-event",
+      "title": "资深跨境电商人廖新辉确认出席2027雨果大会",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "行业活动",
+      "expect": "reject",
+      "why": "活动出席宣传稿，无运营决策价值（原 0.72 混入精选）"
+    },
+    {
+      "id": "reject-promo-gift",
+      "title": "还在等德国VAT？波兰仓已开卖！跨信通双十二合规礼包立减千元！",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "服务商推广",
+      "expect": "reject",
+      "why": "VAT 关键词骗分的服务商软文（原 0.68 混入精选）"
+    },
+    {
+      "id": "reject-non-amazon-emag",
+      "title": "20个人、0海外仓：他在eMAG把家居园艺做成了快周转生意",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "案例访谈",
+      "expect": "reject",
+      "why": "eMAG 非目标平台，与 Amazon 卖家决策无关（原 0.64 混入精选）"
+    },
+    {
+      "id": "reject-clickbait",
+      "title": "中国卖家不到15%！这一平台高潜力赛道曝光",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "行业资讯",
+      "expect": "reject",
+      "why": "标题党且不指明平台，零可用信息（原 0.64 混入精选）"
+    },
+    {
+      "id": "reject-non-amazon-pdd",
+      "title": "拼多多分批下线不合规跨境物流商，海淘直邮虚假轨迹将被降权下架",
+      "site_id": "amzdh",
+      "site_name": "AMZDH",
+      "source": "跨境头条",
+      "expect": "reject",
+      "why": "拼多多平台规则，非 Amazon 生态（原 0.63 混入精选）"
+    },
+    {
+      "id": "reject-ugc-vat-question",
+      "title": "亚马逊法国站大件产品，售价200欧以上。黑五之前，平台都没有代扣VAT税，从2026年11月30之后，法国站后台开始直接代扣VAT税。不知道是政策变化，还是什么原因，请亚马逊运营大神积极回答。",
+      "site_id": "wearesellers",
+      "site_name": "知无不言",
+      "source": "卖家求助",
+      "expect": "reject",
+      "why": "UGC 求助帖，标题堆满关键词拿到 0.95（社区源整体出精选）"
+    },
+    {
+      "id": "reject-ugc-eu-open",
+      "title": "关于开通亚马逊欧洲站的一些问题，多久不发货会被审核？自动开了阿联酋和波兰，不想运营怎么办？",
+      "site_id": "wearesellers",
+      "site_name": "知无不言",
+      "source": "卖家求助",
+      "expect": "reject",
+      "why": "UGC 求助帖（原 0.87）"
+    },
+    {
+      "id": "reject-ugc-bug-poa",
+      "title": "BUG叠满！已删除的旧链接突然来质量调查，库存早已映射到新asin上了，这种情况写POA申诉，会影响新asin吗？导致亚马逊发来重复创建asin的绩效吗？",
+      "site_id": "wearesellers",
+      "site_name": "知无不言",
+      "source": "卖家求助",
+      "expect": "reject",
+      "why": "UGC 求助帖（原 0.87）"
+    },
+    {
+      "id": "reject-ugc-experience",
+      "title": "求真实卖家经验：2026年亚马逊美国站成人用品类目，不刷单、不靠服务商，如何获取自然流量和真实订单？希望能够分享一些真实的运营思路、踩坑经验和有效方法",
+      "site_id": "wearesellers",
+      "site_name": "知无不言",
+      "source": "卖家求助",
+      "expect": "reject",
+      "why": "UGC 经验帖（原 0.79）"
+    },
+    {
+      "id": "accept-opss-recall",
+      "title": "Product safety report: magnetic toys sold via online marketplaces",
+      "site_id": "opss_uk",
+      "site_name": "UK 产品安全局",
+      "source": "英国产品安全",
+      "expect": "pick",
+      "why": "在线渠道在售商品召回/安全报告，直接对应下架风险（v3 接入 OPSS 后实测 0.63）"
+    },
+    {
+      "id": "accept-eu-gpsr-change",
+      "title": "GPSR: new product safety obligations apply from December",
+      "site_id": "eu_single_market",
+      "site_name": "EU 单一市场总司",
+      "source": "EU 法规",
+      "expect": "pick",
+      "why": "EU 产品合规义务变化，Amazon EU 卖家硬信号（实测 0.83）"
+    },
+    {
+      "id": "reject-amazon-uk-entertainment",
+      "title": "Ross Kemp, Natalie Cassidy, and Maisie Smith",
+      "site_id": "about_amazon_uk",
+      "site_name": "Amazon UK 新闻",
+      "source": "亚马逊英国官方",
+      "expect": "reject",
+      "why": "官方源也混娱乐/影视内容，必须靠相关性而非源等级拦截（实测 0.20）"
+    },
+    {
+      "id": "accept-au-gst-sellers",
+      "title": "GST changes for Australian online sellers explained",
+      "site_id": "dynamicbiz_au",
+      "site_name": "Dynamic Business AU",
+      "source": "澳洲中小企业",
+      "expect": "pick",
+      "why": "AU 站点政策信号上浮：行业源无平台词的政策内容须过具体性门槛（gst 缺词时被 not_specific 误杀，v3 实测修复）"
+    },
+    {
+      "id": "reject-au-generic-smb",
+      "title": "readywhen tracks commitments and follow-ups",
+      "site_id": "dynamicbiz_au",
+      "site_name": "Dynamic Business AU",
+      "source": "澳洲中小企业",
+      "expect": "reject",
+      "why": "宽口径 AU 源的泛 SaaS/管理内容（0.60 无平台指向无行动信号 → not_specific）"
+    },
+    {
+      "id": "reject-au-fmcg-brand",
+      "title": "Eureka Pet Co launches Holiday bundles",
+      "site_id": "insidefmcg_au",
+      "site_name": "Inside FMCG AU",
+      "source": "澳洲快消零售",
+      "expect": "reject",
+      "why": "快消品牌新品发布，与电商卖家运营无关（AU 宽口径源背景内容锚点）"
+    },
+    {
+      "id": "reject-event-awards",
+      "title": "中国跨境电商物流大会揭晓多项行业奖项，1905位观众报名参会",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "跨境快讯",
+      "expect": "reject",
+      "why": "行业大会/评奖稿，无运营决策价值（v3 首次全量验证时以 0.78 混入精选）"
+    },
+    {
+      "id": "accept-supply-chain-deadline",
+      "title": "亚马逊要求卖家补充品牌供应链文件，截止日期为12月22日",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "跨境快讯",
+      "expect": "pick",
+      "why": "合规截止 + 明确日期，卖家必须动作（0.97）"
+    },
+    {
+      "id": "accept-supply-chain-variant",
+      "title": "亚马逊要求卖家12月22日前提交供应链文件",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "跨境快讯",
+      "expect": "pick",
+      "why": "同上事件的另一措辞（0.89），故事级去重应合并为一条"
+    },
+    {
+      "id": "accept-supply-chain-ennews",
+      "title": "亚马逊要求卖家补品牌供应链文件 12月22日截止",
+      "site_id": "ennews",
+      "site_name": "亿恩网",
+      "source": "跨境资讯",
+      "expect": "pick",
+      "why": "同事件第三源（0.92），多源交叉验证信号"
+    },
+    {
+      "id": "accept-source-inspection",
+      "title": "13天大限！亚马逊突查四大品牌货源，有卖家40万库存悬顶",
+      "site_id": "ennews",
+      "site_name": "亿恩网",
+      "source": "跨境资讯",
+      "expect": "pick",
+      "why": "账号安全/库存风险，强决策价值（0.84）"
+    },
+    {
+      "id": "accept-patent-risk",
+      "title": "玩具赛道风险更新！亚马逊月销10K+的爆款专利已生效！",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "行业资讯",
+      "expect": "pick",
+      "why": "选品风险，涉及侵权下架（0.73）"
+    },
+    {
+      "id": "accept-new-marketplace",
+      "title": "【头条】亚马逊官宣：2027年上线Amazon.pt",
+      "site_id": "amzdh",
+      "site_name": "AMZDH",
+      "source": "跨境头条",
+      "expect": "pick",
+      "why": "亚马逊官方新站点，市场布局决策（0.60）"
+    },
+    {
+      "id": "accept-ai-device",
+      "title": "亚马逊开发搭载Alexa+的移动AI设备，预计2027年起陆续推出",
+      "site_id": "ennews",
+      "site_name": "亿恩网",
+      "source": "跨境资讯",
+      "expect": "pick",
+      "why": "亚马逊平台生态动向，中证据（0.61）"
+    },
+    {
+      "id": "accept-ai-toy-delist",
+      "title": "圣诞旺季突遭亚马逊大规模下架，被资本狂捧的AI玩具，还是门好生意吗？",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "行业资讯",
+      "expect": "pick",
+      "why": "旺季下架风险，品类决策参考（0.61）"
+    },
+    {
+      "id": "reject-amazon-uk-soap",
+      "title": "Ross Kemp, Natalie Cassidy, and Maisie Smith star in Amazon soap",
+      "site_id": "about_amazon_uk",
+      "site_name": "Amazon UK 新闻",
+      "source": "亚马逊英国官方",
+      "expect": "reject",
+      "why": "官方源影视内容：靠 amazon 词拿 0.66 混入精选（v3 端到端实测）"
+    },
+    {
+      "id": "reject-hmrc-admin",
+      "title": "HMRC email updates, videos and webinars for tax agents and advisers",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "税务公告",
+      "expect": "reject",
+      "why": "官方源的行政通讯内容，非卖家可操作政策（v3 端到端实测 0.60 混入；修正此前把它设为 pick 的错误案例）"
+    },
+    {
+      "id": "reject-hmrc-statistics",
+      "title": "Accredited official statistics: Annual Stamp Tax Statistics",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "税务公告",
+      "expect": "reject",
+      "why": "统计公报行政产出（v3 端到端实测 0.60 混入精选）"
+    },
+    {
+      "id": "accept-hmrc-policy",
+      "title": "HMRC updates guidance on VAT for online marketplace sellers",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "税务公告",
+      "expect": "pick",
+      "why": "守住底线：官方源的实质政策变动仍须准入（防止行政词封锁误杀真政策）"
+    },
+    {
+      "id": "accept-fba-fee",
+      "title": "亚马逊英国站FBA配送费2027年1月起上调，平均涨幅3.5%",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "跨境快讯",
+      "expect": "pick",
+      "why": "费用变动 + UK 市场，直接影响利润率"
+    },
+    {
+      "id": "accept-compliance-gpsr",
+      "title": "欧盟GPSR合规检查升级：缺失欧盟责任人信息的ASIN将被下架",
+      "site_id": "cifnews",
+      "site_name": "雨果跨境",
+      "source": "行业资讯",
+      "expect": "pick",
+      "why": "EU 合规 + 下架后果，硬信号"
+    },
+    {
+      "id": "reject-entertainment",
+      "title": "亚马逊Prime Video新剧本周上线，口碑炸裂",
+      "site_id": "amazon_newsroom",
+      "site_name": "Amazon Newsroom",
+      "source": "官方新闻",
+      "expect": "reject",
+      "why": "娱乐内容噪音，官方源也不能豁免（NOISE_KEYWORDS）"
+    },
+    {
+      "id": "reject-csr",
+      "title": "亚马逊宣布在西班牙投资水资源补给与碳中和项目",
+      "site_id": "amazon_newsroom",
+      "site_name": "Amazon Newsroom",
+      "source": "官方新闻",
+      "expect": "reject",
+      "why": "企业CSR内容，对卖家无操作价值（CSR_NOISE_KEYWORDS）"
+    }
+  ]
+}

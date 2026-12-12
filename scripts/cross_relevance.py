@@ -7,6 +7,11 @@ import re
 from datetime import date, datetime, timezone
 from typing import Any
 
+try:
+    from scripts.source_registry import market_source_priors, official_site_ids, source_priors, source_site_hints
+except ModuleNotFoundError:
+    from source_registry import market_source_priors, official_site_ids, source_priors, source_site_hints
+
 # ──────────────────────────────────────────────────────────────
 # Core cross-border e-commerce keywords (strong signals)
 # ──────────────────────────────────────────────────────────────
@@ -155,6 +160,13 @@ POLICY_KEYWORDS = [
     "汇率",
     # 2026-10-23 补英文政策词（UK/EU/AU/US 本土英文源，中文词命中不了）
     "tax", "hmrc", "regulation", "new rules", "cma", "ofcom", "accc",
+    # 2026-12-12 v3 AU 站点扩充：GST 澳洲商品服务税（卖家成本直接相关）
+    "gst",
+    # 2026-12-12 v3 补召回/产品安全词：接入 OPSS/EU 安全门后，召回公告
+    # 因"不含政策词"只拿到 0.54 被阈值挡掉，而这正是 UK/EU 卖家最高优先级风险
+    "recall", "recalled", "recall notice", "product safety", "safety alert",
+    "safety gate", "withdrawn from the market", "risk of serious",
+    "safety standard", "unsafe product", "召回", "产品安全", "安全警示",
 ]
 
 LOGISTICS_KEYWORDS = [
@@ -183,68 +195,6 @@ LOGISTICS_KEYWORDS = [
     "parcels surge", "postage", "haulage", "carrier", "evri", "dpd",
 ]
 
-# ──────────────────────────────────────────────────────────────
-# Advertising & marketing keywords
-# ──────────────────────────────────────────────────────────────
-ADVERTISING_KEYWORDS = [
-    "广告",
-    "投放",
-    "竞价",
-    "cpc",
-    "cpm",
-    "cpa",
-    "roas",
-    "acos",
-    "站外推广",
-    "deal",
-    "coupon",
-    "促销",
-    "秒杀",
-    "闪购",
-    "prime day",
-    "黑五",
-    "网一",
-    "大促",
-]
-
-# ──────────────────────────────────────────────────────────────
-# Platform trend keywords
-# ──────────────────────────────────────────────────────────────
-PLATFORM_TREND_KEYWORDS = [
-    "新功能",
-    "更新",
-    "政策变更",
-    "算法",
-    "排名",
-    "权重",
-    "封号",
-    "关联",
-    "品牌备案",
-    "品牌",
-    "商标",
-    "侵权",
-    "知识产权",
-    "patent",
-    "trademark",
-    "copyright",
-]
-
-# ──────────────────────────────────────────────────────────────
-# Seller-relevance keywords (penalize if platform mentioned but none of these)
-# ──────────────────────────────────────────────────────────────
-SELLER_RELEVANCE_KEYWORDS = [
-    "卖家", "seller", "listing", "asin", "fba", "fbm", "mcf",
-    "prime", "review", "rating", "feedback", "退货", "退款",
-    "广告", "ppc", "acos", "sponsored", "bid",
-    "库存", "inventory", "补货", "发货",
-    "费用", "fee", "佣金", "commission", "费率",
-    "政策", "policy", "合规", "compliance", "规则",
-    "封号", "冻结", "受限", "suspension", "appeal",
-    "选品", "上架", "品牌", "brand", "备案",
-    "物流", "shipping", "配送", "仓储", "海外仓",
-    "vat", "关税", "tariff", "tax", "epr", "gpsr",
-]
-
 # 运营卖家词：宏观新闻豁免/行动类加分的判断基准
 # （"关税/政策"这类词不算——特朗普关税诉讼不是运营内容）
 OPERATIONAL_SELLER_WORDS = [
@@ -264,6 +214,10 @@ PLATFORM_KEYWORDS = [
     "ebay", "etsy", "walmart", "shopify", "独立站",
     "ozon", "wildberries", "jumia", "mercadolibre",
     "美客多", "乐天", "rakuten",
+    # 2026-12 v3：非目标平台此前不在词表里 → 检不出"非亚马逊"，0.60 阈值拦不住。
+    # 补入后这些平台的条目走 0.75 准入线（产品边界是 Amazon 卖家雷达）。
+    "emag", "拼多多", "coupang", "allegro", "kaufland",
+    "fnac", "bol.com", "cdiscount", "alibaba", "1688",
 ]
 
 # Site/region detection（2026-10-22 扩充：AU/FR 词太薄导致澳洲/法国信号识别不出）
@@ -279,27 +233,9 @@ SITE_KEYWORDS = {
 }
 
 # 来源站点 → 市场硬关联（本土媒体的内容天然面向该市场，不依赖标题关键词命中）
-# 2026-10-22 多站点扩充：AU/FR 本土源接入时同步建立
-# 2026-10-23 源扩充第三批：UK/EU(DE/NL)/AU/US 新源同步建立
-SOURCE_SITE_HINTS = {
-    "amalert": ["uk"],                    # UK 官方公告聚合器
-    "insideretail_au": ["au"],
-    "internetretailing_au": ["au"],
-    "powerretail_au": ["au"],
-    "lsa_fr": ["eu"],
-    "jdn_fr": ["eu"],
-    "ecommercemag_fr": ["eu"],
-    # 第三批
-    "hmrc_uk": ["uk"],                    # UK 税务海关官方
-    "tamebay": ["uk"],                    # UK 卖家媒体
-    "retailtimes_uk": ["uk"],
-    "ecommercenews_nl": ["eu"],           # NL 电商（EU 视图）
-    "shopanbieter_de": ["eu"],            # DE 电商（EU 视图）
-    "smartcompany_au": ["au"],
-    "retailbiz_au": ["au"],
-    "pymnts_us": ["us"],
-    "modernretail_us": ["us"],
-}
+# 2026-12-12 v3 Phase 1：从源注册表派生（scripts/source_registry.py 单一事实源），
+# 加/删源的 markets 在注册表改，此处零改动
+SOURCE_SITE_HINTS = source_site_hints()
 
 
 def detect_market_sites(text: str, site_id: str = "") -> list[str]:
@@ -317,65 +253,59 @@ def detect_market_sites(text: str, site_id: str = "") -> list[str]:
 
 # ──────────────────────────────────────────────────────────────
 # Noise keywords (reduce relevance)
+# ─────────────────────────────────────────────────────────────
+# 噪音与证据词表（v3 Phase 2 证据分级 · 2026-12-12）
+#
+# 语义分两层：重噪音=一票否决直接出局；条件噪音=无卖家上下文时封顶降档。
+# 原 NOISE_KEYWORDS(娱乐段)/CSR_NOISE_KEYWORDS/PROMOTION_NOISE/PICK_BLOCK_KEYWORDS
+# 四处重叠词表收敛为 HARD_NOISE_KEYWORDS 单一事实源。
 # ──────────────────────────────────────────────────────────────
-NOISE_KEYWORDS = [
-    "娱乐",
-    "明星",
-    "八卦",
-    "足球",
-    "篮球",
-    "彩票",
-    "情感",
-    "旅游",
-    "美食",
-    "游戏",
-    "动漫",
-    "综艺",
-    "电视剧",
-    "电影",
-    "音乐",
-    # Streaming / entertainment (Amazon Newsroom noise)
-    "prime video",
-    "mgm studios",
-    "emmy",
-    "艾美奖",
-    "预告片",
-    "trailer",
-    "teaser trailer",
-    "streaming",
-    "new romance",
-    "debut",
-    "premiere",
-    "romantic drama",
-    "tv series",
-    "特辑",
-    "好莱坞",
-    # 企业CSR/泛商业内容（对卖家无决策价值，如亚马逊节水补水）
+
+# 重噪音（一票否决，无上下文豁免）：娱乐影视 / 营销活动话术 / 企业CSR / 行政通讯。
+# 这些内容对卖家永远无决策价值——关键词再密也只是骗分（实测：VAT 礼包软文 0.68、
+# Prime Video 新剧 0.66、确认出席大会 0.69 混入精选）。打分层一票否决，
+# pick_verdict 引用同一词表做第二道防线。
+HARD_NOISE_KEYWORDS = [
+    # 娱乐/影视（官方源也发影视内容，靠词表而非源等级拦截）
+    "明星", "八卦", "娱乐", "综艺", "电视剧", "电影", "音乐",
+    "prime video", "mgm studios", "emmy", "艾美奖", "预告片", "trailer",
+    "teaser trailer", "streaming", "tv series", "好莱坞", "特辑",
+    "new romance", "debut", "premiere", "romantic drama",
+    "star in", "stars in", "soap opera", "sitcom", "reality show",
+    "game show", "tv drama", "new drama", "advert", "christmas advert",
+    # 营销/活动话术（不出现在事实性新闻里）
+    "免费领取", "招商会", "招商峰会", "招商经理", "报名", "门票",
+    "限时优惠", "折扣码", "优惠券", "团购", "知识星球", "课程", "培训",
+    "陪跑", "社群", "私域", "找物流", "找海外仓", "找服务", "找活动",
+    "查测评", "工具箱", "插件", "免费试用", "注册链接", "邀请码",
+    "affiliate", "西柚找词", "sif", "卖家精灵", "keepa", "helium10",
+    "jungle scout", "pacvue", "sellics", "perpetua", "aini",
+    "tool4seller", "uaalim", "brand analytics",
+    "礼包", "立减", "钜惠", "满减", "双十一", "双十二",
+    "年终盛典", "年终大促", "确认出席", "出席大会", "峰会", "巡展",
+    "对接会", "颁奖", "评选", "扫码", "添加客服", "咨询顾问",
+    "训练营", "直播报名", "品牌出海服务", "代运营", "参会", "奖项",
+    # 企业CSR（对卖家无操作价值，中英全量）
     "节水", "补水", "水资源", "碳中和", "碳排放", "可持续发展",
     "公益", "慈善", "员工福利", "企业文化", "环保奖", "绿色环保",
     "esg", "净零", "零碳", "生物多样", "社区服务",
+    "water conservation", "replenishment", "sustainability",
+    "carbon neutral", "net zero", "wildfire", "communities",
+    "charitable", "philanthropy", "donation", "volunteer",
+    "climate", "environmental", "renewable energy",
+    # 行政公报/通讯（官方源的非政策产出，卖家无操作价值）
+    "official statistics", "email updates", "videos and webinars",
 ]
 
-# 标题党/震惊体（聚合站标题党 ≠ 信息量大，命中则禁止保底抬分）
+# 标题党/震惊体：不否决但压档——"重磅！亚马逊出新规"仍是好信号，
+# "震惊！某平台高潜力赛道曝光"是弱信号标题党。命中 → 禁入 hard 档 + 档内扣分。
 CLICKBAIT_NOISE = [
     "重磅", "炸了", "震惊", "慌了", "吓人", "恐怖",
     "突发！", "紧急！", "注意！", "警惕", "小心", "避坑",
     "卖家圈", "刷屏", "炸锅",
 ]
 
-# 企业CSR内容（独立列表：命中且无卖家上下文 → 与宏观新闻同等级重罚）
-CSR_NOISE_KEYWORDS = [
-    "节水", "补水", "水资源", "碳中和", "碳排放", "可持续发展",
-    "公益", "慈善", "员工福利", "企业文化", "环保奖", "绿色环保",
-    "esg", "净零", "零碳", "生物多样", "社区服务",
-    # 英文标题（Amazon Newsroom等官方源用英文发布）
-    "water conservation", "replenishment", "sustainability",
-    "carbon neutral", "net zero", "wildfire", "communities",
-    "charitable", "philanthropy", "donation", "volunteer",
-    "climate", "environmental", "renewable energy",
-]
-
-# 宏观贸易/产业新闻（泛宏观，非卖家直接相关，命中则重罚）
+# 宏观贸易/产业新闻（条件噪音：有卖家上下文降档，无 → 封顶 0.35 出局）
 MACRO_NOISE_KEYWORDS = [
     "贸易战", "关税战", "反倾销", "出口管制", "制裁",
     "中欧贸易", "中美贸易", "逆差", "顺差",
@@ -389,7 +319,8 @@ MACRO_NOISE_KEYWORDS = [
     "诉讼", "起诉", "集体诉讼", "投诉至", "抗议", "罢工",
     ]
 
-# 企业财务/资本新闻（如"亚马逊市值破3万亿"，对卖家决策价值低，即使含平台词也降权）
+# 企业财务/资本新闻（条件噪音：无运营卖家词 → 封顶 0.45；
+# "亚马逊市值破3万亿"即使含平台词也压不出决策价值，"财报显示卖家增长"例外降一档）
 CORPORATE_FINANCE_NOISE = [
 "市值", "财报", "营收", "利润", "股价", "估值",
 "上市", "IPO", "港交所", "纳斯达克", "纽交所",
@@ -412,52 +343,83 @@ DOMESTIC_ECOMMERCE_NOISE = [
     "外卖",
 ]
 
-# Promotional / non-news content noise
-PROMOTION_NOISE = [
-    "免费领取",
-    "招商会",
-    "招商峰会",
-    "招商经理",
-    "报名",
-    "门票",
-    "限时优惠",
-    "折扣码",
-    "优惠券",
-    "团购",
-    "知识星球",
-    "课程",
-    "培训",
-    "陪跑",
-    "社群",
-    "私域",
-    "找物流",
-    "找海外仓",
-    "找服务",
-    "找活动",
-    "查测评",
-    "工具箱",
-    "插件",
-    "免费试用",
-    "注册链接",
-    "邀请码",
-    "affiliate",
-    "西柚找词",
-    "sif",
-    "卖家精灵",
-    "keepa",
-    "helium10",
-    "jungle scout",
-    "pacvue",
-    "sellics",
-    "perpetua",
-    "aini",
-    "tool4seller",
-    "uaalim",
-    "brand analytics",
+# UGC 求助信号（v3 Phase 2：并入噪音维度统一维护）
+# community 源已在 pick_verdict 整拦；这里是非 community 源转载求助帖的兜底。
+# 命中 → 封顶 0.50（精选线 0.60 之下必拦），is_cross_related 保持 True 留全量视图。
+UGC_HELP_SIGNALS = [
+    "求助", "请问", "大神", "有没有人", "求分享", "求真实", "求经验",
+    "求解答", "在线等", "急急急", "各位大佬", "大佬们", "求指导",
+    "求救", "新手求教", "新人求教", "支支招",
 ]
 
+# ─────────────────────────────────────────────────────────────
+# v3 Phase 2 证据分级词表（核心机制）
+# 档位：硬证据 0.90+ = 行动信号 × 硬背书（官方源/明确日期/官方动作词）
+#       中证据 0.70+ = 行动信号（无背书）或平台生态事件（须有平台词）
+#       弱证据 ≤0.69 = 仅平台词/泛电商词——档内微调不决定准入，
+#                       非目标平台 0.75 准入线永远过不去
 # ──────────────────────────────────────────────────────────────
-# English signal regex
+
+# 行动信号：内容包含"卖家必须做出反应 / 直接改变运营成本或风险"的实质变动
+EVIDENCE_ACTION_KEYWORDS = [
+    # 政策/规则/合规变动
+    "政策", "新规", "规则", "法规", "合规", "compliance", "regulation",
+    "生效", "实施", "变更", "要求", "强制", "禁止", "禁售", "下架",
+    "ban", "prohibit", "restrict", "require", "mandatory", "enforce",
+    "obligation", "obligations",
+    # 截止/时限
+    "截止", "deadline", "限期", "最后期限", "倒计时", "窗口期",
+    # 费用变动
+    "费用", "费率", "涨价", "上调", "降价", "佣金", "配送费", "仓储费",
+    "fee", "fees", "surcharge",
+    # 税务
+    "vat", "gst", "关税", "tariff", "税", "tax", "epr", "gpsr", "ppwr",
+    "ukca", "deleg",
+    # 账号安全/处罚
+    "封号", "冻结", "受限", "移除", "召回", "recall", "suspension",
+    "申诉", "appeal", "审核", "严查", "突查", "整治", "罚款", "警告",
+    "suspend", "investigation",
+    # 产品安全
+    "产品安全", "product safety", "safety alert", "unsafe product",
+    # 物流时效
+    "物流", "时效", "运费", "清关", "customs",
+    # 大促节点（卖家运营日历）
+    "prime day", "黑五", "网一", "大促", "旺季",
+]
+
+# 平台生态事件：新站点/新功能/新工具/生态动作。须同时有平台词才构成中证据
+# （防品牌新品发布——"Eureka Pet Co launches Holiday bundles"——蹭事件词进中档）
+EVIDENCE_PLATFORM_EVENT_KEYWORDS = [
+    "上线", "推出", "开站", "开通", "开放", "新站点", "新功能", "新工具",
+    "收购", "合作", "试点", "招募", "入驻", "官宣",
+    "launch", "launches", "launched", "launching",
+    "introduce", "introduced", "rolls out", "roll out",
+    "opens", "opened", "new marketplace", "new feature",
+    "acquisition", "acquire", "partnership", "pilot", "beta",
+    "expand", "expands", "shut down", "closes",
+]
+
+# 官方动作词（硬背书之一）：内容直接陈述官方主体的动作
+EVIDENCE_OFFICIAL_ACTION_KEYWORDS = [
+    "官宣", "官方宣布", "发布公告", "发布通知", "正式通知", "发送邮件",
+    "seller central", "卖家中心", "后台通知",
+    "announce", "announced", "announces", "officially", "confirmed",
+    "issued", "published", "statement", "notice to sellers",
+]
+
+# 明确日期（硬背书之一）：中文"12月22日/2026年11月"或英文"December 13"
+EVIDENCE_DATE_RE = re.compile(
+    r"(?:\d{1,2}\s*月\s*\d{1,2}\s*[日号]"
+    r"|\d{4}\s*年\s*\d{1,2}\s*月"
+    r"|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+    r"jul(?:y)?|aug(?:ust)?|sep(?:t)?(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
+    r"dec(?:ember)?)\s+\d{1,2}"
+    r"|\d{1,2}\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+    r"jul(?:y)?|aug(?:ust)?|sep(?:t)?(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
+    r"dec(?:ember)?))",
+    re.IGNORECASE,
+)
+
 # ──────────────────────────────────────────────────────────────
 EN_SIGNAL_RE = re.compile(
     r"(?i)(?<![a-z0-9])("
@@ -495,60 +457,14 @@ _CURRENT_YEAR = date.today().year
 
 # ──────────────────────────────────────────────────────────────
 # Source priors: base scores for trusted sources
+# 2026-12-12 v3 Phase 1：从源注册表派生（scripts/source_registry.py 单一事实源），
+# prior 分层注释见注册表；死源条目（amazon_news/shopee_news/tophub/payoneer 等
+# 14 个已无任何归档记录的 id）随注册表收敛一并清除
 # ──────────────────────────────────────────────────────────────
-SOURCE_PRIORS = {
-    # Official / platform sources (high credibility, focused content)
-    "amazon_news": 0.20,
-    "amazon_newsroom": 0.20,
-    "shopee_news": 0.20,
-    "lazada_news": 0.20,
-    "temu_news": 0.20,
-    "amazon_ads": 0.30,
-    "shopify_blog": 0.25,
-    "seller_central": 0.25,
-    # Industry analysis (high quality, original insights)
-    "marketplace_pulse": 0.20,
-    "ecommercenews": 0.20,
-    "channelx": 0.20,
-    # Aggregators / curated news
-    "amz123": 0.15,
-    "cifnews": 0.10,
-    "ennews": 0.10,
-    "tophub": 0.10,
-    "ecomengine": 0.10,
-    # Amazon official announcement aggregator (curated seller-side updates)
-    "amalert": 0.20,
-    # Community / user-generated (lowest prior)
-    "wearesellers": 0.05,
-    "kjds365": 0.05,
-    # 2026-10-22 多站点扩充：AU 本土源（澳洲站市场视图数据基座）
-    "insideretail_au": 0.15,
-    "internetretailing_au": 0.15,
-    "powerretail_au": 0.10,
-    # 2026-10-23 源扩充第三批：UK/EU/AU/US 本土源
-    # prior 分层：官方监管(0.20) > 卖家专业媒体(0.15) > 行业零售(0.10) > 泛商业(0.05)
-    "hmrc_uk": 0.20,
-    "tamebay": 0.15,
-    "retailtimes_uk": 0.10,
-    "ecommercenews_nl": 0.15,
-    "shopanbieter_de": 0.10,
-    "smartcompany_au": 0.05,
-    "retailbiz_au": 0.10,
-    "pymnts_us": 0.10,
-    "modernretail_us": 0.10,
-    # 2026-10-22 多站点扩充：FR 本土源（法国站→EU 市场视图数据基座）
-    "lsa_fr": 0.15,
-    "jdn_fr": 0.15,
-    "ecommercemag_fr": 0.10,
-    # Remaining (low volume / niche)
-    "payoneer": 0.15,
-    "worldfirst": 0.15,
-    "pingpong": 0.10,
-    "crossborder_ebay": 0.15,
-    "walmart_seller": 0.15,
-    "google_shopping": 0.10,
-    "meta_ads": 0.10,
-}
+SOURCE_PRIORS = source_priors()
+
+# 官方源集合（证据分级：官方源=硬背书之一，2026-12-12 v3 Phase 2 从注册表派生）
+OFFICIAL_SITE_IDS = official_site_ids()
 
 # Sources that are always cross-border relevant by default
 # NOTE: Removed — all sources now go through unified keyword scoring.
@@ -727,26 +643,36 @@ REASON_RULES: list[tuple[str, list[str], str]] = [
 ]
 
 
-def _why_for_text(text: str, label: str) -> str:
+_WHY_LABEL = {
+    "seller_action": "卖家操作事项",
+    "policy_update": "政策变动",
+    "fee_logistics": "费用物流变动",
+    "advertising": "广告投放变化",
+    "listing_product": "选品上架变化",
+    "platform_trend": "平台趋势",
+    "compliance_deadline": "合规截止节点",
+    "general": "行业动态",
+}
+
+
+def _why_for_text(text: str, label: str,
+                  signals: list[str] | None = None,
+                  sites: list[str] | None = None) -> str:
     """按关键词规则生成一句话"为什么值得关注"。
 
     命中多条时取第一个（规则按决策价值排序：合规截止 > 封号 > 费用 > …）。
-    未命中任何规则时按 label 兜底。
+    未命中任何规则时不返回空泛套话，而是拼出可核查的证据
+    （维度 + 命中的信号词 + 市场），让用户能自判是否相关。
     """
     for _, kws, reason in REASON_RULES:
         if contains_any_keyword(text, kws):
             return reason
-    fallback = {
-        "seller_action": "卖家运营相关信号",
-        "policy_update": "政策相关更新",
-        "fee_logistics": "费用/物流相关更新",
-        "advertising": "广告相关更新",
-        "listing_product": "产品/listing 相关更新",
-        "platform_trend": "平台趋势动态",
-        "compliance_deadline": "合规截止类信号",
-        "general": "跨境电商行业动态",
-    }
-    return fallback.get(label, "跨境电商行业动态")
+    label_cn = _WHY_LABEL.get(label, "行业动态")
+    evidence = "/".join((signals or [])[:3])
+    market = "+".join(s.upper() for s in (sites or []) if s in ("uk", "eu", "au", "us"))
+    if evidence or market:
+        return f"{label_cn}｜命中 {evidence or '—'}" + (f"｜{market}" if market else "")
+    return f"{label_cn}｜未命中具体规则，需结合原文判断"
 
 
 def _result(
@@ -757,9 +683,10 @@ def _result(
     reason: str,
     signals: list[str] | None = None,
     noise: list[str] | None = None,
+    evidence: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a standardized result dict."""
-    return {
+    out = {
         "is_cross_related": bool(is_cross_related),
         "score": round(max(0.0, min(1.0, score)), 2),
         "label": label,
@@ -767,6 +694,9 @@ def _result(
         "signals": signals or [],
         "noise": noise or [],
     }
+    if evidence is not None:
+        out["evidence"] = evidence
+    return out
 
 
 # ──────────────────────────────────────────────────────────────
@@ -775,275 +705,196 @@ def _result(
 
 
 def score_cross_relevance(record: dict[str, Any]) -> dict[str, Any]:
-    """Return an explainable cross-border e-commerce relevance score.
+    """证据分级打分 v2（v3 Phase 2，2026-12-12）。
 
-    Scoring formula:
-        score = source_prior + keyword_bonus + signal_count_bonus - noise_penalty
+    score 语义从"关键词密度分"升级为"证据强度分"，三档：
+      hard   0.90+  行动信号 × 硬背书（官方源 / 明确日期 / 官方动作词）
+      medium 0.70+  行动信号（无背书）或平台生态事件（须有平台词）
+      weak   ≤0.69  仅平台词/泛电商词——档内微调不决定准入，
+                     非目标平台 0.75 准入线永远过不去
+    重噪音（娱乐影视/营销话术/CSR/行政通讯）一票否决直接出局；
+    宏观/财务（无卖家上下文）封顶 0.35/0.45，UGC 求助信号封顶 0.50。
 
-    Args:
-        record: Dict with keys: site_id, title, source, site_name, url
-
-    Returns:
-        Dict with: is_cross_related, score, label, reason, signals, noise
+    接口与返回结构兼容 v1，新增 evidence 字段（档位+依据词）供
+    产物与 golden set 评测消费。
     """
     site_id = str(record.get("site_id") or "")
     title = str(record.get("title") or "")
-    source = str(record.get("source") or "")
-    site_name = str(record.get("site_name") or "")
-    url = str(record.get("url") or "")
     # 打分只基于标题！source/site_name 是来源元数据（如"跨境资讯"/"亿恩网"），
-    # 混入会导致所有条目自带"跨境"强信号+0.60保底（2026-08-04修复）
+    # 混入会导致所有条目自带"跨境"强信号（2026-08-04 修复的边界保持不变）
     text = title.lower()
 
-    # Gather signals
+    # ── 信号收集（正向词表沿用 v1 体系）─────────────
     cross_signals = matched_keywords(text, CROSS_KEYWORDS)
     ecommerce_signals = matched_keywords(text, ECOMMERCE_KEYWORDS)
     policy_signals = matched_keywords(text, POLICY_KEYWORDS)
     logistics_signals = matched_keywords(text, LOGISTICS_KEYWORDS)
     all_good_signals = cross_signals + ecommerce_signals + policy_signals + logistics_signals
 
-    noise = matched_keywords(text, NOISE_KEYWORDS) + matched_keywords(text, DOMESTIC_ECOMMERCE_NOISE) + matched_keywords(text, PROMOTION_NOISE)
-    macro_noise = matched_keywords(text, MACRO_NOISE_KEYWORDS) + matched_keywords(text, CSR_NOISE_KEYWORDS)
-    source_prior = SOURCE_PRIORS.get(site_id, 0.0)
-
-    # ── Analyze signal strength ────────────────────────────────
     has_cross = contains_meaningful_cross_signal(text)
     has_ecommerce = contains_any_keyword(text, ECOMMERCE_KEYWORDS)
     has_en_signal = EN_SIGNAL_RE.search(text) is not None
-    # 政策/物流信号（关税/邮政/法规等对卖家有直接影响的词）
     has_policy_logistics = bool(policy_signals or logistics_signals)
-
-    # Seller-relevance penalty: if platform keyword present but no seller-relevance keyword
     has_platform = contains_any_keyword(text, PLATFORM_KEYWORDS)
-    has_seller_relevance = contains_any_keyword(text, SELLER_RELEVANCE_KEYWORDS)
 
-    # 本土源兜底通道（2026-10-23 新增）：UK/EU/AU/US 运营市场的本土源内容，
-    # 命中政策/物流信号时允许进入精选链路（如 HMRC 关税公告、本土邮政运力变化）。
-    # 纯零售软文（无政策/物流/跨境信号）仍被下面的无信号早返回拦截。
-    LOCAL_MARKET_SOURCE_HINTS = SOURCE_SITE_HINTS.get(site_id, [])
-    is_local_market_source = bool(LOCAL_MARKET_SOURCE_HINTS)
+    source_prior = SOURCE_PRIORS.get(site_id, 0.0)
+    is_official_source = site_id in OFFICIAL_SITE_IDS
 
-    # ── No signal at all ───────────────────────────────────────
+    # ── 无任何跨境/电商信号 → 早退（口径沿用）────────
     if not (has_cross or has_ecommerce or has_en_signal or has_policy_logistics):
-        return _result(
-            is_cross_related=False,
-            score=source_prior + (0.15 if has_ecommerce else 0.0),
-            label="not_cross",
-            reason="missing_cross_border_signal",
-            signals=all_good_signals,
-            noise=noise,
-        )
+        return _result(is_cross_related=False, score=source_prior, label="not_cross",
+                       reason="missing_cross_border_signal", signals=all_good_signals)
 
-    # ── Domestic e-commerce noise without cross-border signal ──
-    domestic_noise = matched_keywords(text, DOMESTIC_ECOMMERCE_NOISE)
-    if domestic_noise and not has_cross and not has_en_signal:
-        return _result(
-            is_cross_related=False,
-            score=0.20 + source_prior,
-            label="domestic_ecommerce_noise",
-            reason="domestic_ecommerce_without_cross_border_signal",
-            signals=all_good_signals,
-            noise=noise,
-        )
+    # ── 国内电商噪音早退（口径沿用）─────────────────
+    if matched_keywords(text, DOMESTIC_ECOMMERCE_NOISE) and not has_cross and not has_en_signal:
+        return _result(is_cross_related=False, score=0.20 + source_prior,
+                       label="domestic_ecommerce_noise",
+                       reason="domestic_ecommerce_without_cross_border_signal",
+                       signals=all_good_signals)
 
-    # ── General noise without strong signal ────────────────────
-    general_noise = matched_keywords(text, NOISE_KEYWORDS)
-    if general_noise and not has_cross:
-        return _result(
-            is_cross_related=False,
-            score=0.25 + source_prior,
-            label="noise",
-            reason="noise_without_strong_cross_border_signal",
-            signals=all_good_signals,
-            noise=noise,
-        )
+    # ── 一票否决：重噪音（娱乐/营销话术/CSR/行政通讯）──
+    # 绝对出局无豁免——这些内容对卖家永远无决策价值，关键词再密也只是骗分
+    hard_noise = matched_keywords(text, HARD_NOISE_KEYWORDS)
+    if hard_noise:
+        return _result(is_cross_related=False, score=min(0.25, source_prior),
+                       label="noise", reason="hard_noise_veto",
+                       signals=all_good_signals, noise=hard_noise)
 
-    # ── Calculate score ────────────────────────────────────────
-    # Base score from signal type
-    if has_cross:
-        base = 0.50
-    elif has_policy_logistics:
-        base = 0.35  # 政策/物流信号（关税/邮政/法规等）中等基础分
-    elif has_en_signal:
-        base = 0.40
-    else:
-        base = 0.30
+    # ── 证据档位判定 ─────────────────────────────────
+    action_hits = matched_keywords(text, EVIDENCE_ACTION_KEYWORDS)
+    event_hits = matched_keywords(text, EVIDENCE_PLATFORM_EVENT_KEYWORDS)
+    official_action_hits = matched_keywords(text, EVIDENCE_OFFICIAL_ACTION_KEYWORDS)
 
-    # Bonus for multiple signals (capped)
-    signal_count = len(set(all_good_signals))
-    signal_bonus = min(0.20, 0.04 * signal_count)
+    has_action = bool(action_hits)
+    # 事件通道要求平台词：防品牌新品发布蹭事件词进中档
+    has_event = bool(event_hits) and has_platform
 
-    # Penalty for noise (capped)
-    noise_penalty = min(0.15, 0.03 * len(noise)) if noise else 0.0
+    backing = None
+    if is_official_source:
+        backing = "official_source"
+    elif EVIDENCE_DATE_RE.search(title):
+        backing = "explicit_date"
+    elif official_action_hits:
+        backing = "official_action"
 
-    # Penalty for titles referencing a past year (stale evergreen content)
-    year_penalty = 0.0
-    title = str(record.get("title") or "")
-    year_matches = _PAST_YEAR_STALE_RE.findall(title)
-    for ym in year_matches:
+    # 标题党压档：命中 CLICKBAIT 不信任为硬证据（降为 medium + 档内扣分）
+    has_clickbait = contains_any_keyword(text, CLICKBAIT_NOISE)
+
+    tier = "weak"
+    if has_action or has_event:
+        tier = "medium" if (backing is None or has_clickbait) else "hard"
+
+    score = {"hard": 0.92, "medium": 0.72, "weak": 0.52}[tier]
+
+    # ── 档内微调（档位才是准入主信号，微调只做排序细分）──
+    # 源先验只做档内微调：v1 的 prior 直接加 0~0.3 是弱证据源骗分混入精选的主因
+    score += 0.03 if is_official_source else (0.01 if source_prior > 0 else 0.0)
+
+    # 市场关联（运营市场 uk/eu/au 取最高一档；口径与 cross_sites 一致）
+    sites = detect_market_sites(text, site_id=site_id)
+    if "uk" in sites:
+        score += 0.06
+    elif any(m in sites for m in ("eu", "au")):
+        score += 0.04
+
+    # Amazon 平台（核心平台）
+    amazon_keywords = ["亚马逊", "amazon", "fba", "fbm", "prime", "seller central"]
+    has_amazon = contains_any_keyword(text, amazon_keywords)
+    if has_amazon:
+        score += 0.06
+        if "uk" in sites:
+            score += 0.03
+
+    # 多信号密度（同档内的排序细分）
+    if len(set(all_good_signals)) >= 6:
+        score += 0.02
+    if has_clickbait:
+        score -= 0.05
+
+    # 竞品平台（无 Amazon 上下文）
+    competitor_platforms = ["temu", "拼多多跨境", "shopee", "虾皮", "shein", "希音",
+                            "tiktok shop", "tiktok电商", "lazada", "速卖通",
+                            "aliexpress", "ebay", "walmart", "沃尔玛", "emag",
+                            "coupang", "allegro", "kaufland", "fnac", "bol.com"]
+    has_competitor = contains_any_keyword(text, competitor_platforms) and not has_amazon
+    if has_competitor:
+        score -= 0.08
+
+    # 非目标市场且无 uk/eu/au 关联
+    non_target_market_keywords = ["印度", "india", "俄罗斯", "ozon", "wildberries",
+                                  "中东", "noon", "迪拜", "沙特", "阿联酋",
+                                  "日本站", "加拿大站"]
+    if contains_any_keyword(text, non_target_market_keywords) and not any(
+            m in sites for m in ("uk", "eu", "au")):
+        score -= 0.08
+
+    # 时效微调：新闻雷达价值在"新"
+    pub_dt = None
+    pub = record.get("published_at")
+    if isinstance(pub, datetime):
+        pub_dt = pub
+    elif isinstance(pub, str) and pub:
+        for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%d %H:%M:%S%z",
+                    "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+            try:
+                pub_dt = datetime.strptime(pub, fmt)
+                break
+            except ValueError:
+                continue
+    if pub_dt is not None:
+        if pub_dt.tzinfo is None:
+            pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+        age_hours = (datetime.now(timezone.utc) - pub_dt).total_seconds() / 3600
+        if 0 <= age_hours < 6:
+            score += 0.02
+        elif age_hours >= 24:
+            score -= 0.03
+
+    # 过去年份旧文降权（防常青内容冒充新信号）
+    for ym in _PAST_YEAR_STALE_RE.findall(title):
         try:
             y = int(ym)
             if y < _CURRENT_YEAR - 1:
-                year_penalty = max(year_penalty, 0.25)  # 2+ years old → heavy penalty
+                score -= 0.20
             elif y < _CURRENT_YEAR:
-                year_penalty = max(year_penalty, 0.15)  # 1 year old → moderate penalty
+                score -= 0.10
         except ValueError:
             pass
 
-    score = source_prior + base + signal_bonus - noise_penalty - year_penalty
+    # ── 条件噪音封顶（有卖家上下文则降权而非出局）────
+    noise: list[str] = list(hard_noise)
+    has_seller_ctx = (contains_any_keyword(text, OPERATIONAL_SELLER_WORDS)
+                      or has_platform or has_amazon)
+    macro_noise = matched_keywords(text, MACRO_NOISE_KEYWORDS)
+    if macro_noise and not has_seller_ctx:
+        score = min(score, 0.35)
+        noise += macro_noise
+    corp_noise = matched_keywords(text, CORPORATE_FINANCE_NOISE)
+    if corp_noise:
+        noise += corp_noise
+        if contains_any_keyword(text, OPERATIONAL_SELLER_WORDS):
+            score -= 0.05
+        else:
+            score = min(score, 0.45)
+    ugc_noise = matched_keywords(text, UGC_HELP_SIGNALS)
+    if ugc_noise:
+        noise += ugc_noise
+        score = min(score, 0.50)
 
-    # Penalize platform news without seller-relevance keywords
-    if has_platform and not has_seller_relevance:
-        score -= 0.15
-
-    # ── UK/EU 市场加分（英国站卖家核心市场）────────────────
-    uk_keywords = ["英国站", "uk站", "amazon.co.uk", "英区", "英代", "英国",
-                   "欧英站", "英欧站", ".co.uk"]
-    has_uk = contains_any_keyword(text, uk_keywords)
-    eu_keywords = ["欧洲站", "欧洲", "欧盟", "欧元", "欧区",
-                   "德国站", "法国站", "意大利站", "西班牙站", "荷兰站"]
-    has_eu = contains_any_keyword(text, eu_keywords)
-
-    # Amazon platform boost (亚马逊是核心平台) — 提前定义供宏观惩罚判断
-    amazon_keywords = ["亚马逊", "amazon", "fba", "fbm", "prime", "seller central"]
-    has_amazon = contains_any_keyword(text, amazon_keywords)
-
-    # 宏观新闻/企业CSR重罚：命中宏观词 且 无卖家/平台/Amazon上下文 → -0.30
-    # （如空客和解/中欧贸易战/去工业化等对卖家无决策价值的宏观新闻）
-    # 注意：裸"英国/欧洲"不算卖家上下文——空客新闻含"英国"但对卖家无用
-    macro_penalty = 0.0
-    if matched_keywords(text, MACRO_NOISE_KEYWORDS):
-        has_seller_ctx = (contains_any_keyword(text, OPERATIONAL_SELLER_WORDS)
-                          or has_platform or has_amazon)
-        if not has_seller_ctx:
-            macro_penalty = 0.30
-
-    # 企业CSR内容：即使含平台词（如"亚马逊节水补水"）也重罚，除非有卖家词
-    csr_penalty = 0.0
-    if matched_keywords(text, CSR_NOISE_KEYWORDS) and not has_seller_relevance:
-        csr_penalty = 0.30
-
-    # 企业财务/资本新闻（市值/财报/IPO等）：即使含平台词也降权，除非有卖家词
-    # 例："亚马逊市值首次突破3万亿美元"——含"亚马逊"但非卖家决策内容
-    corp_penalty = 0.0
-    if matched_keywords(text, CORPORATE_FINANCE_NOISE) and not has_seller_relevance:
-        corp_penalty = 0.15
-
-    # 宏观新闻背景下 UK/EU boost 减半（"中欧贸易战重创欧洲工业"不该靠"欧洲"拿高分）
-    if has_uk:
-        score += 0.12 if not macro_penalty else 0.06  # UK-specific: 最高优先级
-    elif has_eu:
-        score += 0.08 if not macro_penalty else 0.04  # EU: 高优先级（政策法规直接影响英国站卖家）
-
-    if has_amazon:
-        score += 0.12  # Amazon 是核心平台，权重最高（2026-08-04 从0.08提升）
-        if has_uk:
-            score += 0.05  # Amazon UK 叠加：同时提及"英国"+"亚马逊"额外加分
-
-    # 纯竞品平台降权：Temu/Shopee/SHEIN/TikTok Shop等竞品平台，无Amazon词 → -0.10
-    # （英国站Amazon卖家不关注竞品平台的泛新闻）
-    competitor_platforms = ["temu", "拼多多跨境", "shopee", "虾皮", "shein", "希音",
-                            "tiktok shop", "tiktok电商", "lazada", "速卖通",
-                            "aliexpress", "ebay", "walmart", "沃尔玛"]
-    if contains_any_keyword(text, competitor_platforms) and not has_amazon:
-        score -= 0.10
-
-    # 决策价值分层：L1行动类内容（政策/合规截止/卖家行动）保底额外加分
-    # 对卖家：政策变更/合规截止/费用调整/封号冻结直接影响运营，必须置顶
-    l1_action_keywords = [
-        "政策", "政策变更", "新规", "规则", "合规", "compliance", "法规",
-        "截止", "deadline", "最后期限", "限期", "生效", "变更",
-        "费用", "费", "涨价", "上调", "调整", "佣金", "费率",
-        "封号", "冻结", "受限", "suspension", "appeal", "申诉",
-        "禁止", "取消", "收紧", "严查", "审核",
-        "ppwr", "gpsr", "epr", "ukca", "英代", "欧代",
-        "vat", "关税", "tariff", "tax",
-    ]
-    l1_hits = matched_keywords(text, l1_action_keywords)
-    l1_action = bool(l1_hits) and (contains_any_keyword(text, OPERATIONAL_SELLER_WORDS) or has_amazon)
-    if l1_action:
-        score += 0.08  # 行动类内容加权（2026-08-04新增：决策价值分层）
-
-    # 时效微调：24h窗口内 <6h 的新闻额外 +0.03（新闻雷达价值在"新"）
-    try:
-        pub = record.get("published_at")
-        pub_dt = None
-        if isinstance(pub, datetime):
-            pub_dt = pub
-        elif isinstance(pub, str) and pub:
-            for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%d %H:%M:%S%z",
-                        "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S"):
-                try:
-                    pub_dt = datetime.strptime(pub, fmt)
-                    break
-                except ValueError:
-                    continue
-        if pub_dt is not None and pub_dt.tzinfo is None:
-            pub_dt = pub_dt.replace(tzinfo=timezone.utc)
-        if pub_dt is not None:
-            age_hours = (datetime.now(timezone.utc) - pub_dt).total_seconds() / 3600
-            if 0 <= age_hours < 6:
-                score += 0.03
-            elif age_hours >= 24:
-                score -= 0.05  # 超24h旧闻微降权
-    except Exception:
-        pass
-
-    # 宏观新闻/企业CSR/财务新闻惩罚统一应用（在全部加分后扣减，避免被保底逻辑抵消）
-    score -= (macro_penalty + csr_penalty + corp_penalty)
-
-    # UK/EU compliance boost (合规政策对于英国站卖家是高优先级)
-    compliance_keywords = ["ppwr", "gpsr", "epr", "ukca", "ce marking", "英代", "欧代"]
-    if contains_any_keyword(text, compliance_keywords):
-        score += 0.05
-
-    # 非目标市场降权（避免印度/俄罗斯/中东等非相关市场占据精选）
-    # 2026-10-23 移除"澳洲站"：AU 已是运营站点（产品雷达AU站），不再当非目标市场降权
-    non_target_market_keywords = [
-        "印度", "印度站", "india",
-        "俄罗斯", "俄", "ozon", "wildberries",
-        "中东", "noon", "迪拜", "沙特", "阿联酋",
-        "日本站", "加拿大站",
-    ]
-    has_non_target = contains_any_keyword(text, non_target_market_keywords)
-    if has_non_target and not (has_uk or has_eu):
-        score -= 0.10  # 非目标市场且无UK/EU关联 → 降权
-        if not has_amazon:
-            score -= 0.05  # 非Amazon的非目标市场 → 额外降权
-
-    # 非Amazon平台降权（非核心平台，不与上面重复计算）
-    non_amazon_platforms = ["ebay", "shopee", "lazada", "walmart", "jumia",
-                            "美客多", "mercadolibre", "depop"]
-    if contains_any_keyword(text, non_amazon_platforms) and not has_amazon:
-        score -= 0.15
-
-    # Ensure threshold for strong signals
-    # 注意：命中宏观/CSR/财务噪音、推广内容、标题党或竞品平台的条目不享受保底抬分
-    # （否则惩罚会被max()抵消）
-    promo_hits = matched_keywords(text, PROMOTION_NOISE)
-    clickbait_hits = matched_keywords(text, CLICKBAIT_NOISE)
-    has_competitor = (contains_any_keyword(text, competitor_platforms) and not has_amazon)
-    if (macro_penalty == 0.0 and csr_penalty == 0.0 and corp_penalty == 0.0
-            and not promo_hits and not clickbait_hits and not has_competitor):
-        if has_cross:
-            score = max(score, CROSS_RELEVANCE_THRESHOLD)
-        elif has_en_signal and has_ecommerce:
-            score = max(score, CROSS_RELEVANCE_THRESHOLD)
-        elif has_policy_logistics and (has_uk or has_eu):
-            # 政策/物流信号 + UK/EU上下文 → 允许过线（如皇家邮政关税提醒）
-            score = max(score, CROSS_RELEVANCE_THRESHOLD)
-        elif is_local_market_source and has_policy_logistics:
-            # 本土源政策/物流兜底（2026-10-23）：HMRC关税/澳洲邮政运力等
-            # 本土政策物流内容对对应站点有决策价值，允许过线
-            score = max(score, CROSS_RELEVANCE_THRESHOLD)
+    evidence = {
+        "tier": tier,
+        "action": (action_hits or event_hits)[:6],
+        "backing": backing,
+    }
 
     return _result(
         is_cross_related=True,
         score=score,
         label=_label_for_text(text, has_ecommerce),
-        reason="matched_cross_border_signal" if has_cross else "matched_ecommerce_signal",
+        reason=f"{tier}_evidence",
         signals=all_good_signals,
         noise=noise,
+        evidence=evidence,
     )
 
 
@@ -1062,43 +913,15 @@ def score_cross_relevance(record: dict[str, Any]) -> dict[str, Any]:
 # ──────────────────────────────────────────────────────────────
 
 # 各市场视角下的来源站点先验分（本土源最高，官方源次之，聚合源最低）
-MARKET_SOURCE_PRIORS: dict[str, dict[str, float]] = {
-    "uk": {
-        "hmrc_uk": 0.35, "amalert": 0.30, "tamebay": 0.25, "retailtimes_uk": 0.20,
-        "amazon_newsroom": 0.15, "sp_api": 0.15, "amazon_ads": 0.15,
-        "amazon_seller_blog": 0.15, "gs_amazon": 0.10,
-        "marketplace_pulse": 0.12, "ecommercenews": 0.10, "channelx": 0.10,
-        "amz123": 0.08, "amzdh": 0.08, "cifnews": 0.08, "ennews": 0.08,
-        "ecomengine": 0.08, "wearesellers": 0.05, "kjds365": 0.05,
-    },
-    "eu": {
-        "lsa_fr": 0.30, "jdn_fr": 0.30, "ecommercenews_nl": 0.25,
-        "shopanbieter_de": 0.25, "ecommercemag_fr": 0.25,
-        "ecommercenews": 0.20, "marketplace_pulse": 0.12, "channelx": 0.10,
-        "amazon_newsroom": 0.10, "gs_amazon": 0.10,
-        "amz123": 0.08, "amzdh": 0.08, "cifnews": 0.08, "ennews": 0.08,
-    },
-    "au": {
-        "insideretail_au": 0.30, "internetretailing_au": 0.28,
-        "powerretail_au": 0.25, "smartcompany_au": 0.25, "retailbiz_au": 0.22,
-        "channelx": 0.12, "marketplace_pulse": 0.12,
-        "amazon_newsroom": 0.10,
-        "amz123": 0.10, "amzdh": 0.10, "cifnews": 0.10, "ennews": 0.10,
-    },
-    "us": {
-        "pymnts_us": 0.28, "modernretail_us": 0.25,
-        "amazon_newsroom": 0.18, "sp_api": 0.15, "amazon_ads": 0.15,
-        "amazon_seller_blog": 0.15, "marketplace_pulse": 0.15,
-        "channelx": 0.10, "amz123": 0.08, "amzdh": 0.08, "cifnews": 0.08,
-    },
-}
+# 2026-12-12 v3 Phase 1：从源注册表派生（scripts/source_registry.py 单一事实源）
+MARKET_SOURCE_PRIORS: dict[str, dict[str, float]] = market_source_priors()
 
 # 任何市场视角下都算"有决策价值"的行动类关键词（合规/费用/账号/物流/广告/大促）
 MARKET_ACTION_KEYWORDS = [
     "政策", "合规", "compliance", "新规", "法规", "生效", "截止", "deadline",
     "费用", "fee", "涨价", "上调", "佣金", "费率", "仓储费", "配送费",
     "封号", "冻结", "受限", "suspension", "appeal", "申诉",
-    "vat", "关税", "tariff", "tax", "epr", "gpsr", "ppwr", "ukca",
+    "vat", "关税", "tariff", "tax", "gst", "epr", "gpsr", "ppwr", "ukca",
     "ce marking", "英代", "欧代", "fda", "cpsc", "ftc",
     "fba", "物流", "配送", "仓储", "海外仓", "发货", "补货", "inventory",
     "广告", "ppc", "acos", "cpc", "sponsored",
@@ -1144,6 +967,56 @@ def is_cross_related_record(record: dict[str, Any]) -> bool:
     return bool(score_cross_relevance(record)["is_cross_related"])
 
 
+# ──────────────────────────────────────────────────────────────
+# 精选准入判定（2026-12 v3 Phase 0）
+# 纯函数：管道与 golden set 评测共用同一口径，避免两处规则漂移。
+# ──────────────────────────────────────────────────────────────
+PICK_THRESHOLD_AMAZON = 0.60   # 亚马逊生态内容
+PICK_THRESHOLD_OTHER = 0.75    # 非目标平台内容（eMAG/拼多多等），需更强证据
+PICK_THRESHOLD_UGC = 2.0       # community 源整体出精选（仅留全量视图）
+
+# 亚马逊生态平台键（含中文写法）：命中任一即按亚马逊线 0.60 准入。
+# 若只认英文 "amazon"，中文标题会全部被判成"非目标平台"而误杀（实测）。
+AMAZON_PLATFORM_KEYS = {"amazon", "亚马逊", "fba", "fbm", "prime"}
+
+# 精选硬否决词（Phase 0）：打分层 HARD_NOISE_KEYWORDS 已一票否决出局，
+# 这里引用同一词表做第二道防线（纯函数独立可测、词表单一事实源不漂移）。
+PICK_BLOCK_KEYWORDS = HARD_NOISE_KEYWORDS
+
+
+def pick_verdict(item: dict[str, Any],
+                 community_site_ids: set[str] | None = None,
+                 official_site_ids: set[str] | None = None) -> tuple[bool, float, str]:
+    """判断一条已打分的条目能否进入"跨境精选"。
+
+    返回 (是否准入, 适用阈值, 原因)。原因用于 golden set 评测报告。
+    判定链：社区源否决 → 相关性 → 硬否决词 → 平台阈值 → 具体性门槛。
+    """
+    sid = str(item.get("site_id") or "")
+    if community_site_ids and sid in community_site_ids:
+        return False, PICK_THRESHOLD_UGC, "community_source"
+    if not item.get("cross_is_related"):
+        return False, PICK_THRESHOLD_AMAZON, "not_related"
+
+    title_l = str(item.get("title") or "").lower()
+    if contains_any_keyword(title_l, PICK_BLOCK_KEYWORDS):
+        return False, PICK_THRESHOLD_AMAZON, "blocked_noise"
+
+    platforms = item.get("cross_platforms") or []
+    is_amazon = any(p in AMAZON_PLATFORM_KEYS for p in platforms)
+    threshold = PICK_THRESHOLD_AMAZON if (is_amazon or not platforms) else PICK_THRESHOLD_OTHER
+    score = float(item.get("cross_score") or 0)
+    if score < threshold:
+        return False, threshold, "below_threshold"
+
+    # 具体性门槛：既没有平台指向、也不是官方源、标题里也没有硬行动信号
+    # （政策/费用/合规/物流）→ 属于泛资讯或标题党，不占精选版面。
+    if not platforms and not (official_site_ids and sid in official_site_ids):
+        if not contains_any_keyword(title_l, MARKET_ACTION_KEYWORDS):
+            return False, threshold, "not_specific"
+    return True, threshold, "ok"
+
+
 def add_cross_relevance_fields(record: dict[str, Any]) -> dict[str, Any]:
     """Return a new dict with cross-border relevance fields added.
 
@@ -1163,8 +1036,8 @@ def add_cross_relevance_fields(record: dict[str, Any]) -> dict[str, Any]:
     out["cross_label"] = relevance["label"]
     out["cross_relevance_reason"] = relevance["reason"]
     out["cross_signals"] = relevance["signals"]
-    # 用户可读理由（借鉴 aihot reason 字段，2026-09-27 新增）
-    out["cross_why"] = _why_for_text(str(record.get("title") or "").lower(), relevance["label"])
+    out["cross_evidence"] = relevance.get("evidence") or {
+        "tier": "none", "action": [], "backing": None}
 
     # 市场分层分（2026-10-23 新增）：{"uk": 0.45, "au": 0.62}，
     # 前端市场视图按对应市场分排序
@@ -1182,6 +1055,15 @@ def add_cross_relevance_fields(record: dict[str, Any]) -> dict[str, Any]:
     out["cross_sites"] = detect_market_sites(
         f"{out.get('title','')} {out.get('source','')} {out.get('site_name','')}",
         site_id=str(out.get('site_id') or ''),
+    )
+
+    # 用户可读理由（借鉴 aihot reason 字段，2026-09-27 新增）
+    # 放在 cross_sites 之后：兜底文案要用命中信号与市场做证据，不再输出空泛套话
+    out["cross_why"] = _why_for_text(
+        str(record.get("title") or "").lower(),
+        relevance["label"],
+        signals=relevance["signals"],
+        sites=out["cross_sites"],
     )
 
     return out

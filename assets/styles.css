@@ -627,6 +627,16 @@ input:focus, select:focus, button:focus-visible {
 .source-group { min-width: 0; border-top: 1px solid rgba(23,23,23,0.06); }
 .source-group:first-child { border-top: 0; }
 
+/* 组内截断展开按钮（v3 Phase 3：319 卡片全量渲染 → 每源前8条+按需展开） */
+.source-group-more {
+  display: block; width: 100%; padding: 10px 16px;
+  border: 0; border-top: 1px solid rgba(23,23,23,0.08);
+  background: transparent; color: var(--accent-warm);
+  font: inherit; font-size: var(--oa-font-size-body);
+  cursor: pointer; text-align: center;
+}
+.source-group-more:hover { background: rgba(181, 82, 49, 0.06); }
+
 /* ===== News Card (inside groups) ===== */
 .news-card { min-width: 0; padding:12px 16px; border-top: 1px solid rgba(23,23,23,0.08); }
 .news-card:first-child { border-top: 0; }

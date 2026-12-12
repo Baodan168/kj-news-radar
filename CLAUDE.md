@@ -22,10 +22,13 @@ python3 -m http.server 8080
 | 文件 | 作用 |
 |------|------|
 | `scripts/update_crossborder.py` | 主采集脚本 |
+| `scripts/source_registry.py` | 源注册表（单一事实源：加/删源只改这里） |
+| `data/sources.json` | 源清单产物（前端动态渲染来源标签/色调） |
 | `data/latest-24h.json` | 跨境相关条目（精简版） |
 | `data/latest-24h-all.json` | 所有条目（完整版） |
 | `data/archive.json` | 21 天归档窗口 |
-| `data/source-status.json` | 各源采集状态 |
+| `data/source-status.json` | 各源采集状态（含 disabled_sites/probing_sites） |
+| `data/source-health.json` | 源健康 30 天历史（v3 Phase 4：产出/延迟/阶段耗时趋势） |
 | `index.html` | 展示页面 |
 | `assets/styles.css` | 样式 |
 
@@ -35,15 +38,28 @@ python3 -m http.server 8080
 20+ 源 → 并行采集 → URL 去重 → 打分 → 翻译 → JSON → GitHub Pages
 ```
 
-## 打分权重
+## 打分引擎（v3 Phase 2 证据分级模型）
 
-| 维度 | 加权 | 说明 |
+| 档位 | 分数 | 判定 |
 |------|------|------|
-| Amazon UK | +0.12 | 最高优先级 |
-| Amazon 全球 | +0.08 | 亚马逊生态 |
-| EU/UK 合规 | +0.05 | 政策法规 |
-| 跨境新闻 | 基准 | 一般资讯 |
-| 非 Amazon | -0.15 | 非目标市场 |
+| 硬证据 | 0.90+ | 行动信号（政策/费用/截止/封号/召回）× 硬背书（官方源/明确日期/官方动作词） |
+| 中证据 | 0.70+ | 行动信号（无背书）或平台生态事件（须有平台词） |
+| 弱证据 | ≤0.69 | 仅平台词——档内微调不决定准入，非目标平台 0.75 线永过不去 |
+
+- 重噪音（娱乐/营销话术/CSR/行政通讯）一票否决出局；宏观/财务无卖家上下文封顶 0.35/0.45；UGC 求助封顶 0.50
+- 噪音词表单一事实源：HARD_NOISE_KEYWORDS（打分层一票否决，pick_verdict 引用做第二道防线）
+- 源先验只做档内 ±0.03 微调（v1 prior 直接加 0~0.3 是弱证据源骗分混入精选的主因）
+- golden set 回归：改打分规则必跑 `python tools/eval/run_eval.py`，全绿才能提交
+- **v3 Phase 4 起钩子自动拦截**：`.githooks/pre-commit`（`git config core.hooksPath .githooks` 已启用）跑 golden set，失败即拒提交
+
+## 源生命周期（v3 Phase 4）
+
+- **健康历史**：`data/source-health.json`（30 天窗口）记录每日每源 ok/items/耗时 + 管线阶段耗时（collect_ms/enrich_ms）
+- **自动禁用**：连续 7 天零产出（0 条/失败/禁用期缺席都算，断点只在有产出日）→ 跳过采集；冷启动（无历史）全放行不误禁
+- **恢复探测**：被禁用源每 7 天放行一次低成本试采，有产出自动恢复（ennews 停更模式推广）
+- 判定逻辑在 `update_crossborder.filter_disabled_sources`，禁用/探测源在 source-status.json 的 `disabled_sites`/`probing_sites` 可见
+- **慢源超时收紧延后**：先积累 health 阶段耗时数据（采集段 vs 翻译段占比），cutover 后观察一周用真实数据定收紧值，不拍脑袋
+- ⚠️ **cutover 时**：`~/.hermes/scripts/kj_local_update.py` 的 DATA_FILES 需加 `source-health.json`（否则健康历史只在 cron 机本地、不推 Pages——前端不消费它，不推送也不影响页面，但禁用逻辑依赖它必须在采集机本地存在，缺了也只是安全降级全放行）
 
 ## 部署
 
@@ -67,20 +83,20 @@ python3 -m http.server 8080
 - ⚠️ **ennews（亿恩网）2026-09-24 起停更**：feed 最新文章停在 9/24，站点首页被滑块验证码拦截（HTTP 200 但返回人机验证页），RSS 端点仍可访问。连续 2 轮 0 条会触发健康告警，属真实停更而非采集 bug。恢复探测：直接 curl feed 看最新文章日期
 - parse_iso 修复（2026-09-27）：ennews 式异常 pubDate（"39, 24 Sep 2026 17:34:00"）重建时保留时分秒，晚间文章不再被提前老化 24h
 - 周末采集量自然偏低（约为工作日 1/3，各源发文少），raw 40 条左右属正常；工作日基线 raw ≈ 140
-- 改 JS/CSS 后必须 bump `index.html` 里的 `?v=N`（当前 app.js?v=15）
+- v3：改 JS/CSS 后跑 `python scripts/update_crossborder.py --output-dir data --bump-cache`，`?v=` 按内容 hash 自动 bump（`?v=N` 手动 bump 时代结束）
 
 ## v2 架构（2026-09-27 全面对标升级，参考 aihot/ai-news-radar/ai-safety-radar）
 
 | 新增产物 | 说明 |
 |---|---|
-| `data/stories-merged.json` | 事件聚类：标题 Jaccard 相似度(中文bigram/英文分词)≥0.35 + 24h窗口 → 故事线 |
-| `data/hot-topics.json` | 今日热点榜 Top10：多源信号×时间衰减（source_count×2 + item_count×0.5 + max_score×3 + freshness_bonus） |
-| `data/weekly-rollup.json` | 7天周报：日增量/源贡献/label分布/UK相关数/高分信号TOP5（archive记录无打分字段，现算cross_relevance） |
+| `data/stories-merged.json` | 事件聚类 v2（双信号）：标题 Jaccard≥0.35 主通道 + 实体重合辅通道（平台/政策/日期跨语言归一，共享 date 实体才连边）+ 24h 窗口 → 故事线；items 白名单投影瘦身，含 story 级 sites/primary；**前端消费本产物渲染精选（v3 Phase 2 前端自研聚类已下线）** |
+| `data/hot-topics.json` | ~~已删除（v3 Phase 0 D3：无消费方白算，产物/消费 1:1）~~ |
+| `data/weekly-rollup.json` | ~~已删除（v3 Phase 0 D3：无消费方白算，产物/消费 1:1）~~ |
 | `data/feed.xml` | RSS 2.0 订阅输出（跨境信号前50条，含label+评分） |
 
 - `cross_why` 字段：每条信号一句话"为什么值得关注"，纯规则生成（cross_relevance.py 的 REASON_RULES，13条优先级规则），零 LLM
 - `source_tiers` 字段：源分级（1=亚马逊官方/2=行业聚合/3=社区UGC），在 latest-24h.json payload
 - 72h 回填归位（display_time）：发布后72h内收录的按收录时间算"今天"（慢推源友好），超72h归位原文发布日。24h窗口过滤用它，archive清洗仍用 event_time
-- 前端：卡片理由行 + app.js?v=15。今日热点榜区块已移除（2026-09-27，与跨境精选高度重复；后端 hot-topics.json 数据保留，前端如需恢复参考 app.js git 历史）
+- 前端：卡片理由行 + `?v=` 内容 hash 自动 bump。今日热点榜区块已移除（2026-09-27，与跨境精选高度重复）；hot-topics/weekly-rollup 产物 v3 Phase 0 已彻底删除
 - `amalert` 源（2026-09-27 接入）：amalert.co.uk/feed.xml，亚马逊官方公告聚合器（SP-API/Ads/SellerCentral/FBA/Newsroom），Tier 1 / prior 0.20，max_age_hours=72（容忍周末慢更）。与 amazon_newsroom 互补（独有条目 43/50）
 - 部署注意：`~/.hermes/scripts/kj_local_update.py` 的 DATA_FILES 已含4个新产物，cron 会自动推送

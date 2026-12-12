@@ -10,35 +10,14 @@
 
 /* ========== 常量 ========== */
 
-/** 来源分类映射 */
-const SOURCE_KINDS = {
-  amazon_official:    { label: "亚马逊官方", tone: "official" },
-  amazon_ads:         { label: "亚马逊广告", tone: "official" },
-  amazon_newsroom:    { label: "亚马逊新闻", tone: "official" },
-  sp_api:             { label: "SP-API",    tone: "official" },
-  gs_amazon:          { label: "全球开店",  tone: "official" },
-  amazon_seller_blog:{ label: "Amazon博客", tone: "official" },
-  amz123:             { label: "AMZ123",    tone: "aggregate" },
-  amzdh:              { label: "AMZDH",     tone: "aggregate" },
-  cifnews:            { label: "雨果跨境",  tone: "aggregate" },
-  ennews:             { label: "亿恩网",    tone: "aggregate" },
-  kjds365:            { label: "跨境365",   tone: "aggregate" },
-  tophub:             { label: "TopHub",   tone: "aggregate" },
-  ecomengine:         { label: "EcomEngine", tone: "industry" },
-  ecommercenews:      { label: "Ecommerce News Europe", tone: "industry" },
-  channelx:           { label: "ChannelX", tone: "industry" },
-  marketplace_pulse:  { label: "Marketplace Pulse", tone: "industry" },
-  wearesellers:       { label: "知无不言", tone: "community" },
-  opmlrss:            { label: "OPML",      tone: "private" },
-  // 2026-10-22 多站点扩充：AU/FR 本土源
-  insideretail_au:    { label: "澳洲零售媒体", tone: "industry" },
-  internetretailing_au: { label: "澳洲电商", tone: "industry" },
-  powerretail_au:     { label: "澳洲消费", tone: "industry" },
-  lsa_fr:             { label: "法国零售", tone: "industry" },
-  jdn_fr:             { label: "法国电商", tone: "industry" },
-  ecommercemag_fr:    { label: "法国电商", tone: "industry" },
+/**
+ * 静态兜底来源分类 — 主体来源（34 源）的标签/色调由 data/sources.json
+ * 动态提供（v3 Phase 1 源注册表产物），此处只保留 OPML 手动模式的
+ * 私有源标记作加载失败兜底。
+ */
+const SOURCE_KINDS_FALLBACK = {
+  opmlrss: { label: "OPML", tone: "private" },
 };
-
 /** 影响维度标签 */
 const LABELS = {
   policy_update:    "政策变动",
@@ -82,6 +61,7 @@ function marketOf(it) {
 /* ========== 全局状态 ========== */
 
 const state = {
+  sourceKinds: SOURCE_KINDS_FALLBACK,  // 来源标签/色调（data/sources.json 动态加载）
   itemsAi: [],
   itemsAll: [],
   itemsAllRaw: [],
@@ -100,6 +80,7 @@ const state = {
   market: "home",        // 当前市场视图：home=本站优先 all=全部 uk/eu/au/us=指定市场
   query: "",
   mode: "cross",         // 'cross' | 'all'
+  stories: [],          // 后端故事线（v3 Phase 2：前端下线自研聚类，消费后端聚类口径）
   policyData: null,
   sourceStatus: null,
   generatedAt: null,
@@ -203,7 +184,7 @@ function urgencyOf(score) {
  * @returns {string}
  */
 function sourceLabel(siteId) {
-  const kind = SOURCE_KINDS[siteId];
+  const kind = state.sourceKinds[siteId];
   return kind ? kind.label : siteId || "未知";
 }
 
@@ -213,7 +194,7 @@ function sourceLabel(siteId) {
  * @returns {string}
  */
 function sourceTone(siteId) {
-  const kind = SOURCE_KINDS[siteId];
+  const kind = state.sourceKinds[siteId];
   return kind ? kind.tone : "general";
 }
 
@@ -572,11 +553,11 @@ function getFilteredItems() {
     items = items.filter(it => (it.cross_platforms || []).includes(state.platformFilter));
   }
 
-  // 关键词搜索
+  // 关键词搜索（信号词 + 证据档位可搜，v3 Phase 2：reason 字段退役，evidence.tier 接替）
   if (state.query) {
     const q = state.query.toLowerCase();
     items = items.filter(it => {
-      const hay = `${it.title || ""} ${it.cross_relevance_reason || ""} ${(it.cross_signals || []).join(" ")}`.toLowerCase();
+      const hay = `${it.title || ""} ${(it.cross_signals || []).join(" ")} ${(it.cross_evidence || {}).tier || ""}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -754,7 +735,14 @@ function renderGroupedBySiteAndSource(items, container) {
   container.appendChild(frag);
 }
 
-/** 构建来源分组节点 */
+/** 组内默认渲染条数上限。
+ *  渲染性能根因：全量视图 319 卡片一次性 build（≈3000+ 次交织 DOM 读写，
+ *  主线程长阻塞），且同源刷屏（amz123 单源 71 条占数屏，前 3 源占 51%）。
+ *  每源前 8 条覆盖最新动态，其余按需局部展开——卡片数 319→117（-63%），
+ *  展开 append 不触发全局重建，筛选变化自然回到截断态。 */
+const SOURCE_GROUP_PAGE_SIZE = 8;
+
+/** 构建来源分组节点（组内截断 + 按需展开） */
 function buildSourceGroupNode(source, items) {
   const section = document.createElement("section");
   section.className = "source-group";
@@ -764,7 +752,20 @@ function buildSourceGroupNode(source, items) {
   const list = document.createElement("div");
   list.className = "source-group-list";
   section.append(header, list);
-  items.forEach(it => list.appendChild(renderItemNode(it)));
+  items.slice(0, SOURCE_GROUP_PAGE_SIZE).forEach(it => list.appendChild(renderItemNode(it)));
+  const rest = items.length - SOURCE_GROUP_PAGE_SIZE;
+  if (rest > 0) {
+    const more = document.createElement("button");
+    more.className = "source-group-more";
+    more.textContent = `展开其余 ${rest} 条`;
+    more.onclick = () => {
+      const frag = document.createDocumentFragment();
+      items.slice(SOURCE_GROUP_PAGE_SIZE).forEach(it => frag.appendChild(renderItemNode(it)));
+      list.appendChild(frag);
+      more.remove();
+    };
+    section.appendChild(more);
+  }
   return section;
 }
 
@@ -772,7 +773,7 @@ function buildSourceGroupNode(source, items) {
 function renderItemNode(it) {
   const tpl = document.getElementById("itemTpl");
   const node = tpl.content.firstElementChild.cloneNode(true);
-  const kind = SOURCE_KINDS[it.site_id] || { label: "来源", tone: "default" };
+  const kind = state.sourceKinds[it.site_id] || { label: "来源", tone: "default" };
 
   node.querySelector(".site").textContent = it.site_name || sourceLabel(it.site_id);
   const catEl = node.querySelector(".category");
@@ -832,231 +833,67 @@ function renderItemNode(it) {
 /* ========== 事件聚类（精选推荐） ========== */
 
 /**
- * 标准化标题用于聚类：
- *   - 去除标点、数字前缀
- *   - 提取平台实体 + 关键词组合
- * @param {string} title
- * @returns {string}
- */
-function normalizeTitle(title) {
-  if (!title) return "";
-  return title
-    .replace(/[\s\-_—–·|｜:：,，。.!！?？""''""【】\[\]（）(){}]+/g, " ")
-    .replace(/^\d+\s*/, "")
-    .trim()
-    .toLowerCase()
-    .slice(0, 80);
-}
-
-/**
- * 从标题中提取事件实体 key（平台 + 关键词组合）
- * 扩展了平台和关键词列表以覆盖更多跨境新闻类型
- * @param {string} title
- * @returns {string}
- */
-function extractEventKey(title) {
-  const t = (title || "").toLowerCase();
-
-  // 平台实体（扩展）
-  const platforms = [
-    "amazon", "亚马逊",
-    "temu", "shein",
-    "tiktok", "tiktok shop",
-    "walmart", "沃尔玛",
-    "ebay",
-    "shopee",
-    "lazada",
-    "速卖通", "aliexpress",
-    "美客多", "mercadolibre",
-    "ozon",
-    "depop",
-    "flipkart",
-    "拼多多", "pinduoduo",
-    "京东", "joybuy",
-    "etsy",
-    "shopify",
-    "谷歌", "google",
-    "meta", "facebook",
-  ];
-  let platform = "";
-  for (const p of platforms) {
-    if (t.includes(p)) { platform = p; break; }
-  }
-
-  // 关键词实体（扩展覆盖物流/税务/政策/运营等多维度）
-  const keywords = [
-    // 政策合规
-    "政策", "policy", "新规", "法规", "regulation",
-    "合规", "compliance", "禁止", "ban", "禁售",
-    "截止", "deadline", "生效", "强制", "要求",
-    // 税务
-    "关税", "tariff", "duty", "税率", "tax", "征税",
-    "增值税", "vat", "退税", "免税",
-    // 物流仓储
-    "物流", "logistics", "配送", "delivery", "运费",
-    "仓储", "warehouse", "fba", "fbm", "海外仓",
-    "货运", "shipping", "海关", "customs",
-    // 费用佣金
-    "费率", "fee", "佣金", "commission", "涨价",
-    "降价", "费用", "附加费", "补贴",
-    // 广告运营
-    "广告", "advertising", "ppc", "广告费",
-    "运营", "流量", "权重", "转化", "销量",
-    // 平台规则
-    "上架", "listing", "选品", "产品",
-    "封号", "冻结", "审核", "suspension",
-    "buy box", "购物车",
-    // 市场趋势
-    "旺季", "prime", "黑五", "black friday",
-    "网一", "大促", "增长", "下降", "飙升", "暴跌",
-    "趋势", "报告", "数据",
-    // 跨境专属
-    "跨境", "跨境电商", "卖家的", "卖家",
-    "出口", "进口",
-    // 行业事件
-    "破产", "倒闭", "裁员", "收购", "投资",
-    "查获", "查扣", "扣留", "维权", "起诉",
-    "专利", "侵权", "infringement",
-  ];
-  let keyword = "";
-  for (const k of keywords) {
-    if (t.includes(k)) { keyword = k; break; }
-  }
-
-  return `${platform}|${keyword}`;
-}
-
-/**
- * 事件聚类：从 AI 筛选结果中挑选高质量跨源事件
- * @param {Array} items - AI 筛选后的条目
- * @param {number} maxPicks - 最多挑选数
- * @returns {Array} 聚类后的事件数组
- */
-function pickCrossItems(items, maxPicks = 10) {
-  // 内容质量黑名单 — 工具/营销/软文/常青内容
-  // 注意：不要过度过滤，避免误杀合法新闻
-  const BLACKLIST = /西柚找词|卖家精灵|keepa|helium.?10|jungle.?scout|pacvue|sellics|perpetua|tool4seller|uaalim|优麦云|H10H10|领星|积加|赛盈|马帮|店小秘|通途|易仓|sellerboard|sif|Sif|招商峰会|免费领取|知识星球|课程培训|陪跑社群|邀请码|注册链接|affiliate|ERP利润|选品运营工具|关键词反查|运营工具|利润分析|分析工具|亚马逊.*工具|沃尔玛.*工具|选品工具|广告工具|erp工具|超精准|高时效|定制化|系统性|专属顾问|成长服务|卖家服务|官方服务|爆单秘籍|独家揭秘|必看攻略|快速理清|引爆.*先机|开店即用|跨境电商365.*Agent|Agent.*亚马逊|选品分析|补货周期|周期表|安全补货|FBA补货|FBA周期|利润计算器|费用计算器|成本计算器/i;
-
-  // 按事件 key 分组
-  const clusters = new Map();
-
-  for (const it of items) {
-    const title = (it.title || "").trim();
-
-    // 跳过工具推荐/软文
-    if (BLACKLIST.test(title)) continue;
-
-    // 跳过纯品类名/常青标题（无动作词、无数字、无具体事件）
-    // 放宽到标题<15字（原来20）才检查
-    const HAS_ACTION = /发布|调整|生效|禁止|截止|要求|更新|新规|变更|推出|上线|启动|关闭|取消|增加|降低|提高|限制|打击|整治|严查|罚款|下架|封号|暴涨|暴跌|飙升|增长|下降|观察|分析|解读|获悉|报告|调查|警告|提醒|注意|影响|冲击|利好|利空|关闭|暂停|停止|恢复|开放|扩张|投资|合作|收购|起诉|维权|查获|查扣|征收|加征|加税|免签|开通|新增|升级|布局|发力|爆单|震荡|崩了|暴雷|噩梦|倒闭|欠薪|裁员|\d{4}|\d+[%亿万元]|prime|day|黑五|网一/i;
-    if (title.length < 15 && !HAS_ACTION.test(title)) continue;
-
-    // 跳过没有URL或URL指向非文章页
-    const url = it.url || "";
-    if (!url.startsWith("http")) continue;
-
-    // 2026-12-04 台账降噪: repeat=30天内已报过的老闻重炒, 不进精选(信号流仍可见)
-    if (it.story_status === "repeat") continue;
-
-    // 影响维度过滤
-    if (state.impactFilter && it.cross_label !== state.impactFilter) continue;
-
-    // 提取事件key — 放宽要求，平台或关键词有一即可，不再强制两者都有
-    const key = extractEventKey(title);
-    if (!key || key === "|") continue;
-
-    if (!clusters.has(key)) {
-      clusters.set(key, { items: [], sources: new Set(), maxScore: 0 });
-    }
-    const cluster = clusters.get(key);
-    cluster.items.push(it);
-    cluster.sources.add(it.site_id || "unknown");
-    cluster.maxScore = Math.max(cluster.maxScore, it.cross_score || 0);
-  }
-
-  // 排序：来源数降序 → cross_score 降序 → 时间降序
-  const sorted = [...clusters.entries()]
-    .map(([key, cluster]) => ({
-      key,
-      items: cluster.items,
-      sourceCount: cluster.sources.size,
-      maxScore: cluster.maxScore,
-      latestTime: Math.max(...cluster.items.map(i => new Date(i.published_at || 0).getTime())),
-    }))
-    .filter(c => c.sourceCount >= 2 || c.maxScore >= 0.60) // 多源优先，单源需高分(≥0.60)
-    .sort((a, b) => {
-      // 分数优先
-      if (Math.abs(b.maxScore - a.maxScore) > 0.01) return b.maxScore - a.maxScore;
-      // 同分时多源优先
-      if (b.sourceCount !== a.sourceCount) return b.sourceCount - a.sourceCount;
-      // 时间
-      return b.latestTime - a.latestTime;
-    })
-    .slice(0, maxPicks);
-
-  // 为每个 cluster 选择代表性条目（分数最高 + 标题最长）
-  return sorted.map(c => {
-    const representative = c.items.sort((a, b) => {
-      const scoreDiff = (b.cross_score || 0) - (a.cross_score || 0);
-      if (Math.abs(scoreDiff) > 0.01) return scoreDiff;
-      return (b.title || "").length - (a.title || "").length; // 标题长的信息量更大
-    })[0];
-    return {
-      ...representative,
-      _clusterSize: c.items.length,
-      _sourceCount: c.sourceCount,
-      _allItems: c.items,
-    };
-  });
-}
-
-/**
  * 渲染精选推荐（事件聚类）
+ * v3 Phase 2：下线前端自研聚类（extractEventKey/pickCrossItems），直接消费
+ * 后端 stories-merged.json 故事线——前后端统一聚类口径，聚类产物有消费方。
  */
 function renderCrossPicks() {
   const listEl = $("crossPicksList");
   const metaEl = $("crossPicksMeta");
   if (!listEl) return;
 
-  const picks = pickCrossItems(marketPool());
+  // 市场视图：按故事级 sites 过滤（后端 union items 的 cross_sites）
+  let stories = state.stories || [];
+  if (state.market && state.market !== "all" && state.market !== "home") {
+    stories = stories.filter(st => (st.sites || []).includes(state.market));
+  }
+  // 影响维度筛选（category 为主条目 cross_label，口径与信号流一致）
+  if (state.impactFilter) {
+    stories = stories.filter(st => (st.category || "") === state.impactFilter);
+  }
+  // 精选准入：多源交叉优先但需 0.50 分下限（多源低分=多源报道的低价值事件，
+  // 实测 BigCommerce 财务稿 2 源 0.20 分混入）；单源需 0.60；老闻重炒不占版面
+  stories = stories.filter(st => {
+    const sc = st.source_count || 1;
+    const ms = st.max_score || 0;
+    return sc >= 2 ? ms >= 0.50 : ms >= 0.60;
+  });
+  stories = stories.filter(st => st.status !== "repeat");
 
   if (metaEl) {
-    metaEl.textContent = picks.length > 0
-      ? `基于 ${marketPool().length} 条信号，聚类出 ${picks.length} 个跨源事件`
+    metaEl.textContent = stories.length > 0
+      ? `基于 ${state.stories.length} 个故事线，精选 ${stories.length} 个跨源事件`
       : "暂无足够数据进行事件聚类";
   }
 
-  if (picks.length === 0) {
+  if (stories.length === 0) {
     listEl.innerHTML = `<div class="empty-state">暂无跨源事件推荐</div>`;
     return;
   }
 
+  const picks = stories.slice(0, 10);
   let html = '<div class="cross-compact-list">';
-  picks.forEach((pick, idx) => {
-    const urg = urgencyOf(pick.cross_score || 0);
-    const label = LABELS[pick.cross_label] || "行业资讯";
-    const score = Math.round((pick.cross_score || 0) * 100);
-
-    const sourceHits = (pick._allItems || [])
-      .map(i => i.site_name || sourceLabel(i.site_id))
-      .filter((v, i, a) => a.indexOf(v) === i)
+  picks.forEach((st, idx) => {
+    const primary = st.primary || (st.items || [])[0] || {};
+    const score = Math.round((primary.cross_score || st.max_score || 0) * 100);
+    const label = LABELS[primary.cross_label || st.category] || "行业资讯";
+    const sourceHits = (st.source_names || [])
       .map(name => `<span class="pick-source-hit">${esc(name)}</span>`)
       .join("");
 
     html += `
-      <a class="pick-row" href="${esc(pick.url)}" target="_blank" rel="noopener noreferrer">
-        <div class="pick-row-time">${timeAgo(pick.published_at) || fmtTime(pick.published_at)}</div>
+      <a class="pick-row" href="${esc(primary.url || st.primary_url || "")}" target="_blank" rel="noopener noreferrer">
+        <div class="pick-row-time">${timeAgo(primary.published_at) || fmtTime(primary.published_at || st.earliest_time)}</div>
         <div class="pick-row-body">
           <div class="pick-row-meta">
             <span>#${idx + 1}</span>
             <span>${esc(label)}</span>
-            <span>${pick._sourceCount} 个来源</span>
+            <span>${st.source_count} 个来源</span>
             <strong>${score} 分</strong>
             ${sourceHits}
           </div>
-          <div class="pick-row-title">${esc(pick.title_zh || pick.title)}</div>
-          ${pick.story_status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
-          ${(() => { const e = state.enrichMap && state.enrichMap[pick.url]; return e ? `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>` : ""; })()}
+          <div class="pick-row-title">${esc(primary.title_zh || primary.title || st.primary_title || "")}</div>
+          ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
         </div>
       </a>`;
   });
@@ -1274,9 +1111,13 @@ async function init() {
     }
 
     // 并行加载 AI 数据、来源状态、政策日历
-    const [aiRes, statusRes, policyRes, enrichRes] = await Promise.allSettled([
+    const [aiRes, statusRes, policyRes, sourcesRes, storiesRes] = await Promise.allSettled([
       fetch("data/latest-24h.json").then(r => {
         if (!r.ok) throw new Error(`AI data HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch("data/sources.json").then(r => {
+        if (!r.ok) throw new Error(`Sources HTTP ${r.status}`);
         return r.json();
       }),
       fetch("data/source-status.json").then(r => {
@@ -1287,14 +1128,11 @@ async function init() {
         if (!r.ok) throw new Error(`Policy calendar HTTP ${r.status}`);
         return r.json();
       }),
-      // 2026-12-04 情报增强层(LLM每日生成,失败/缺文件静默——主流程不依赖)
-      fetch("data/stories-enriched.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("data/stories-merged.json").then(r => {
+        if (!r.ok) throw new Error(`Stories HTTP ${r.status}`);
+        return r.json();
+      }),
     ]);
-
-    // 2026-12-04 情报增强层: {items:[{url,tier,sites,topic,action}]} → url 索引
-    if (enrichRes.status === "fulfilled" && enrichRes.value && Array.isArray(enrichRes.value.items)) {
-      state.enrichMap = Object.fromEntries(enrichRes.value.items.map(x => [x.url, x]));
-    }
 
     // 处理 AI 数据
     if (aiRes.status === "fulfilled" && aiRes.value) {
@@ -1315,11 +1153,29 @@ async function init() {
       console.warn("加载来源状态失败:", statusRes.reason);
     }
 
+    // 处理源注册表（v3 Phase 1：来源标签/色调动态渲染）
+    if (sourcesRes.status === "fulfilled" && Array.isArray(sourcesRes.value)) {
+      state.sourceKinds = {};
+      sourcesRes.value.forEach(s => {
+        state.sourceKinds[s.site_id] = { label: s.label || s.site_name, tone: s.kind || "industry" };
+      });
+      state.sourceKinds.opmlrss = SOURCE_KINDS_FALLBACK.opmlrss;
+    } else {
+      console.warn("加载源注册表失败，使用内置兜底:", sourcesRes.reason);
+    }
+
     // 处理政策日历
     if (policyRes.status === "fulfilled" && policyRes.value) {
       state.policyData = Array.isArray(policyRes.value) ? policyRes.value : (policyRes.value.policies || []);
     } else {
       console.warn("加载政策日历失败:", policyRes.reason);
+    }
+
+    // 处理故事线（v3 Phase 2：前端下线自研聚类，消费后端统一聚类口径）
+    if (storiesRes.status === "fulfilled" && storiesRes.value) {
+      state.stories = Array.isArray(storiesRes.value.stories) ? storiesRes.value.stories : [];
+    } else {
+      console.warn("加载故事线失败:", storiesRes.reason);
     }
 
     // 首次渲染

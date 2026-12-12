@@ -28,14 +28,19 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 try:
-    from scripts.cross_relevance import add_cross_relevance_fields, score_cross_relevance, detect_market_sites
+    from scripts.cross_relevance import add_cross_relevance_fields, score_cross_relevance, detect_market_sites, pick_verdict
 except ModuleNotFoundError:
-    from cross_relevance import add_cross_relevance_fields, score_cross_relevance, detect_market_sites
+    from cross_relevance import add_cross_relevance_fields, score_cross_relevance, detect_market_sites, pick_verdict
 
 try:
-    from scripts.stories_merger import merge_stories, rank_hot_topics
+    from scripts.source_registry import builtin_sources, source_tier, sources_payload
 except ModuleNotFoundError:
-    from stories_merger import merge_stories, rank_hot_topics
+    from source_registry import builtin_sources, source_tier, sources_payload
+
+try:
+    from scripts.stories_merger import merge_stories
+except ModuleNotFoundError:
+    from stories_merger import merge_stories
 
 try:
     import feedparser
@@ -430,18 +435,34 @@ def fetch_html_links(
 
 
 
-def translate_title(title: str, title_cache: dict[str, str]) -> str:
-    """Translate an English title to Chinese using MyMemory free API.
+def _translate_via_deepl(title: str) -> str:
+    """DeepL 免费版翻译（v3 D2：50 万字/月额度，标题级用量 <15%）。
 
-    - Skips if title already contains CJK characters
-    - Uses cache to avoid duplicate API calls
-    - Rate-limited to 1 request per second
-    - Returns translated title or empty string if translation fails
+    API key 走环境变量 DEEPL_API_KEY，不进仓库。无 key 或调用失败
+    返回空串，由调用方回退 MyMemory。
     """
-    if not title or has_cjk(title):
+    key = os.environ.get("DEEPL_API_KEY", "")
+    if not key:
         return ""
-    if title in title_cache:
-        return title_cache[title]
+    try:
+        resp = requests.post(
+            "https://api-free.deepl.com/v2/translate",
+            headers={"Authorization": f"DeepL-Auth-Key {key}"},
+            json={"text": [title[:500]], "target_lang": "ZH"},
+            timeout=8,
+        )
+        if resp.status_code != 200:
+            return ""
+        translated = (resp.json().get("translations") or [{}])[0].get("text", "")
+        if translated and translated != title and has_cjk(translated):
+            return translated
+    except Exception:
+        pass
+    return ""
+
+
+def _translate_via_mymemory(title: str) -> str:
+    """MyMemory 免费接口翻译（DeepL 的故障回退路径）。"""
     try:
         from urllib.parse import quote
         encoded = quote(title[:500])
@@ -451,12 +472,28 @@ def translate_title(title: str, title_cache: dict[str, str]) -> str:
             data = resp.json()
             translated = data.get("responseData", {}).get("translatedText", "")
             if translated and translated != title and has_cjk(translated):
-                title_cache[title] = translated
                 time.sleep(1)  # Rate limit
                 return translated
     except Exception:
         pass
     return ""
+
+
+def translate_title(title: str, title_cache: dict[str, str]) -> str:
+    """英文标题 → 中文（DeepL 优先，MyMemory 回退；命中缓存零请求）。
+
+    - Skips if title already contains CJK characters
+    - Uses cache to avoid duplicate API calls
+    - Returns translated title or empty string if translation fails
+    """
+    if not title or has_cjk(title):
+        return ""
+    if title in title_cache:
+        return title_cache[title]
+    translated = _translate_via_deepl(title) or _translate_via_mymemory(title)
+    if translated:
+        title_cache[title] = translated
+    return translated
 
 
 # ---------------------------------------------------------------------------
@@ -615,27 +652,6 @@ def fetch_internetretailing_au(session: requests.Session, now: datetime) -> list
                      max_age_hours=48)
 
 
-def fetch_powerretail_au(session: requests.Session, now: datetime) -> list[RawItem]:
-    """Power Retail AU — 澳洲电商与消费者行为媒体（2026-10-22 接入）。
-
-    偏消费趋势/营销/支付（如附加费禁令、节日消费报告），体量小于前两者。
-    """
-    return fetch_rss(session, "https://powerretail.com.au/feed/",
-                     "powerretail_au", "Power Retail AU", "澳洲电商",
-                     max_age_hours=48)
-
-
-def fetch_lsa_fr(session: requests.Session, now: datetime) -> list[RawItem]:
-    """LSA Conso — 法国零售/消费品头部行业媒体（2026-10-22 接入）。
-
-    法国零售业风向标（约15条/天），覆盖 amazon.fr/marketplace/物流/消费趋势。
-    FR 市场视图（?market=eu）法国本土内容的主要来源。
-    """
-    return fetch_rss(session, "https://www.lsa-conso.fr/arc/outboundfeeds/rss/",
-                     "lsa_fr", "LSA Conso", "法国零售",
-                     max_age_hours=48)
-
-
 def fetch_jdn_fr(session: requests.Session, now: datetime) -> list[RawItem]:
     """Journal du Net retail — 法国电商/零售科技媒体（2026-10-22 接入）。
 
@@ -682,6 +698,68 @@ def fetch_tamebay(session: requests.Session, now: datetime) -> list[RawItem]:
                      max_age_hours=48)
 
 
+# ---------------------------------------------------------------------------
+# 2026-12-12 v3 源扩充：补"合规监管"与"官方一手"两个高价值缺口
+# 全部经三轮探活实测（HTTP 200 + feedparser 解析出条目），未通过的一律不接入。
+# ---------------------------------------------------------------------------
+
+def fetch_about_amazon_uk(session: requests.Session, now: datetime) -> list[RawItem]:
+    """Amazon UK 官方新闻室 — 英国站一手公告（2026-12-12 接入）。
+
+    此前只有 Amazon Newsroom 全球站，英国站本地政策/服务变动缺少一手来源。
+    """
+    return fetch_rss(session, "https://www.aboutamazon.co.uk/news/rss",
+                     "about_amazon_uk", "Amazon UK 新闻", "亚马逊英国官方",
+                     max_age_hours=168)
+
+
+def fetch_eu_taxud(session: requests.Session, now: datetime) -> list[RawItem]:
+    """EU 关税与税务总司（TAXUD）— VAT/关税/海关一手公告。
+
+    欧洲站卖家的税务合规源头。官方发布频率低，窗口放宽到 14 天避免漏抓。
+    """
+    return fetch_rss(session, "https://taxation-customs.ec.europa.eu/node/2/rss_en",
+                     "eu_taxud", "EU 关税税务总司", "EU 海关税务",
+                     max_age_hours=336)
+
+
+def fetch_eu_single_market(session: requests.Session, now: datetime) -> list[RawItem]:
+    """EU 单一市场总司 — GPSR/EPR/产品合规等法规动态。
+
+    与 policy-seed.json 的人工政策日历互补：这里抓"法规变化过程"，
+    日历记录"已确认的生效节点"。
+    """
+    return fetch_rss(session, "https://single-market-economy.ec.europa.eu/node/2/rss_en",
+                     "eu_single_market", "EU 单一市场总司", "EU 法规",
+                     max_age_hours=336)
+
+
+def fetch_opss_uk(session: requests.Session, now: datetime) -> list[RawItem]:
+    """UK 产品安全与标准局（OPSS）— 产品召回/安全公告。
+
+    召回类信息直接对应"在售商品下架风险"，是 UK 卖家最高优先级的合规信号。
+    """
+    return fetch_rss(
+        session,
+        "https://www.gov.uk/government/organisations/office-for-product-safety-and-standards.atom",
+        "opss_uk", "UK 产品安全局", "英国产品安全",
+        max_age_hours=336)
+
+
+def fetch_logisticsmanager_uk(session: requests.Session, now: datetime) -> list[RawItem]:
+    """Logistics Manager UK — 英国物流/承运商/仓储运营媒体。"""
+    return fetch_rss(session, "https://www.logisticsmanager.com/feed",
+                     "logisticsmanager_uk", "Logistics Manager UK", "英国物流",
+                     max_age_hours=72)
+
+
+def fetch_emarketing_fr(session: requests.Session, now: datetime) -> list[RawItem]:
+    """E-Marketing FR — 法国电商/营销媒体（FR 市场视图第二个本土源）。"""
+    return fetch_rss(session, "https://www.e-marketing.fr/rss/",
+                     "emarketing_fr", "E-Marketing FR", "法国电商营销",
+                     max_age_hours=72)
+
+
 def fetch_retailtimes_uk(session: requests.Session, now: datetime) -> list[RawItem]:
     """Retail Times — UK 零售行业媒体（2026-10-23 接入）。
 
@@ -699,16 +777,6 @@ def fetch_ecommercenews_nl(session: requests.Session, now: datetime) -> list[Raw
     """
     return fetch_rss(session, "https://www.ecommercenews.nl/feed/",
                      "ecommercenews_nl", "EcommerceNews NL", "荷兰电商",
-                     max_age_hours=48)
-
-
-def fetch_shopanbieter_de(session: requests.Session, now: datetime) -> list[RawItem]:
-    """Shopanbieter — 德国电商从业者博客（2026-10-23 接入）。
-
-    DE 站运营视角（平台政策/店铺运营/物流），EU 视图的 DE 本土补充。
-    """
-    return fetch_rss(session, "https://www.shopanbieter.de/rss/",
-                     "shopanbieter_de", "Shopanbieter DE", "德国电商",
                      max_age_hours=48)
 
 
@@ -732,13 +800,31 @@ def fetch_retailbiz_au(session: requests.Session, now: datetime) -> list[RawItem
                      max_age_hours=48)
 
 
-def fetch_pymnts_us(session: requests.Session, now: datetime) -> list[RawItem]:
-    """PYMNTS — 美国零售支付/电商科技媒体（2026-10-23 接入）。
+# ---------------------------------------------------------------------------
+# 2026-12-12 v3 AU 站点扩充（两轮探活后接入）。
+# AU 官方/监管缺口如实记录：Amazon AU 新闻室无 RSS（路径全 404）；
+# ACCC/Product Safety AU/ATO 全部 403（WAF 地理拦截）；Google News 聚合
+# 在 cron 同网络不可达。AU 站点信号上限 = 行业媒体池。
+# ---------------------------------------------------------------------------
 
-    US 市场视图主源：Amazon/平台经济/支付动态，更新频繁。
+def fetch_insidefmcg_au(session: requests.Session, now: datetime) -> list[RawItem]:
+    """Inside FMCG AU — 澳洲快消零售行业媒体（2026-12-12 接入）。
+
+    快消/商超供应链/品牌动态，AU 站主流是消费品类，选品与市场背景信号。
     """
-    return fetch_rss(session, "https://www.pymnts.com/feed/",
-                     "pymnts_us", "PYMNTS", "美国电商支付",
+    return fetch_rss(session, "https://www.insidefmcg.com.au/feed/",
+                     "insidefmcg_au", "Inside FMCG AU", "澳洲快消零售",
+                     max_age_hours=48)
+
+
+def fetch_dynamicbiz_au(session: requests.Session, now: datetime) -> list[RawItem]:
+    """Dynamic Business AU — 澳洲中小企业商业媒体（2026-12-12 接入）。
+
+    SMB 运营/电商/政策类内容与卖家交叉，宽口径低先验：大部分条目
+    不相关（融资/管理类），命中电商信号时才上浮。
+    """
+    return fetch_rss(session, "https://dynamicbusiness.com.au/feed/",
+                     "dynamicbiz_au", "Dynamic Business AU", "澳洲中小企业",
                      max_age_hours=48)
 
 
@@ -756,17 +842,6 @@ def fetch_sp_api_changelog(session: requests.Session, now: datetime) -> list[Raw
     """SP-API 变更日志。"""
     return fetch_rss(session, "https://developer-docs.amazon.com/sp-api/changelog.rss",
                      "sp_api", "SP-API Changelog", "SP-API变更", max_age_hours=168)
-
-
-def fetch_amazon_ads_blog(session: requests.Session, now: datetime) -> list[RawItem]:
-    """Amazon Ads 官方更新。
-
-    2026-09-14 变更：原 https://advertising.amazon.com/blog/feed 返回 404（Amazon 已下线该 RSS）。
-    改用 Amazon Ads API Release Notes RSS（CloudFront，100条，验证可访问）——
-    对跑 SP-API/广告自动化的卖家直接有用。
-    """
-    return fetch_rss(session, "https://d3a0d0y2hgofx6.cloudfront.net/rss/en-us/ad-api-rss.xml",
-                     "amazon_ads", "Amazon Ads 更新", "亚马逊广告")
 
 
 def fetch_amz123(session: requests.Session, now: datetime) -> list[RawItem]:
@@ -1294,177 +1369,190 @@ def fetch_opml_rss(now: datetime, opml_path: Path, max_feeds: int = 0
 # 政策日历生成
 # ---------------------------------------------------------------------------
 
-def generate_policy_calendar(session: requests.Session, now: datetime) -> list[dict[str, Any]]:
-    """从已知政策源提取即将生效的政策条目。"""
-    policies: list[dict[str, Any]] = []
-    # 已知的近期政策（硬编码 + 动态补充）
-    known_policies = [
-        {
-            "title": "EU GPSR 通用产品安全法规（持续执行）",
-            "effective_date": "2024-12-13",
-            "platforms": ["Amazon EU"],
-            "impact_level": "high",
-            "description": "所有在欧盟销售的非食品类产品需有欧盟责任人、产品标签和安全信息。2026年Q2起Amazon已自动化检查，新建ASIN必须同步提交合规信息。"
-        },
-        {
-            "title": "EU PPWR 包装法规（已生效）",
-            "effective_date": "2026-08-12",
-            "platforms": ["Amazon EU"],
-            "impact_level": "high",
-            "description": "未完成包装EPR合规注册的卖家，商品将面临下架。需在每个欧盟成员国单独注册包装EPR号码。"
-        },
-        {
-            "title": "亚马逊泛欧计划MRN/EORI强制提交",
-            "effective_date": "2026-09-01",
-            "platforms": ["Amazon EU"],
-            "impact_level": "high",
-            "description": "非欧盟卖家开通泛欧计划后，发往所有欧盟FBA仓的每一票货件必须上传MRN和EORI。60天补报窗口期，逾期限制创建新货件。"
-        },
-        {
-            "title": "欧洲FBA跨境送达窗口缩短至7天",
-            "effective_date": "2026-09-01",
-            "platforms": ["Amazon EU"],
-            "impact_level": "medium",
-            "description": "英德法意西五大站点非合作承运商的跨境FBA送达窗口从14天缩短至7天。"
-        },
-        {
-            "title": "亚马逊英国站FBM自动备货时间(AHT)生效",
-            "effective_date": "2026-09-01",
-            "platforms": ["Amazon UK"],
-            "impact_level": "medium",
-            "description": "系统根据真实出单数据自动改写SKU备货时效，账户级仅保留0天/1天选项。SKU备货时间超实际表现30天将触发自动修改。"
-        },
-        {
-            "title": "泛欧计划荷兰站强制上架",
-            "effective_date": "2026-09-03",
-            "platforms": ["Amazon EU"],
-            "impact_level": "medium",
-            "description": "泛欧ASIN须同步至荷兰站并保持可售，否则失去Pan-EU资格，切换为EFN跨境模式（物流费显著增加+丧失Prime标识）。比利时站2027-02-26生效。"
-        },
-        {
-            "title": "亚马逊UK FBM商务时段送达率90%强制执行",
-            "effective_date": "2026-09-30",
-            "platforms": ["Amazon UK"],
-            "impact_level": "high",
-            "description": "FBM卖家须保持商务时段送达率≥90%。10月30日起不合规Listing将被下架给Amazon Business买家。月出单<20单豁免。"
-        },
-        {
-            "title": "欧洲站锂电池合规要求升级",
-            "effective_date": "2026-09-30",
-            "platforms": ["Amazon EU"],
-            "impact_level": "medium",
-            "description": "欧洲站部分锂电池相关商品将执行更严格的合规审核。"
-        },
-        {
-            "title": "Q4旺季FBA入仓截止日（Prime Big Deal Days）",
-            "effective_date": "2026-09-16",
-            "platforms": ["Amazon UK", "Amazon EU"],
-            "impact_level": "high",
-            "description": "UK站Prime Big Deal Days入仓截止9月16日。之后入仓的商品不具备Prime标识参与资格。"
-        },
-        {
-            "title": "Q4旺季FBA旺季附加费生效",
-            "effective_date": "2026-10-15",
-            "platforms": ["Amazon UK", "Amazon DE"],
-            "impact_level": "high",
-            "description": "10月15日至2027年1月14日，UK站FBA旺季附加费平均£0.12/件（大信封£0.07/件），德国站€0.27/件。叠加1.5%燃油附加费。低价FBA/超大件/服装豁免。"
-        },
-        {
-            "title": "Q4旺季FBA入仓截止日（Black Friday Week）",
-            "effective_date": "2026-10-28",
-            "platforms": ["Amazon UK", "Amazon EU"],
-            "impact_level": "high",
-            "description": "UK站黑五周入仓截止10月28日（Amazon优化分仓选项）。之后入仓不具备Prime标识参与资格。"
-        },
-        {
-            "title": "Black Friday / Cyber Monday 2026",
-            "effective_date": "2026-11-27",
-            "platforms": ["Amazon UK", "Amazon EU", "Amazon US"],
-            "impact_level": "high",
-            "description": "黑五网一大促。Deal提交窗口已于7月8日开放，10月20日关闭。提前提交可省$50/promotion。"
-        },
-    ]
-    return known_policies
+POLICY_SEED_PATH = Path(__file__).resolve().parent.parent / "data" / "policy-seed.json"
+
+
+def generate_policy_calendar(now: datetime, grace_days: int = 90) -> list[dict[str, Any]]:
+    """读人工维护的 data/policy-seed.json 生成政策日历。
+
+    政策生效日期无法从采集源可靠抽取，事实本体必须人工维护（与采集解耦）；
+    本函数只做时效治理，避免硬编码列表悄悄过期后仍以"即将生效"展示：
+    - kind=ongoing：长期执行中的法规，始终保留
+    - kind=milestone：一次性节点，过期超过 grace_days 后剔除
+    每条附 days_until，前端据此渲染"N 天后生效 / 已生效"。
+    """
+    try:
+        seed = json.loads(POLICY_SEED_PATH.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"  [WARN] 政策种子读取失败({POLICY_SEED_PATH}): {e}")
+        return []
+
+    entries = seed.get("policies") if isinstance(seed, dict) else seed
+    if not isinstance(entries, list):
+        return []
+
+    today = now.date()
+    out: list[dict[str, Any]] = []
+    for policy in entries:
+        if not isinstance(policy, dict) or not policy.get("effective_date"):
+            continue
+        try:
+            effective = date.fromisoformat(str(policy["effective_date"]))
+        except ValueError:
+            continue
+        days_until = (effective - today).days
+        if policy.get("kind") != "ongoing" and days_until < -grace_days:
+            continue
+        item = dict(policy)
+        item["days_until"] = days_until
+        out.append(item)
+
+    out.sort(key=lambda x: (x["effective_date"], x.get("title", "")))
+    if not any(x["days_until"] >= 0 for x in out):
+        updated = seed.get("meta", {}).get("updated_at", "?") if isinstance(seed, dict) else "?"
+        print(f"  [WARN] 政策日历无待生效条目，请补充 {POLICY_SEED_PATH.name}（seed updated_at={updated}）")
+    return out
 
 
 # ---------------------------------------------------------------------------
 # 主采集流程
 # ---------------------------------------------------------------------------
 
-BUILTIN_SOURCES: list[dict[str, Any]] = [
-    {"func": "fetch_amazon_newsroom", "site_id": "amazon_newsroom", "site_name": "Amazon Newsroom", "kind": "official"},
-    {"func": "fetch_sp_api_changelog", "site_id": "sp_api", "site_name": "SP-API Changelog", "kind": "official"},
-    {"func": "fetch_amazon_ads_blog", "site_id": "amazon_ads", "site_name": "Amazon Ads Blog", "kind": "official"},
-    {"func": "fetch_gs_amazon_cn", "site_id": "gs_amazon", "site_name": "全球开店", "kind": "official"},
-    {"func": "fetch_amz123", "site_id": "amz123", "site_name": "AMZ123", "kind": "aggregate"},
-    {"func": "fetch_amzdh", "site_id": "amzdh", "site_name": "AMZDH", "kind": "aggregate"},
-    {"func": "fetch_cifnews", "site_id": "cifnews", "site_name": "雨果跨境", "kind": "aggregate"},
-    {"func": "fetch_kjds365", "site_id": "kjds365", "site_name": "跨境电商365", "kind": "aggregate"},
-    {"func": "fetch_ecomengine", "site_id": "ecomengine", "site_name": "EcomEngine", "kind": "industry"},
-    {"func": "fetch_ecommercenews", "site_id": "ecommercenews", "site_name": "Ecommerce News Europe", "kind": "industry"},
-    {"func": "fetch_channelx", "site_id": "channelx", "site_name": "ChannelX", "kind": "industry"},
-    {"func": "fetch_marketplace_pulse", "site_id": "marketplace_pulse", "site_name": "Marketplace Pulse", "kind": "industry"},
-    {"func": "fetch_amazon_seller_blog", "site_id": "amazon_seller_blog", "site_name": "Amazon卖家博客", "kind": "official"},
-    {"func": "fetch_amalert", "site_id": "amalert", "site_name": "Amalert UK", "kind": "official"},
-    {"func": "fetch_wearesellers", "site_id": "wearesellers", "site_name": "知无不言", "kind": "community"},
-    {"func": "fetch_ennews", "site_id": "ennews", "site_name": "亿恩网", "kind": "aggregate"},
-    # 2026-10-22 多站点扩充：AU 本土源 + FR 本土源（市场视图数据基座）
-    {"func": "fetch_insideretail_au", "site_id": "insideretail_au", "site_name": "Inside Retail AU", "kind": "industry"},
-    {"func": "fetch_internetretailing_au", "site_id": "internetretailing_au", "site_name": "Internet Retailing AU", "kind": "industry"},
-    {"func": "fetch_powerretail_au", "site_id": "powerretail_au", "site_name": "Power Retail AU", "kind": "industry"},
-    {"func": "fetch_lsa_fr", "site_id": "lsa_fr", "site_name": "LSA Conso", "kind": "industry"},
-    {"func": "fetch_jdn_fr", "site_id": "jdn_fr", "site_name": "JDN Retail", "kind": "industry"},
-    {"func": "fetch_ecommercemag_fr", "site_id": "ecommercemag_fr", "site_name": "EcommerceMag FR", "kind": "industry"},
-    # 2026-10-23 源扩充第三批：UK/EU/AU/US 本土源（全部实测 RSS 直连可用）
-    {"func": "fetch_hmrc_uk", "site_id": "hmrc_uk", "site_name": "HMRC 官方", "kind": "official"},
-    {"func": "fetch_tamebay", "site_id": "tamebay", "site_name": "TameBay", "kind": "industry"},
-    {"func": "fetch_retailtimes_uk", "site_id": "retailtimes_uk", "site_name": "Retail Times UK", "kind": "industry"},
-    {"func": "fetch_ecommercenews_nl", "site_id": "ecommercenews_nl", "site_name": "EcommerceNews NL", "kind": "industry"},
-    {"func": "fetch_shopanbieter_de", "site_id": "shopanbieter_de", "site_name": "Shopanbieter DE", "kind": "industry"},
-    {"func": "fetch_smartcompany_au", "site_id": "smartcompany_au", "site_name": "SmartCompany AU", "kind": "industry"},
-    {"func": "fetch_retailbiz_au", "site_id": "retailbiz_au", "site_name": "RetailBiz AU", "kind": "industry"},
-    {"func": "fetch_pymnts_us", "site_id": "pymnts_us", "site_name": "PYMNTS", "kind": "industry"},
-    {"func": "fetch_modernretail_us", "site_id": "modernretail_us", "site_name": "Modern Retail", "kind": "industry"},
-]
+# 2026-12-12 v3 Phase 1：BUILTIN_SOURCES / FETCH_FUNC_MAP / tier 全部从源注册表
+# 派生（scripts/source_registry.py 单一事实源）。加/删源只改注册表一处；
+# fetch_* 函数按 fetcher 名在本模块解析，漏写函数会在启动时 KeyError
+# （而不是旧模式的静默漏采集）。
+BUILTIN_SOURCES: list[dict[str, Any]] = builtin_sources()
 
 FETCH_FUNC_MAP: dict[str, Any] = {
-    "fetch_amazon_newsroom": fetch_amazon_newsroom,
-    "fetch_sp_api_changelog": fetch_sp_api_changelog,
-    "fetch_amazon_ads_blog": fetch_amazon_ads_blog,
-    "fetch_gs_amazon_cn": fetch_gs_amazon_cn,
-    "fetch_amz123": fetch_amz123,
-    "fetch_amzdh": fetch_amzdh,
-    "fetch_cifnews": fetch_cifnews,
-    "fetch_kjds365": fetch_kjds365,
-    "fetch_ecomengine": fetch_ecomengine,
-    "fetch_ecommercenews": fetch_ecommercenews,
-    "fetch_channelx": fetch_channelx,
-    "fetch_marketplace_pulse": fetch_marketplace_pulse,
-    "fetch_amazon_seller_blog": fetch_amazon_seller_blog,
-    "fetch_wearesellers": fetch_wearesellers,
-    "fetch_ennews": fetch_ennews,
-    "fetch_amalert": fetch_amalert,
-    "fetch_insideretail_au": fetch_insideretail_au,
-    "fetch_internetretailing_au": fetch_internetretailing_au,
-    "fetch_powerretail_au": fetch_powerretail_au,
-    "fetch_lsa_fr": fetch_lsa_fr,
-    "fetch_jdn_fr": fetch_jdn_fr,
-    "fetch_ecommercemag_fr": fetch_ecommercemag_fr,
-    "fetch_hmrc_uk": fetch_hmrc_uk,
-    "fetch_tamebay": fetch_tamebay,
-    "fetch_retailtimes_uk": fetch_retailtimes_uk,
-    "fetch_ecommercenews_nl": fetch_ecommercenews_nl,
-    "fetch_shopanbieter_de": fetch_shopanbieter_de,
-    "fetch_smartcompany_au": fetch_smartcompany_au,
-    "fetch_retailbiz_au": fetch_retailbiz_au,
-    "fetch_pymnts_us": fetch_pymnts_us,
-    "fetch_modernretail_us": fetch_modernretail_us,
+    spec["func"]: globals()[spec["func"]] for spec in BUILTIN_SOURCES
 }
 
 
-def collect_all(session: requests.Session, now: datetime
+
+# ---------------------------------------------------------------------------
+# 源健康历史 + 源生命周期（v3 Phase 4）
+# ---------------------------------------------------------------------------
+
+HEALTH_KEEP_DAYS = 30   # 健康历史保留窗口（天）
+DISABLE_AFTER_DAYS = 7  # 连续零产出天数达到该值 → 自动禁用（覆盖周末低产周期）
+PROBE_EVERY_DAYS = 7   # 被禁用源每 7 天放行一次低成本试采（恢复探测）
+
+
+def load_source_health(path: Path) -> dict[str, dict[str, Any]]:
+    """加载源健康历史：{date: {sites: {site_id: {ok, items, ms}}, phases: {...}}}。"""
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def _zero_streak(health: dict[str, dict[str, Any]], site_id: str, days: list[str],
+                 today: date) -> int:
+    """连续零产出天数（截至昨天）。锚点 = 最后一次 items>0 的记录日
+    （无产出史则锚定首次出现日）：
+    - 锚点之后的每一天（0 条记录 + 禁用期缺席）均计入——禁用态单调
+      维持，探测日有产出即归零恢复
+    - 锚点之前的缺席不计（源接入前的历史不是禁用证据）
+    - 从未出现 = 冷启动，streak=0
+    days 为从昨天往前的有序日期列表。"""
+    last_positive: str | None = None
+    first_seen: str | None = None
+    for date_key in days:
+        rec = health.get(date_key, {}).get("sites", {}).get(site_id)
+        if rec is None:
+            continue
+        first_seen = date_key  # 无条件覆盖 → 循环结束时为最早的记录日
+        if rec.get("items", 0) > 0:
+            last_positive = date_key
+            break
+    if first_seen is None:
+        return 0
+    yesterday = today - timedelta(days=1)
+    if last_positive:
+        # 最后有产出日不算零产出，其后每一天（0 条记录 + 缺席）计入
+        return max(0, (yesterday - date.fromisoformat(last_positive)).days)
+    # 从未产出：首次出现当天也是零产出日，一并计入
+    return max(0, (yesterday - date.fromisoformat(first_seen)).days) + 1
+
+
+def filter_disabled_sources(
+    health: dict[str, dict[str, Any]],
+    now: datetime,
+    sources: list[dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
+    """源生命周期：连续 N 天零产出自动禁用 + 周期性恢复探测。
+
+    背景（ennews 停更模式推广）：2026-09 亿恩网 feed 停更但 HTTP 仍 ok，
+    靠人工观察多轮 0 条才确认。死源每日白跑（拖慢管线）且长期混在
+    source-status 里干扰健康判断。判定口径：
+    - streak ≥ DISABLE_AFTER_DAYS → 跳过采集（省时 + 日志/产物可见）
+    - 被禁用源距上次尝试 ≥ PROBE_EVERY_DAYS → 放行一次试采（有产出
+      streak 断，自动恢复；无产出维持禁用）
+    - 健康历史缺失 → streak=0 全放行（冷启动安全降级，不误禁）
+    """
+    if sources is None:
+        sources = BUILTIN_SOURCES
+    today = now.astimezone(BJ_TZ).date()
+    days = [(today - timedelta(days=i)).isoformat() for i in range(1, HEALTH_KEEP_DAYS + 1)]
+
+    active: list[dict[str, Any]] = []
+    disabled: list[str] = []
+    probing: list[str] = []
+    for src in sources:
+        sid = src["site_id"]
+        streak = _zero_streak(health, sid, days, today)
+        if streak < DISABLE_AFTER_DAYS:
+            active.append(src)
+            continue
+        last_seen = next((d for d in days if sid in health.get(d, {}).get("sites", {})), None)
+        # last_seen 必非 None：禁用态要求 streak≥7，必然出现过记录
+        if (today - date.fromisoformat(last_seen)).days >= PROBE_EVERY_DAYS:
+            probing.append(sid)
+            active.append(src)  # 恢复探测放行
+        else:
+            disabled.append(sid)
+
+    for sid in disabled:
+        print(f"[INFO] 源禁用: {sid}（连续 {DISABLE_AFTER_DAYS}+ 天零产出，每 {PROBE_EVERY_DAYS} 天探测恢复）")
+    for sid in probing:
+        print(f"[INFO] 恢复探测: {sid}（禁用源周期性试采）")
+    return active, {"disabled": disabled, "probing": probing}
+
+
+def update_source_health(
+    health: dict[str, dict[str, Any]],
+    statuses: list[dict[str, Any]],
+    now: datetime,
+    phases: dict[str, int] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """写入当日采集运行记录（含管线阶段耗时），裁剪出 30 天窗口。
+
+    阶段耗时（collect_ms/enrich_ms）为慢源超时收紧提供实测数据——
+    端到端 3 分钟里采集段与翻译段的占比此前是黑盒，收紧决策延至
+    cutover 后用一周真实数据定夺。
+    """
+    date_key = now.astimezone(BJ_TZ).date().isoformat()
+    day: dict[str, Any] = {"sites": {}}
+    for s in statuses:
+        day["sites"][s["site_id"]] = {
+            "ok": bool(s.get("ok")),
+            "items": int(s.get("item_count") or 0),
+            "ms": int(s.get("duration_ms") or 0),
+        }
+    if phases:
+        day["phases"] = phases
+    health[date_key] = day
+    cutoff = (now.astimezone(BJ_TZ).date() - timedelta(days=HEALTH_KEEP_DAYS)).isoformat()
+    return {k: v for k, v in health.items() if k >= cutoff}
+
+
+def collect_all(session: requests.Session, now: datetime,
+                sources: list[dict[str, Any]] | None = None,
                 ) -> tuple[list[RawItem], list[dict[str, Any]]]:
-    """并行采集所有内置源。"""
+    """并行采集源（默认内置源清单；生命周期过滤后的 active 清单由此传入）。"""
     all_items: list[RawItem] = []
     statuses: list[dict[str, Any]] = []
 
@@ -1493,7 +1581,7 @@ def collect_all(session: requests.Session, now: datetime
             }
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futs = {pool.submit(_run_source, src): src for src in BUILTIN_SOURCES}
+        futs = {pool.submit(_run_source, src): src for src in (sources or BUILTIN_SOURCES)}
         for fut in as_completed(futs):
             try:
                 items, status = fut.result()
@@ -1545,14 +1633,14 @@ def save_title_cache(cache: dict[str, str], path: Path) -> None:
 
 def build_latest_payload(
     items_cross: list[dict[str, Any]],
-    items_all: list[dict[str, Any]],
     items_all_raw: list[dict[str, Any]],
     statuses: list[dict[str, Any]],
     now: datetime,
     window_hours: int,
     archive_total: int,
+    total_all_mode: int,
 ) -> dict[str, Any]:
-    """构建 latest-24h.json 的 payload。"""
+    """构建 latest-24h.json 的 payload（条目按白名单投影瘦身）。"""
     site_stats: dict[str, dict[str, Any]] = {}
     for item in items_cross:
         sid = item.get("site_id", "")
@@ -1577,28 +1665,38 @@ def build_latest_payload(
         "total_items": len(items_cross),
         "total_items_cross_raw": len([i for i in items_all_raw if i.get("cross_is_related")]),
         "total_items_raw": len(items_all_raw),
-        "total_items_all_mode": len(items_all),
+        "total_items_all_mode": total_all_mode,
         "topic_filter": "cross_relevance_scoring_v1_0",
         "cross_relevance_threshold": 0.60,
         "archive_total": archive_total,
         "site_count": unique_sites,
         "source_count": unique_sources,
         "site_stats": sorted_stats,
-        "items": items_cross,
+        "items": [slim_for_payload(it) for it in items_cross],
     }
 
 
 def build_all_payload(
-    items_all: list[dict[str, Any]],
     items_all_raw: list[dict[str, Any]],
     generated_at: str,
+    total_all_mode: int,
 ) -> dict[str, Any]:
+    """构建 latest-24h-all.json 的 payload。
+
+    v3 Phase 1 瘦身：删除 items_all 数组（前端只读 items_all_raw、
+    自行客户端去重），条目按白名单投影并按发布时间倒序（保证
+    前端客户端去重后仍保持时间序——原 items_all 的服务端排序职责转移）。
+    """
+    ordered = sorted(
+        (slim_for_payload(it) for it in items_all_raw),
+        key=lambda x: event_time(x) or datetime.min.replace(tzinfo=UTC),
+        reverse=True,
+    )
     return {
         "generated_at": generated_at,
-        "total_items_all_mode": len(items_all),
-        "total_items_raw": len(items_all_raw),
-        "items_all": items_all,
-        "items_all_raw": items_all_raw,
+        "total_items_all_mode": total_all_mode,
+        "total_items_raw": len(ordered),
+        "items_all_raw": ordered,
     }
 
 
@@ -1651,84 +1749,21 @@ def dedupe_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def build_source_tiers(statuses: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """源分级（借鉴 ai-safety-radar Tier 1-3）。
 
-    Tier 1 = 官方源（亚马逊官方，可信度最高）
-    Tier 2 = 行业分析/聚合（专业媒体）
-    Tier 3 = 社区UGC（论坛求助帖，信息价值波动大）
+    2026-12-12 v3 Phase 1：TIER_MAP 字面量删除，tier 从源注册表派生
+    （scripts/source_registry.py：official→1 / community→3 / 其余→2，
+    与旧 TIER_MAP 全量核对一致）。
     """
-    TIER_MAP = {
-        # Tier 1: 亚马逊官方
-        "amazon_newsroom": 1, "amazon_ads": 1, "sp_api": 1,
-        "gs_amazon": 1, "amazon_seller_blog": 1, "amalert": 1,
-        # Tier 2: 行业分析/聚合
-        "marketplace_pulse": 2, "ecommercenews": 2, "channelx": 2,
-        "ecomengine": 2, "amz123": 2, "amzdh": 2, "cifnews": 2,
-        "ennews": 2, "kjds365": 2, "tophub": 2, "opmlrss": 2,
-        # Tier 3: 社区
-        "wearesellers": 3,
-    }
     out = []
     for s in statuses:
         sid = s.get("site_id", "")
         out.append({
             "site_id": sid,
             "site_name": s.get("site_name", ""),
-            "tier": TIER_MAP.get(sid, 2),
+            "tier": source_tier(sid),
             "ok": s.get("ok", False),
             "item_count": s.get("item_count", 0),
         })
     return sorted(out, key=lambda x: (x["tier"], -x["item_count"]))
-
-
-def build_weekly_rollup(archive: dict[str, Any], now: datetime, days: int = 7) -> dict[str, Any]:
-    """7天周报 rollup（借鉴 ai-safety-radar weekly rollup）。
-
-    从archive聚合过去N天：每日新增量、各源贡献、分类分布、高分信号TOP5。
-    """
-    window_start = now - timedelta(days=days)
-    daily_counts: dict[str, int] = {}
-    source_counts: dict[str, int] = {}
-    label_counts: dict[str, int] = {}
-    uk_hits = 0
-    top_signals: list[dict[str, Any]] = []
-
-    # archive 记录只存采集元数据（无打分字段），对 7 天窗口内记录现算相关性
-    from cross_relevance import add_cross_relevance_fields as _score_fields
-
-    for record in archive.values():
-        ts = display_time(record)
-        if not ts or ts < window_start:
-            continue
-        scored = _score_fields(record)
-        day = ts.date().isoformat()
-        daily_counts[day] = daily_counts.get(day, 0) + 1
-        sid = str(record.get("site_id") or "unknown")
-        source_counts[sid] = source_counts.get(sid, 0) + 1
-        label = str(scored.get("cross_label") or "general")
-        label_counts[label] = label_counts.get(label, 0) + 1
-        if "uk" in [str(s).lower() for s in (scored.get("cross_sites") or [])]:
-            uk_hits += 1
-        score = float(scored.get("cross_score") or 0)
-        if scored.get("cross_is_related") and score >= 0.75:
-            top_signals.append({
-                "title": record.get("title", ""),
-                "url": record.get("url", ""),
-                "site_id": sid,
-                "score": score,
-                "label": label,
-                "time": iso(ts),
-            })
-
-    top_signals.sort(key=lambda x: x["score"], reverse=True)
-    return {
-        "generated_at": iso(now),
-        "window_days": days,
-        "total_items": sum(daily_counts.values()),
-        "daily_counts": dict(sorted(daily_counts.items())),
-        "source_counts": dict(sorted(source_counts.items(), key=lambda x: -x[1])),
-        "label_counts": label_counts,
-        "uk_related_count": uk_hits,
-        "top_signals": top_signals[:5],
-    }
 
 
 def generate_feed_xml(items: list[dict[str, Any]], now: datetime, limit: int = 50) -> str:
@@ -1770,26 +1805,14 @@ def generate_feed_xml(items: list[dict[str, Any]], now: datetime, limit: int = 5
     return "\n".join(lines)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="跨境电商新闻聚合")
-    parser.add_argument("--output-dir", default="data", help="输出目录")
-    parser.add_argument("--window-hours", type=int, default=24, help="时间窗口（小时）")
-    parser.add_argument("--archive-days", type=int, default=21, help="归档保留天数")
-    parser.add_argument("--rss-opml", default="", help="OPML文件路径")
-    parser.add_argument("--rss-max-feeds", type=int, default=0, help="最大OPML源数（0=全部）")
-    args = parser.parse_args()
+# ---------------------------------------------------------------------------
+# 管线步骤（2026-12-12 v3 Phase 1：main() 285 行内联管线拆为步骤函数，
+# 消灭 latest-24h.json 双写时序 hack——产物先构建、后一次写盘）
+# ---------------------------------------------------------------------------
 
-    now = utc_now()
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    archive_path = output_dir / "archive.json"
-    latest_path = output_dir / "latest-24h.json"
-    latest_all_path = output_dir / "latest-24h-all.json"
-    status_path = output_dir / "source-status.json"
-    title_cache_path = output_dir / "title-zh-cache.json"
-    policy_path = output_dir / "policy-calendar.json"
-
+def load_state(archive_path: Path, title_cache_path: Path, now: datetime
+               ) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    """加载归档与翻译缓存，附两处幂等迁移修复。"""
     archive = load_archive(archive_path)
     # 迁移修复：亿恩网RSS返回的URL域名有误（www.en.com），统一修复
     for item in archive.values():
@@ -1797,8 +1820,8 @@ def main() -> int:
             item["url"] = item["url"].replace("www.en.com", "www.ennews.com").replace("http://", "https://")
     title_cache = load_title_cache(title_cache_path)
 
-    # 2026-10-22 多站点市场视图：归档条目补 cross_sites 标记（一次性回填+增量写入，
-    # 幂等）。统一走 cross_relevance.detect_market_sites 保证口径一致。
+    # 归档条目 cross_sites 标记（一次性回填+增量写入，幂等），统一走
+    # cross_relevance.detect_market_sites 保证口径一致
     backfilled = 0
     for entry in archive.values():
         if "cross_sites" not in entry:
@@ -1809,15 +1832,16 @@ def main() -> int:
             backfilled += 1
     if backfilled:
         print(f"[INFO] 归档 cross_sites 回填: {backfilled} 条")
+    return archive, title_cache
 
-    session = create_session()
 
-    # 采集
-    print("[INFO] 开始采集跨境新闻源...")
-    raw_items, statuses = collect_all(session, now)
+def collect_sources(session: requests.Session, now: datetime, args: argparse.Namespace,
+                    sources: list[dict[str, Any]] | None = None,
+                    ) -> tuple[list[RawItem], list[dict[str, Any]], list[dict[str, Any]]]:
+    """并行采集（active 源清单）+ 可选 OPML 源。"""
+    raw_items, statuses = collect_all(session, now, sources)
     print(f"[INFO] 采集完成，共 {len(raw_items)} 条原始条目")
 
-    # OPML
     rss_feed_statuses: list[dict[str, Any]] = []
     if args.rss_opml:
         opml_path = Path(args.rss_opml).expanduser()
@@ -1827,16 +1851,18 @@ def main() -> int:
             raw_items.extend(rss_items)
             statuses.append(rss_status)
             print(f"[INFO] OPML采集完成，{rss_status.get('ok_feed_count', 0)} 个源成功")
+    return raw_items, statuses, rss_feed_statuses
 
-    # 归入 archive
-    seen_this_run: set[str] = set()
+
+def archive_items(archive: dict[str, dict[str, Any]], raw_items: list[RawItem],
+                  now: datetime, archive_days: int) -> dict[str, dict[str, Any]]:
+    """新条目归入 archive（upsert），并裁剪超出保留窗口的旧归档。"""
     for raw in raw_items:
         title = raw.title.strip()
         url = normalize_url(raw.url)
         if not title or not url or not url.startswith("http"):
             continue
         item_id = make_item_id(raw.site_id, raw.source, title, url)
-        seen_this_run.add(item_id)
         existing = archive.get(item_id)
         if existing is None:
             archive[item_id] = {
@@ -1860,104 +1886,97 @@ def main() -> int:
                 existing["published_at"] = iso(raw.published_at)
             existing["last_seen_at"] = iso(now)
 
-    # 裁剪旧归档
-    keep_after = now - timedelta(days=args.archive_days)
-    archive = {
+    keep_after = now - timedelta(days=archive_days)
+    return {
         k: v for k, v in archive.items()
         if (parse_iso(v.get("last_seen_at")) or parse_iso(v.get("published_at")) or now) >= keep_after
     }
 
-    # 24小时窗口 — 用 display_time 口径（72h内收录的慢推源仍算"今天"，
-    # 超过72h的历史回填归位到原文发布日，防止旧文冒充新信号）
-    window_start = now - timedelta(hours=args.window_hours)
-    latest_items_all_raw: list[dict[str, Any]] = []
+
+def collect_window_records(archive: dict[str, dict[str, Any]], now: datetime,
+                            window_hours: int) -> list[dict[str, Any]]:
+    """24h 窗口记录 — display_time 口径（72h内收录的慢推源仍算"今天"，
+    超过72h的历史回填归位到原文发布日，防止旧文冒充新信号）。"""
+    window_start = now - timedelta(hours=window_hours)
+    out: list[dict[str, Any]] = []
     for record in archive.values():
         if _is_nav_pollution(record):
             continue
         ts = display_time(record)
         if ts and ts >= window_start:
-            latest_items_all_raw.append(dict(record))
+            out.append(dict(record))
+    return out
 
-    # 打分
-    scored_all = [add_cross_relevance_fields(item) for item in latest_items_all_raw]
-    # 过滤：跨境相关 且 分数达到阈值（is_cross_related 布尔 ≠ 分数达标，
-    # 2026-08-04修复：此前只过滤布尔导致0.42/0.49等低分条目混入数据流）
-    items_cross = [
-        item for item in scored_all
-        if item.get("cross_is_related") and item.get("cross_score", 0) >= 0.60
-    ]
-    # 单源上限：每个源最多贡献 N 条（2026-08-04新增，防聚合站垄断精选）
-    # 普通源 8 条；community 类源（知无不言等UGC论坛）限 5 条——求助帖非新闻，控制占比
-    items_cross.sort(key=lambda x: x.get("cross_score", 0), reverse=True)
+
+def score_and_persist(window_records: list[dict[str, Any]],
+                      archive: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """窗口记录打分，并把核心打分字段增量写回 archive 记录。
+
+    v3 Phase 1：打分结果持久化后，任意时窗的聚合/评测可直接读 archive，
+    不必每轮全量重算；写入幂等（值未变化不写）。
+    """
+    scored = [add_cross_relevance_fields(item) for item in window_records]
+    for item in scored:
+        rec = archive.get(item.get("id"))
+        if rec is None:
+            continue
+        for field in ("cross_score", "cross_label", "cross_sites", "cross_why"):
+            if rec.get(field) != item.get(field):
+                rec[field] = item.get(field)
+    return scored
+
+
+def pick_cross_items(scored_all: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """精选准入（pick_verdict 单一入口）+ 单源上限 + URL 去重。
+
+    准入规则（2026-12 v3 Phase 0）：
+    1) 非亚马逊平台内容门槛 0.60→0.75（eMAG/拼多多等内容与 UK/EU 卖家
+       决策无关；亚马逊是本雷达的产品边界）；
+    2) community 类源（知无不言等 UGC 论坛）整体退出精选：求助帖标题
+       天然堆满平台/政策关键词，与新闻报道无法靠加分区分。
+    单源上限 8 条防聚合站垄断精选。
+    """
     community_site_ids = {s["site_id"] for s in BUILTIN_SOURCES if s.get("kind") == "community"}
+    official_site_ids = {s["site_id"] for s in BUILTIN_SOURCES if s.get("kind") == "official"}
+    items_cross: list[dict[str, Any]] = []
+    for item in scored_all:
+        eligible, threshold, reason = pick_verdict(item, community_site_ids, official_site_ids)
+        if not eligible:
+            item["cross_pick_reject"] = reason
+            continue
+        item["cross_threshold"] = threshold
+        items_cross.append(item)
+
+    items_cross.sort(key=lambda x: x.get("cross_score", 0), reverse=True)
     per_site_count: dict[str, int] = {}
     capped: list[dict[str, Any]] = []
     for item in items_cross:
         sid = str(item.get("site_id") or "unknown")
-        limit = 5 if sid in community_site_ids else 8
-        if per_site_count.get(sid, 0) >= limit:
+        if per_site_count.get(sid, 0) >= 8:
             continue
         per_site_count[sid] = per_site_count.get(sid, 0) + 1
         capped.append(item)
-    items_cross = capped
-    items_all = dedupe_items(scored_all)
-    items_cross_deduped = dedupe_items(items_cross)
+    return dedupe_items(capped)
 
-    # 增强
-    items_cross_enriched = enrich_items(items_cross_deduped, title_cache)
+
+def enrich_and_stories(items_cross: list[dict[str, Any]], items_all: list[dict[str, Any]],
+                       scored_all: list[dict[str, Any]], title_cache: dict[str, str],
+                       output_dir: Path, now: datetime
+                       ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """翻译增强 + 故事合并（含台账复现判定与标签回注）+ stories-merged.json 写盘。
+
+    返回 (items_cross_enriched, items_all_enriched, items_all_raw_enriched, stories)。
+    """
+    items_cross_enriched = enrich_items(items_cross, title_cache)
     items_all_enriched = enrich_items(items_all, title_cache)
     items_all_raw_enriched = enrich_items(scored_all, title_cache)
 
-    print(f"[INFO] 跨境相关: {len(items_cross_enriched)} 条，全量: {len(items_all_enriched)} 条")
-
-    # 构建输出
-    latest_payload = build_latest_payload(
-        items_cross_enriched, items_all_enriched, items_all_raw_enriched,
-        statuses, now, args.window_hours, len(archive))
-
-    # 分割 slim / all
-    slim_payload = dict(latest_payload)
-    all_payload = build_all_payload(items_all_enriched, items_all_raw_enriched, slim_payload["generated_at"])
-    slim_payload.pop("items_all", None)
-    slim_payload.pop("items_all_raw", None)
-    slim_payload["all_mode_data_url"] = "data/latest-24h-all.json"
-
-    # 写文件
-    latest_path.write_text(json.dumps(slim_payload, ensure_ascii=False, indent=False), encoding="utf-8")
-    latest_all_path.write_text(json.dumps(all_payload, ensure_ascii=False, indent=False), encoding="utf-8")
-    save_archive(archive, archive_path)
-    save_title_cache(title_cache, title_cache_path)
-
-    # 源状态
-    failed = [s for s in statuses if not s.get("ok")]
-    source_status = {
-        "generated_at": iso(now),
-        "sites": statuses,
-        "failed_sites": failed,
-        "successful_sites": len([s for s in statuses if s.get("ok")]),
-        "fetched_raw_items": len(raw_items),
-        "items_before_topic_filter": len(scored_all),
-        "rss_opml": {
-            "enabled": bool(args.rss_opml),
-            "feed_count": len(rss_feed_statuses),
-            "ok_feeds": len([f for f in rss_feed_statuses if f.get("ok")]),
-        },
-    }
-    status_path.write_text(json.dumps(source_status, ensure_ascii=False, indent=False), encoding="utf-8")
-
-    # 政策日历
-    policy_calendar = generate_policy_calendar(session, now)
-    policy_path.write_text(json.dumps(policy_calendar, ensure_ascii=False, indent=False), encoding="utf-8")
-
-    # ── v2 增强：故事合并 + 热点榜 + 周报 + RSS ─────────────────
-    # 异常隔离：每个增强产物独立 try/except——采集成果(3分钟)不能被
-    # 可选增强功能拖垮，某一步失败只跳过该产物，主数据照常落盘
     stories: list[dict[str, Any]] = []
     try:
-        # 1) 故事合并：同一事件多源报道合并为故事线（借鉴 aihot stories）
+        # 故事合并：同一事件多源报道合并为故事线
         stories = merge_stories(items_all_enriched)
         from stories_merger import classify_stories
-        # 2026-12-04 台账复现判定: 30天窗口 new/update/repeat (老闻重炒不再占精选)
+        # 台账复现判定: 30天窗口 new/update/repeat (老闻重炒不再占精选)
         imp_reg: dict[str, Any] = {}
         try:
             import json as _json, os as _os
@@ -1975,8 +1994,7 @@ def main() -> int:
             print(f"[INFO] 台账判定: new {_new} / update {_upd} / repeat {_rep} (台账 {len(imp_reg)} 条)")
         except Exception as e:
             print(f"[WARN] 台账判定失败(不影响主数据): {e}")
-        # 台账标签回注条目: items 与 items_all_enriched 是同一对象引用,
-        # latest-24h 重写在后面(模式5), 前端据此降噪
+        # 台账标签回注：stories 线条目（items_all_enriched 同对象引用）拿到标签
         for _st in stories:
             _seen = {}
             _rok = _st.get('repeat_of')
@@ -1987,9 +2005,7 @@ def main() -> int:
                 if _seen:
                     _it['story_seen'] = {d: (t or '')[:60]
                                          for d, t in sorted(_seen.items())[-5:]}
-        # 2026-12-12 修复: enrich_items 产出的 items_cross_enriched 是独立拷贝,
-        # story_status 此前只落在 stories 线副本上, latest-24h 一直拿不到标签;
-        # 按 URL 把 status/seen 二次回注到 latest-24h 线（模式5重写会持久化）
+        # 精选线是 enrich_items 的独立拷贝：按 URL 把 story 标签回注到精选条目
         _url_status: dict[str, Any] = {}
         for _st in stories:
             for _it in _st.get('items', []):
@@ -2003,57 +2019,247 @@ def main() -> int:
                 _it['story_status'] = _hit[0]
                 if _hit[1]:
                     _it['story_seen'] = _hit[1]
+        # stories 产物构建（v3 Phase 2）：前端下线自研聚类，改消费本产物统一口径。
+        # items 按白名单投影瘦身（原全字段 412KB 无人消费；story 加 sites 市场
+        # 标签与 primary 主条目，供前端市场过滤与渲染）
+        payload_stories: list[dict[str, Any]] = []
+        for st in stories:
+            story_items = st.get("items", [])
+            sites: list[str] = []
+            for it in story_items:
+                for s in (it.get("cross_sites") or []):
+                    if s not in sites:
+                        sites.append(s)
+            payload_stories.append({
+                "story_id": st.get("story_id"),
+                "primary_title": st.get("primary_title"),
+                "primary_url": st.get("primary_url"),
+                "primary": slim_for_payload(st["primary"]) if st.get("primary") else None,
+                "primary_site_id": st.get("primary_site_id"),
+                "item_count": st.get("item_count"),
+                "source_count": st.get("source_count"),
+                "source_names": st.get("source_names"),
+                "max_score": st.get("max_score"),
+                "category": st.get("category"),
+                "status": st.get("status") or "new",
+                "sites": sites,
+                "items": [slim_for_payload(it) for it in story_items],
+                "earliest_time": st.get("earliest_time"),
+                "latest_time": st.get("latest_time"),
+            })
         stories_payload = {
             "generated_at": iso(now),
             "total_stories": len(stories),
             "total_items": len(items_all_enriched),
-            "stories": stories,
+            "stories": payload_stories,
         }
-        stories_path = output_dir / "stories-merged.json"
-        stories_path.write_text(json.dumps(stories_payload, ensure_ascii=False, indent=False), encoding="utf-8")
+        (output_dir / "stories-merged.json").write_text(
+            json.dumps(stories_payload, ensure_ascii=False, indent=False), encoding="utf-8")
     except Exception as e:
         print(f"  [WARN] 故事合并失败(跳过): {e}")
 
-    try:
-        # 2) 今日热点榜：多源信号×时间衰减 Top 10（借鉴 aihot hot-topics）
-        hot = rank_hot_topics(stories, top_n=10)
-        hot_payload = {
-            "generated_at": iso(now),
-            "items": hot,
-        }
-        hot_path = output_dir / "hot-topics.json"
-        hot_path.write_text(json.dumps(hot_payload, ensure_ascii=False, indent=False), encoding="utf-8")
-    except Exception as e:
-        print(f"  [WARN] 热点榜生成失败(跳过): {e}")
+    return items_cross_enriched, items_all_enriched, items_all_raw_enriched, stories
 
-    try:
-        # 3) 7天周报 rollup：从archive聚合（借鉴 ai-safety-radar weekly rollup）
-        weekly = build_weekly_rollup(archive, now, days=7)
-        weekly_path = output_dir / "weekly-rollup.json"
-        weekly_path.write_text(json.dumps(weekly, ensure_ascii=False, indent=False), encoding="utf-8")
-    except Exception as e:
-        print(f"  [WARN] 周报生成失败(跳过): {e}")
 
+def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
+                          stories: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """精选池故事级去重：同故事只留最高分条目，并标注相关源数量。
+
+    （原为 latest-24h.json 写盘后的二次收敛 hack；Phase 1 移到 emit 前，
+    产物一次成稿。）
+    """
     try:
-        # 4) RSS feed.xml：订阅输出（借鉴 ai-news-radar feed.xml）
-        feed_xml = generate_feed_xml(items_cross_enriched, now)
-        feed_path = output_dir / "feed.xml"
-        feed_path.write_text(feed_xml, encoding="utf-8")
+        url_story: dict[str, str] = {}
+        story_sources: dict[str, int] = {}
+        for story in stories:
+            story_key = str(story.get("story_id") or "")
+            if not story_key:
+                continue
+            story_sources[story_key] = max(1, int(story.get("source_count") or 1))
+            for story_item in story.get("items", []):
+                story_url = story_item.get("url")
+                if story_url:
+                    url_story[story_url] = story_key
+
+        seen_stories: set[str] = set()
+        deduped_items: list[dict[str, Any]] = []
+        for item in items_cross:
+            matched = url_story.get(item.get("url") or "")
+            if matched:
+                if matched in seen_stories:
+                    continue
+                seen_stories.add(matched)
+                if story_sources.get(matched, 1) > 1:
+                    item["related_sources"] = story_sources[matched]
+            deduped_items.append(item)
+        removed = len(items_cross) - len(deduped_items)
+        if removed:
+            print(f"[INFO] 精选故事级去重: 合并 {removed} 条同事件重复报道")
+        return deduped_items
+    except Exception as e:
+        print(f"  [WARN] 故事去重失败(主数据不受影响): {e}")
+        return items_cross
+
+
+# 产物条目字段白名单：前端(app.js)实际消费的字段。其余字段（id/first_seen_at/
+# last_seen_at/cross_is_related/cross_pick_reject/cross_threshold/story_seen）
+# 均为前端从不读取的死重。中文标题原本 title==title_zh 双写，一并去重。
+# 实测：删 items_all 死数组 + 白名单裁剪，510KB → ≤250KB。
+PAYLOAD_ITEM_FIELDS = (
+    "site_id", "site_name", "source", "title", "title_zh", "url",
+    "published_at", "cross_score", "cross_label", "cross_sites",
+    "cross_why", "cross_platforms", "cross_market_scores",
+    "cross_signals", "cross_evidence",
+    "story_status", "related_sources",
+)
+
+
+def slim_for_payload(item: dict[str, Any]) -> dict[str, Any]:
+    """按白名单投影条目，中文标题去 title_zh 冗余。"""
+    out = {k: item[k] for k in PAYLOAD_ITEM_FIELDS if k in item}
+    if out.get("title_zh") == out.get("title"):
+        out.pop("title_zh", None)
+    return out
+
+
+def bump_asset_cache(repo_root: Path) -> None:
+    """按 assets 内容 hash 自动 bump index.html 的 ?v=（替代手动 bump）。
+
+    CLAUDE.md 红线"改 JS/CSS 必 bump ?v="的自动化落地：hash 取内容前 8 位，
+    内容不变 hash 不变，缓存失效天然正确。
+    """
+    index_path = repo_root / "index.html"
+    if not index_path.exists():
+        return
+    html = index_path.read_text(encoding="utf-8")
+    changed = False
+    for rel in ("assets/app.js", "assets/styles.css"):
+        src = repo_root / rel
+        if not src.exists():
+            continue
+        digest = hashlib.sha256(src.read_bytes()).hexdigest()[:8]
+        html_new = re.sub(rf"({re.escape(rel)}\?v=)[0-9a-f]+", rf"\g<1>{digest}", html)
+        if html_new != html:
+            html = html_new
+            changed = True
+            print(f"[INFO] cache bump: {rel} ?v={digest}")
+    if changed:
+        index_path.write_text(html, encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="跨境电商新闻聚合")
+    parser.add_argument("--output-dir", default="data", help="输出目录")
+    parser.add_argument("--window-hours", type=int, default=24, help="时间窗口（小时）")
+    parser.add_argument("--archive-days", type=int, default=21, help="归档保留天数")
+    parser.add_argument("--rss-opml", default="", help="OPML文件路径")
+    parser.add_argument("--rss-max-feeds", type=int, default=0, help="最大OPML源数（0=全部）")
+    parser.add_argument("--bump-cache", action="store_true",
+                        help="按 assets 内容 hash 自动 bump index.html 的 ?v=（替代手动 bump）")
+    args = parser.parse_args()
+
+    now = utc_now()
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    archive_path = output_dir / "archive.json"
+    latest_path = output_dir / "latest-24h.json"
+    latest_all_path = output_dir / "latest-24h-all.json"
+    status_path = output_dir / "source-status.json"
+    title_cache_path = output_dir / "title-zh-cache.json"
+    policy_path = output_dir / "policy-calendar.json"
+    sources_path = output_dir / "sources.json"
+    health_path = output_dir / "source-health.json"
+
+    archive, title_cache = load_state(archive_path, title_cache_path, now)
+
+    # 源生命周期：读健康历史 → 过滤连续零产出的禁用源（v3 Phase 4）
+    health = load_source_health(health_path)
+    active_sources, source_decisions = filter_disabled_sources(health, now)
+
+    session = create_session()
+    print("[INFO] 开始采集跨境新闻源...")
+    t_collect = time.monotonic()
+    raw_items, statuses, rss_feed_statuses = collect_sources(session, now, args, active_sources)
+    collect_ms = int((time.monotonic() - t_collect) * 1000)
+
+    archive = archive_items(archive, raw_items, now, args.archive_days)
+    window_records = collect_window_records(archive, now, args.window_hours)
+
+    # 打分（含 archive 增量持久化）→ 精选准入 → 翻译/故事增强
+    scored_all = score_and_persist(window_records, archive)
+    items_cross = pick_cross_items(scored_all)
+    items_all = dedupe_items(scored_all)
+
+    t_enrich = time.monotonic()
+    items_cross_enriched, items_all_enriched, items_all_raw_enriched, stories = \
+        enrich_and_stories(items_cross, items_all, scored_all, title_cache, output_dir, now)
+    enrich_ms = int((time.monotonic() - t_enrich) * 1000)
+    print(f"[INFO] 跨境相关: {len(items_cross_enriched)} 条，全量: {len(items_all_enriched)} 条")
+    print(f"[INFO] 阶段耗时: 采集 {collect_ms}ms | 翻译增强 {enrich_ms}ms")
+
+    # 精选故事级去重（原 latest-24h 二次写盘点的前移）
+    items_cross_final = dedupe_cross_by_story(items_cross_enriched, stories)
+
+    # ── emit：全部产物先构建、后一次写盘（消灭双写 hack）─────────
+    slim_payload = build_latest_payload(
+        items_cross_final, items_all_raw_enriched, statuses, now,
+        args.window_hours, len(archive), total_all_mode=len(items_all_enriched))
+    slim_payload["all_mode_data_url"] = "data/latest-24h-all.json"
+    slim_payload["source_tiers"] = build_source_tiers(statuses)
+    slim_payload["total_stories"] = len(stories)
+
+    all_payload = build_all_payload(
+        items_all_raw_enriched, slim_payload["generated_at"],
+        total_all_mode=len(items_all_enriched))
+
+    latest_path.write_text(json.dumps(slim_payload, ensure_ascii=False, indent=False), encoding="utf-8")
+    latest_all_path.write_text(json.dumps(all_payload, ensure_ascii=False, indent=False), encoding="utf-8")
+    save_archive(archive, archive_path)
+    save_title_cache(title_cache, title_cache_path)
+
+    # 源状态
+    failed = [s for s in statuses if not s.get("ok")]
+    source_status = {
+        "generated_at": iso(now),
+        "sites": statuses,
+        "failed_sites": failed,
+        "successful_sites": len([s for s in statuses if s.get("ok")]),
+        "fetched_raw_items": len(raw_items),
+        "items_before_topic_filter": len(scored_all),
+        "disabled_sites": source_decisions["disabled"],
+        "probing_sites": source_decisions["probing"],
+        "rss_opml": {
+            "enabled": bool(args.rss_opml),
+            "feed_count": len(rss_feed_statuses),
+            "ok_feeds": len([f for f in rss_feed_statuses if f.get("ok")]),
+        },
+    }
+    status_path.write_text(json.dumps(source_status, ensure_ascii=False, indent=False), encoding="utf-8")
+
+    # 源健康历史（30 天窗口，含阶段耗时——慢源超时收紧的实测数据基础）
+    health = update_source_health(health, statuses, now,
+                                  {"collect_ms": collect_ms, "enrich_ms": enrich_ms})
+    health_path.write_text(json.dumps(health, ensure_ascii=False, indent=False), encoding="utf-8")
+
+    # 政策日历 + 源注册表产物（前端动态渲染来源标签/色调的唯一数据源）
+    policy_calendar = generate_policy_calendar(now)
+    policy_path.write_text(json.dumps(policy_calendar, ensure_ascii=False, indent=False), encoding="utf-8")
+    sources_path.write_text(json.dumps(sources_payload(), ensure_ascii=False, indent=False), encoding="utf-8")
+
+    # RSS feed.xml（story 级去重后的精选流，一次成稿不再变更）
+    try:
+        feed_xml = generate_feed_xml(items_cross_final, now)
+        (output_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
     except Exception as e:
         print(f"  [WARN] RSS feed生成失败(跳过): {e}")
 
-    # 5) 源分级tier + 故事数注入 payload — 在 latest-24h.json 写盘之后
-    #    重新写入（字段追加，避免文件先写后改的时序问题）
-    try:
-        slim_payload["source_tiers"] = build_source_tiers(statuses)
-        slim_payload["total_stories"] = len(stories)
-        latest_path.write_text(json.dumps(slim_payload, ensure_ascii=False, indent=False), encoding="utf-8")
-    except Exception as e:
-        print(f"  [WARN] source_tiers 注入失败(主数据不受影响): {e}")
+    if args.bump_cache:
+        bump_asset_cache(Path(__file__).resolve().parent.parent)
 
     print(f"[INFO] 输出写入 {output_dir}/")
     print(f"[INFO] 跨境信号: {slim_payload['total_items']} | 全量: {slim_payload['total_items_all_mode']} | 归档: {len(archive)}")
-    print(f"[INFO] 故事合并: {len(stories)} 个故事 | 周报: 7天")
+    print(f"[INFO] 故事合并: {len(stories)} 个故事")
     return 0
 
 
