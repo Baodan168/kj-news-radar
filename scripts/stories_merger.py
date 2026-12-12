@@ -239,7 +239,12 @@ def merge_stories(
         return []
 
     n = len(items)
-    tokens = [_tokenize(it.get("title") or "") for it in items]
+    # v3.1 跨语言聚类：Jaccard 主通道优先用译后中文标题——中英文源报道同一事件
+    # 时 2-gram 重叠可命中（此前原始标题下中英永不重合，跨语言重复漏合）。
+    # 实体辅通道保留原始标题：品牌/平台专名在原文里最稳定。
+    def _cluster_title(_it: dict[str, Any]) -> str:
+        return str(_it.get("title_zh") or _it.get("title") or "")
+    tokens = [_tokenize(_cluster_title(it)) for it in items]
     ents = [_entity_set(it.get("title") or "") for it in items]
     times = [_event_time(it) for it in items]
     window = timedelta(hours=window_hours)

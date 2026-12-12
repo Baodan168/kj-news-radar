@@ -894,6 +894,7 @@ function renderCrossPicks() {
           </div>
           <div class="pick-row-title">${esc(primary.title_zh || primary.title || st.primary_title || "")}</div>
           ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
+          ${(() => { const e = state.enrichMap && state.enrichMap[primary.url]; return e ? `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>` : ""; })()}
         </div>
       </a>`;
   });
@@ -1111,7 +1112,7 @@ async function init() {
     }
 
     // 并行加载 AI 数据、来源状态、政策日历
-    const [aiRes, statusRes, policyRes, sourcesRes, storiesRes] = await Promise.allSettled([
+    const [aiRes, statusRes, policyRes, sourcesRes, storiesRes, enrichRes] = await Promise.allSettled([
       fetch("data/latest-24h.json").then(r => {
         if (!r.ok) throw new Error(`AI data HTTP ${r.status}`);
         return r.json();
@@ -1132,6 +1133,8 @@ async function init() {
         if (!r.ok) throw new Error(`Stories HTTP ${r.status}`);
         return r.json();
       }),
+      // 2026-12-04 情报增强层(LLM每日生成,v3.1恢复前端消费;失败/缺文件静默——主流程不依赖)
+      fetch("data/stories-enriched.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
     ]);
 
     // 处理 AI 数据
@@ -1176,6 +1179,11 @@ async function init() {
       state.stories = Array.isArray(storiesRes.value.stories) ? storiesRes.value.stories : [];
     } else {
       console.warn("加载故事线失败:", storiesRes.reason);
+    }
+
+    // 情报增强层（v3.1 恢复）：{items:[{url,tier,sites,topic,action,timeline,brief}]} → url 索引
+    if (enrichRes && enrichRes.status === "fulfilled" && enrichRes.value && Array.isArray(enrichRes.value.items)) {
+      state.enrichMap = Object.fromEntries(enrichRes.value.items.map(x => [x.url, x]));
     }
 
     // 首次渲染

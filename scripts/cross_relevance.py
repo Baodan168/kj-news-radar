@@ -91,6 +91,8 @@ CROSS_KEYWORDS = [
 # E-commerce platform keywords (moderate signals)
 # ──────────────────────────────────────────────────────────────
 ECOMMERCE_KEYWORDS = [
+    # 2026-12-12 v3.1: 德语词（t3n_de 接入，德语标题此前命中不了任何词表）
+    "onlineshop", "onlinehandel", "händler", "verkäufer", "einzelhandel",
     "电商平台",
     "电商",
     "e-commerce",
@@ -139,6 +141,9 @@ ECOMMERCE_KEYWORDS = [
 # Policy & logistics keywords (relevant context)
 # ──────────────────────────────────────────────────────────────
 POLICY_KEYWORDS = [
+    # 2026-12-12 v3.1: 德语词（t3n_de 接入）
+    "zoll", "mehrwertsteuer", "umsatzsteuer", "mwst", "verordnung",
+    "gesetz", "verpackung", "produktsicherheit",
     "政策",
     "法规",
     "合规",
@@ -170,6 +175,8 @@ POLICY_KEYWORDS = [
 ]
 
 LOGISTICS_KEYWORDS = [
+    # 2026-12-12 v3.1: 德语词（t3n_de 接入）
+    "versand", "liefer", "zustellung", "logistik", "lager", "spedition", "fracht",
     "物流",
     "仓储",
     "清关",

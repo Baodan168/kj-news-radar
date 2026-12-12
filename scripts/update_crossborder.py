@@ -444,9 +444,11 @@ def _translate_via_deepl(title: str) -> str:
     key = os.environ.get("DEEPL_API_KEY", "")
     if not key:
         return ""
+    # 免费版 key 以 :fx 结尾 → api-free 主机；付费 key → api 主机（endpoint 结构相同）
+    deepl_host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     try:
         resp = requests.post(
-            "https://api-free.deepl.com/v2/translate",
+            f"https://{deepl_host}/v2/translate",
             headers={"Authorization": f"DeepL-Auth-Key {key}"},
             json={"text": [title[:500]], "target_lang": "ZH"},
             timeout=8,
@@ -696,6 +698,58 @@ def fetch_tamebay(session: requests.Session, now: datetime) -> list[RawItem]:
     return fetch_rss(session, "https://tamebay.com/feed",
                      "tamebay", "TameBay", "UK卖家资讯",
                      max_age_hours=48)
+
+
+def fetch_t3n_de(session: requests.Session, now: datetime) -> list[RawItem]:
+    """t3n.de 电商频道 — 德国头部数字商业媒体（v3.1 接入，补 DE 覆盖缺口）。
+
+    34 源里此前无德国本土源；t3n 电商 tag RSS ~4 篇/周（德语，
+    DeepL 译后进跨语言聚类）。max_age_hours=72：周更节奏
+    （Pitfall 35/51：低频≠死源，放宽窗口避免漏抓）。
+    """
+    return fetch_rss(session, "https://t3n.de/tag/e-commerce/rss.xml",
+                     "t3n_de", "t3n E-Commerce", "德国数字商业",
+                     max_age_hours=72)
+
+
+def fetch_baijing(session: requests.Session, now: datetime) -> list[RawItem]:
+    """白鲸出海 — 出海行业头部中文媒体（v3.1 接入，AJAX 端点直连）。
+
+    无原生 RSS；列表走 /index/ajax/get_article/ 返回 JSON。
+    add_time 是"1 天前"类相对时间，解析为近似发布时间。
+    只保留 is_original==1（白鲸编辑原创），剔除投稿/软文位
+    （v3 精选池质量红线：广告软文一票否决，源头先挡）。
+    """
+    items: list[RawItem] = []
+    try:
+        resp = session.get(
+            "https://www.baijing.cn/index/ajax/get_article/",
+            timeout=12,
+            headers={"User-Agent": BROWSER_UA,
+                     "X-Requested-With": "XMLHttpRequest",
+                     "Referer": "https://www.baijing.cn/article/"},
+        )
+        resp.raise_for_status()
+        arts = ((resp.json().get("data") or {}).get("article_list")) or []
+        now_dt = utc_now()
+        for a in arts[:30]:
+            title = str(a.get("title") or "").strip()
+            if not title or not a.get("is_original"):
+                continue
+            url = f"https://www.baijing.cn/article/{a.get('id')}"
+            m = re.search(r"(\d+)\s*(分钟|小时|天|周)前", str(a.get("add_time") or ""))
+            published = None
+            if m:
+                n = int(m.group(1))
+                unit_hours = {"分钟": 1 / 60, "小时": 1, "天": 24, "周": 168}.get(m.group(2), 24)
+                published = now_dt - timedelta(hours=n * unit_hours)
+            items.append(RawItem(site_id="baijing", site_name="白鲸出海",
+                                 source="出海行业资讯", title=title, url=url,
+                                 published_at=published, meta={}))
+        items = dedupe_by_path(items)
+    except Exception as e:
+        print(f"  [WARN] baijing fetch failed: {e}")
+    return items
 
 
 # ---------------------------------------------------------------------------
