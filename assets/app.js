@@ -433,7 +433,7 @@ function renderActionItems() {
   });
   
   // From high-score seller_action signals (official sources only)
-  const OFFICIAL_AGGREGATORS = ["amz123", "amzdh", "cifnews", "kjds365", "ennews", "tophub",
+  const OFFICIAL_AGGREGATORS = ["amz123", "amzdh", "cifnews", "kjds365", "ennews",
     "ecommercenews", "channelx", "marketplace_pulse", "ecomengine",
     "wearesellers"];
   (state.itemsAi || []).filter(it => it.cross_score >= 0.80).forEach(it => {

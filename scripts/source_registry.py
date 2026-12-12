@@ -32,6 +32,27 @@ from typing import Any
 
 TIER_BY_KIND: dict[str, int] = {"official": 1, "community": 3}
 
+# ── 中国法定假期供给缺口窗口（源生命周期豁免用，2026-12-13 v3.1）──────
+# 中文源在春节前后集体停更 3-6 周（Pitfall 63），连续 7 天零产出禁用逻辑
+# 会把整批健康源误禁、节后还要等 7 天一轮的探测恢复。窗口 = 经验证的
+# 供应链断供期（不是法定假期本身）：2027 春节正初一 2027-02-06（国务院
+# 官方假 2/5-2/13），工厂实际 1 月中旬起减产停产、2/20-3/6 复工爬坡
+# （Seko/Loadstar/ESG 多源一致）。只登记已核实窗口；国庆/五一单段 ≤8 天
+# 构不成 7 天 streak，无需豁免。
+CN_SUPPLY_GAP_WINDOWS: list[tuple[str, str]] = [
+    ("2027-01-15", "2027-03-08"),
+]
+# 受影响源：内容生产在中国大陆的中文源（工厂放假 → 内容停更）
+CN_HOLIDAY_SENSITIVE_IDS: frozenset[str] = frozenset({
+    "amz123", "amzdh", "cifnews", "ennews", "kjds365", "wearesellers",
+    "gs_amazon", "baijing",
+})
+
+
+def in_cn_supply_gap(day: str) -> bool:
+    """日期(YYYY-MM-DD)是否落在已登记的中国供给缺口窗口内。"""
+    return any(start <= day <= end for start, end in CN_SUPPLY_GAP_WINDOWS)
+
 
 SOURCES: list[dict[str, Any]] = [
     # ── 官方一手（kind=official → Tier 1）────────────────────────

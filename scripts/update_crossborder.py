@@ -33,9 +33,15 @@ except ModuleNotFoundError:
     from cross_relevance import add_cross_relevance_fields, score_cross_relevance, detect_market_sites, pick_verdict
 
 try:
-    from scripts.source_registry import builtin_sources, source_tier, sources_payload
+    from scripts.source_registry import (builtin_sources, source_tier,
+                                         sources_payload,
+                                         CN_HOLIDAY_SENSITIVE_IDS,
+                                         in_cn_supply_gap)
 except ModuleNotFoundError:
-    from source_registry import builtin_sources, source_tier, sources_payload
+    from source_registry import (builtin_sources, source_tier,
+                                 sources_payload,
+                                 CN_HOLIDAY_SENSITIVE_IDS,
+                                 in_cn_supply_gap)
 
 try:
     from scripts.stories_merger import merge_stories
@@ -1594,7 +1600,12 @@ def filter_disabled_sources(
     probing: list[str] = []
     for src in sources:
         sid = src["site_id"]
-        streak = _zero_streak(health, sid, days, today)
+        _days = days
+        if sid in CN_HOLIDAY_SENSITIVE_IDS:
+            # v3.1: 春节供给缺口窗口内的零产出日不计入 streak
+            # （源头是工厂放假不是源死；2027 春节窗口见 source_registry）
+            _days = [d for d in days if not in_cn_supply_gap(d)]
+        streak = _zero_streak(health, sid, _days, today)
         if streak < DISABLE_AFTER_DAYS:
             active.append(src)
             continue
