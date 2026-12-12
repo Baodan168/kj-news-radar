@@ -531,6 +531,11 @@ def classify_stories(
         best_key, best_sim = None, 0.0
         if toks:
             for key, ent in entries:
+                # v3.1: 排除"今天首次入库"的条目——同日重跑时事件匹配今天的自己
+                # = 伪 repeat（实测连跑 4 次 242 故事全变 repeat，前端精选被清空）。
+                # 复发语义要求"前一天之前见过"，与 kj_registry_matches.py 预筛一致。
+                if (ent.get("first") or today) >= today:
+                    continue
                 sim = max((title_similarity(st.get("primary_title") or "", t)
                            for t in ent.get("titles", [])), default=0.0)
                 if sim > best_sim:
