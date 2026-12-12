@@ -894,7 +894,19 @@ function renderCrossPicks() {
           </div>
           <div class="pick-row-title">${esc(primary.title_zh || primary.title || st.primary_title || "")}</div>
           ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
-          ${(() => { const e = state.enrichMap && state.enrichMap[primary.url]; return e ? `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>` : ""; })()}
+          ${(() => {
+            const e = state.enrichMap && state.enrichMap[primary.url];
+            if (!e) return "";
+            let extra = "";
+            if (e.topic || e.action || (Array.isArray(e.sites) && e.sites.length)) {
+              extra += `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>`;
+            }
+            if (e.brief) extra += `<div class="pick-row-brief">📌 ${esc(String(e.brief))}</div>`;
+            if (Array.isArray(e.timeline) && e.timeline.length) {
+              extra += `<div class="pick-row-timeline">${e.timeline.slice(0, 5).map(t => `<div>· ${esc(String(t))}</div>`).join("")}</div>`;
+            }
+            return extra;
+          })()}
         </div>
       </a>`;
   });
