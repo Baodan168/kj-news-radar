@@ -1,73 +1,37 @@
 {
-"generated_at": "2026-12-12T13:07:45.040970Z",
+"generated_at": "2026-12-12T14:47:59.997800Z",
 "window_hours": 24,
-"total_items": 43,
-"total_items_cross_raw": 151,
-"total_items_raw": 324,
-"total_items_all_mode": 321,
+"total_items": 14,
+"total_items_cross_raw": 77,
+"total_items_raw": 242,
+"total_items_all_mode": 239,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 338,
+"archive_total": 3215,
 "site_count": 34,
-"source_count": 28,
+"source_count": 22,
 "site_stats": [
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"count": 7,
-"raw_count": 30
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"count": 7,
-"raw_count": 11
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"count": 4,
-"raw_count": 30
-},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 4,
-"raw_count": 40
-},
-{
-"site_id": "ecomengine",
-"site_name": "EcomEngine",
-"count": 4,
-"raw_count": 20
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"count": 4,
-"raw_count": 22
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 4,
-"raw_count": 20
+"count": 5,
+"raw_count": 72
 },
 {
 "site_id": "amzdh",
 "site_name": "AMZDH",
 "count": 3,
-"raw_count": 10
+"raw_count": 8
 },
 {
-"site_id": "marketplace_pulse",
-"site_name": "Marketplace Pulse",
-"count": 2,
-"raw_count": 10
+"site_id": "ennews",
+"site_name": "亿恩网",
+"count": 3,
+"raw_count": 22
 },
 {
-"site_id": "kjds365",
-"site_name": "跨境电商365",
+"site_id": "cifnews",
+"site_name": "雨果跨境",
 "count": 2,
 "raw_count": 10
 },
@@ -75,35 +39,11 @@
 "site_id": "amalert",
 "site_name": "Amalert UK",
 "count": 1,
-"raw_count": 3
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"count": 1,
 "raw_count": 2
-},
-{
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
-"count": 0,
-"raw_count": 3
-},
-{
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
-"count": 0,
-"raw_count": 1
 },
 {
 "site_id": "ecommercenews",
 "site_name": "Ecommerce News Europe",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "sp_api",
-"site_name": "SP-API Changelog",
 "count": 0,
 "raw_count": 1
 },
@@ -114,10 +54,22 @@
 "raw_count": 3
 },
 {
-"site_id": "about_amazon_uk",
-"site_name": "Amazon UK 新闻",
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
 "count": 0,
-"raw_count": 1
+"raw_count": 8
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"count": 0,
+"raw_count": 5
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"count": 0,
+"raw_count": 6
 },
 {
 "site_id": "ecommercemag_fr",
@@ -126,8 +78,50 @@
 "raw_count": 2
 },
 {
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"count": 0,
+"raw_count": 29
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"count": 0,
+"raw_count": 3
+},
+{
+"site_id": "pymnts_us",
+"site_name": "PYMNTS",
+"count": 0,
+"raw_count": 10
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"count": 0,
+"raw_count": 4
+},
+{
 "site_id": "tamebay",
 "site_name": "TameBay",
+"count": 0,
+"raw_count": 3
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"count": 0,
+"raw_count": 20
+},
+{
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "eu_taxud",
+"site_name": "EU 关税税务总司",
 "count": 0,
 "raw_count": 3
 },
@@ -144,34 +138,10 @@
 "raw_count": 11
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
+"site_id": "about_amazon_uk",
+"site_name": "Amazon UK 新闻",
 "count": 0,
-"raw_count": 25
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"count": 0,
-"raw_count": 4
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"count": 0,
-"raw_count": 8
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"count": 0,
-"raw_count": 2
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"count": 0,
-"raw_count": 25
+"raw_count": 1
 },
 {
 "site_id": "dynamicbiz_au",
@@ -180,314 +150,13 @@
 "raw_count": 8
 },
 {
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"count": 0,
-"raw_count": 8
-},
-{
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
 "count": 0,
 "raw_count": 5
 }
 ],
 "items": [
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "2026年欧洲站销售佣金和亚马逊物流费用",
-"url": "https://gs.amazon.cn/news/news-notices-251201",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "fee_logistics",
-"cross_sites": [
-"eu"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"eu": 0.4
-},
-"cross_signals": [
-"亚马逊",
-"物流"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"佣金",
-"物流",
-"费用"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "亚马逊新规解读：2027低库存水平费用怎么算",
-"url": "https://globalselling.amazon.com/news/news-notics-261112",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"库存"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"新规",
-"费用"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "亚马逊卖家自配送近期新规，10个常见问题一次讲清",
-"url": "https://globalselling.amazon.com/news/news-notics-260915",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"新规"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "商品被下架才发现踩了红线？亚马逊商品安全",
-"url": "https://gs.amazon.cn/news/news-notices-260919",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"下架"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "亚马逊欧洲站锂电池新规：9月30日，未通过",
-"url": "https://gs.amazon.cn/news/news-notices-260805",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"eu"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"eu": 0.4
-},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"新规"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "2026入驻通道已开启 | 亚马逊四大扶持计划助您抢占全球商机",
-"url": "https://gs.amazon.cn/news/news-brand-260319",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"入驻"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "运费低至6折！黑五网一亚马逊卖家自配送",
-"url": "https://globalselling.amazon.com/news/news-brand-261119",
-"published_at": null,
-"cross_score": 1.0,
-"cross_label": "fee_logistics",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"网一",
-"运费",
-"黑五"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "marketplace_pulse",
-"site_name": "Marketplace Pulse",
-"source": "市场分析",
-"title": "Amazon Opens Seller Central to Rival Marketplaces",
-"url": "https://marketplacepulse.com/articles/amazon-opens-seller-central-to-rival-marketplaces",
-"published_at": null,
-"cross_score": 0.99,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "亚马逊官方后台更新，留意后台通知",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon",
-"seller",
-"marketplaces"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"opens"
-],
-"backing": "official_action"
-},
-"story_status": "new"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "亚马逊又改Listing规则！这四类产品10月26日起有变化",
-"url": "https://www.cifnews.com/article/189208",
-"published_at": null,
-"cross_score": 0.99,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "产品/listing 相关变化，关注运营调整",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"listing"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"规则"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "【头条】亚马逊官宣：2027年上线Amazon.pt",
-"url": "https://www.amzdh.com/kjtt/10771.html",
-"published_at": null,
-"cross_score": 0.98,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon/亚马逊",
-"cross_platforms": [
-"亚马逊",
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon",
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"上线",
-"官宣"
-],
-"backing": "official_action"
-},
-"story_status": "new"
-},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
@@ -503,8 +172,8 @@
 ],
 "cross_why": "费用调整，直接影响利润率",
 "cross_platforms": [
-"fba",
-"亚马逊"
+"亚马逊",
+"fba"
 ],
 "cross_market_scores": {
 "uk": 0.38,
@@ -519,312 +188,6 @@
 "action": [
 "上调",
 "费用"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "官宣！TikTok Shop 2027上半年登陆加拿大，支持直播带货",
-"url": "https://www.amzdh.com/kjtt/10767.html",
-"published_at": null,
-"cross_score": 0.84,
-"cross_label": "tiktok",
-"cross_sites": [
-"ca"
-],
-"cross_why": "行业动态｜命中 tiktok shop/直播带货",
-"cross_platforms": [
-"tiktok shop"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"tiktok shop",
-"直播带货"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"官宣"
-],
-"backing": "official_action"
-},
-"story_status": "new"
-},
-{
-"site_id": "ecomengine",
-"site_name": "EcomEngine",
-"source": "卖家博客",
-"title": "Fall Prime Day Is Over. Did It Actually Make You Money?",
-"url": "https://www.ecomengine.com/blog/prime-big-deal-days-profit-analysis",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"prime"
-],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"prime day"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ecomengine",
-"site_name": "EcomEngine",
-"source": "卖家博客",
-"title": "Amazon Changed Its Fees Again — Here’s What It Actually Costs You",
-"url": "https://www.ecomengine.com/blog/amazon-fba-fees-2026",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"fees"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ecomengine",
-"site_name": "EcomEngine",
-"source": "卖家博客",
-"title": "The Quiet Profit Killers: FBA Fees, Returns, and Ad Spend by ASIN",
-"url": "https://www.ecomengine.com/blog/amazon-fba-profit-leaks-fees-returns-ad-spend",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"fba"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"fba",
-"asin"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"fees"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ecomengine",
-"site_name": "EcomEngine",
-"source": "卖家博客",
-"title": "Prime Day Is Over. Which SKUs Actually Earned Their Keep?",
-"url": "https://www.ecomengine.com/blog/post-prime-day-sku-profitability-audit",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"prime"
-],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"prime day"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "marketplace_pulse",
-"site_name": "Marketplace Pulse",
-"source": "市场分析",
-"title": "Amazon’s Fees and Ads Near Its Retail Sales",
-"url": "https://marketplacepulse.com/articles/amazons-fees-and-ads-near-its-retail-sales",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"fees"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊详解2027年新卖家SIV审核流程 三步验证不可跳过",
-"url": "https://www.amz123.com/kx/35pXEG9q",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 亚马逊/卖家/卖家",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"审核"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "圣诞旺季突遭亚马逊大规模下架，被资本狂捧的AI玩具，还是门好生意吗？",
-"url": "https://www.cifnews.com/article/190609",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"下架",
-"旺季"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "玩具赛道风险更新！亚马逊月销10K+的爆款专利已生效！",
-"url": "https://www.cifnews.com/article/190607",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 亚马逊/爆款",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"爆款"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"生效"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "kjds365",
-"site_name": "跨境电商365",
-"source": "跨境电商365",
-"title": "亚马逊非标品在旺季广告调整策略",
-"url": "https://kjds365.cn/894.html",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"旺季"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "kjds365",
-"site_name": "跨境电商365",
-"source": "跨境电商365",
-"title": "亚马逊美国纳税身份信息审核操作流程",
-"url": "https://kjds365.cn/575.html",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [
-"us"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"us": 0.1
-},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"审核",
-"税"
 ],
 "backing": null
 },
@@ -860,33 +223,208 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊要求卖家12月22日前提交供应链文件",
+"url": "https://www.amz123.com/kx/8OrXLfzZ",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 亚马逊/卖家/供应链",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"供应链",
+"卖家"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"要求"
+],
+"backing": "explicit_date"
+},
+"story_status": "repeat",
+"related_sources": 2
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "【头条】亚马逊官宣：2027年上线Amazon.pt",
+"url": "https://www.amzdh.com/kjtt/10771.html",
+"published_at": null,
+"cross_score": 0.98,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 amazon/亚马逊",
+"cross_platforms": [
+"amazon",
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"amazon",
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"上线",
+"官宣"
+],
+"backing": "official_action"
+},
+"story_status": "repeat"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "TikTok Shop新加坡佣金将于12月28日上调，3C类目涨幅最高",
+"url": "https://www.amz123.com/kx/30bHQYSX",
+"published_at": null,
+"cross_score": 0.85,
+"cross_label": "tiktok",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"tiktok shop"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"tiktok shop"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"上调",
+"佣金"
+],
+"backing": "explicit_date"
+},
+"story_status": "repeat"
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "官宣！TikTok Shop 2027上半年登陆加拿大，支持直播带货",
+"url": "https://www.amzdh.com/kjtt/10767.html",
+"published_at": null,
+"cross_score": 0.84,
+"cross_label": "tiktok",
+"cross_sites": [
+"ca"
+],
+"cross_why": "行业动态｜命中 tiktok shop/直播带货",
+"cross_platforms": [
+"tiktok shop"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"tiktok shop",
+"直播带货"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"官宣"
+],
+"backing": "official_action"
+},
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "source": "跨境资讯",
-"title": "对话深圳施霖商贸Terry：运营核心与库存管控关键在于双重合规",
-"url": "https://www.cifnews.com/article/182713?themeid=463",
+"title": "圣诞旺季突遭亚马逊大规模下架，被资本狂捧的AI玩具，还是门好生意吗？",
+"url": "https://www.cifnews.com/article/190609",
 "published_at": null,
-"cross_score": 0.73,
-"cross_label": "policy_update",
+"cross_score": 0.79,
+"cross_label": "platform_trend",
 "cross_sites": [],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [
+"亚马逊"
+],
 "cross_market_scores": {},
 "cross_signals": [
-"库存",
-"合规"
+"亚马逊"
 ],
 "cross_evidence": {
 "tier": "medium",
 "action": [
-"合规"
+"下架",
+"旺季"
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "玩具赛道风险更新！亚马逊月销10K+的爆款专利已生效！",
+"url": "https://www.cifnews.com/article/190607",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 亚马逊/爆款",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"爆款"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"生效"
+],
+"backing": null
+},
+"story_status": "repeat"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "DHL与中外运签署协议联合拓展工业项目物流业务",
+"url": "https://www.amz123.com/kx/mNStBtSf",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"dhl",
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+},
+"story_status": "repeat"
 },
 {
 "site_id": "amzdh",
@@ -916,217 +454,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊欧洲站FBA货件未补录MRN和EORI将失去新建权限",
-"url": "https://www.amz123.com/kx/76eR8EgL",
-"published_at": null,
-"cross_score": 0.63,
-"cross_label": "general",
-"cross_sites": [
-"eu"
-],
-"cross_why": "EU 市场动态，欧洲站卖家关注",
-"cross_platforms": [
-"fba",
-"亚马逊"
-],
-"cross_market_scores": {
-"eu": 0.33
-},
-"cross_signals": [
-"fba",
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Preparing for the 2026 Holiday Shopping Season with Amazon’s Selling Partner plugin & Ads MCP",
-"url": "https://sell.amazon.com/blog/announcements/amazons-selling-partner-plugin-ads-mcp",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Create exclusive deals for Amazon Business customers",
-"url": "https://sell.amazon.com/blog/announcements/amazon-business-deals",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Get personalized support at Seller Café at Amazon Accelerate 2026",
-"url": "https://sell.amazon.com/blog/announcements/seller-cafe-at-amazon-accelerate-2026",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon/seller",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon",
-"seller"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Upgrades to Customer Service by Amazon help sellers save time and reduce refunds",
-"url": "https://sell.amazon.com/blog/announcements/upgrades-to-customer-service-by-amazon",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "New features and updates to Amazon’s FBA Sell as Used program",
-"url": "https://sell.amazon.com/blog/announcements/fba-sell-as-used-updates",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"fba",
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon",
-"fba"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Amazon helps sellers accelerate new product success",
-"url": "https://sell.amazon.com/blog/announcements/new-product-success-guide",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_seller_blog",
-"site_name": "Amazon卖家博客",
-"source": "官方公告",
-"title": "Give returns a second life with FBA Sell as Used program",
-"url": "https://sell.amazon.com/blog/announcements/fba-sell-as-used",
-"published_at": null,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"fba",
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"fba"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "ennews",
@@ -1151,38 +479,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "亚马逊要求卖家补品牌供应链文件 12月22日截止",
-"url": "https://www.ennews.com/news-150838.html",
-"published_at": "2026-12-11T17:06:32Z",
-"cross_score": 0.99,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "合规截止临近，需立即确认是否受影响",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"供应链",
-"卖家"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"截止",
-"要求"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "ennews",
@@ -1209,59 +506,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Guidance: Import Control System 2: service availability and issues",
-"url": "https://www.gov.uk/government/publications/import-control-system-2-service-availability-and-issues",
-"published_at": "2026-12-11T16:40:38Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Report a problem using the Customs Declaration Service",
-"url": "https://www.gov.uk/guidance/report-a-problem-using-the-customs-declaration-service",
-"published_at": "2026-12-11T14:51:36Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"customs"
-],
-"backing": "official_source"
-},
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "ennews",
@@ -1291,13 +536,14 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amalert",
 "site_name": "Amalert UK",
 "source": "Amazon官方聚合",
 "title": "Amazon’s 2027 reading predictions: 6 trends that may shape the year in books",
+"title_zh": "亚马逊2027年阅读预测：可能影响该年图书行业的6大趋势",
 "url": "https://amalert.co.uk/updates/null",
 "published_at": "2026-12-10T15:59:00Z",
 "cross_score": 0.67,
@@ -1320,93 +566,7 @@
 "action": [],
 "backing": "official_source"
 },
-"story_status": "new",
-"related_sources": 2
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"source": "Amazon官方",
-"title": "Amazon Leo adds Relativity Space to its launch lineup with 70+ Terran R launches",
-"url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
-"published_at": "2026-12-10T15:00:31Z",
-"cross_score": 0.98,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"launch",
-"launches"
-],
-"backing": "official_source"
-},
-"story_status": "new",
-"related_sources": 2
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Find out if you can get an exemption from Making Tax Digital for Income Tax",
-"url": "https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax",
-"published_at": "2026-12-10T14:56:45Z",
-"cross_score": 0.98,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Guidance: External temporary storage facilities codes for Data Element 5/23 of the Customs Declaration Service",
-"url": "https://www.gov.uk/government/publications/external-temporary-storage-facilities-codes-for-data-element-523-of-the-customs-declaration-service",
-"published_at": "2026-12-10T13:41:19Z",
-"cross_score": 0.98,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"customs"
-],
-"backing": "official_source"
-},
-"story_status": "new"
+"story_status": "repeat"
 }
 ],
 "all_mode_data_url": "data/latest-24h-all.json",
@@ -1531,13 +691,6 @@
 "item_count": 10
 },
 {
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"tier": 2,
-"ok": true,
-"item_count": 10
-},
-{
 "site_id": "kjds365",
 "site_name": "跨境电商365",
 "tier": 2,
@@ -1545,11 +698,11 @@
 "item_count": 10
 },
 {
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
+"site_id": "amzdh",
+"site_name": "AMZDH",
 "tier": 2,
 "ok": true,
-"item_count": 8
+"item_count": 10
 },
 {
 "site_id": "dynamicbiz_au",
@@ -1566,6 +719,13 @@
 "item_count": 8
 },
 {
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"tier": 2,
+"ok": true,
+"item_count": 8
+},
+{
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "tier": 2,
@@ -1575,6 +735,13 @@
 {
 "site_id": "internetretailing_au",
 "site_name": "Internet Retailing AU",
+"tier": 2,
+"ok": true,
+"item_count": 5
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
 "tier": 2,
 "ok": true,
 "item_count": 5
@@ -1636,13 +803,6 @@
 "item_count": 0
 },
 {
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -1650,5 +810,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 306
+"total_stories": 226
 }
