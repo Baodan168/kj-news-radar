@@ -1966,7 +1966,7 @@ def main() -> int:
             if _os.path.exists(_reg_path):
                 imp_reg = _json.loads(open(_reg_path, encoding="utf-8").read())
             stories = classify_stories(stories, imp_reg)
-            pathlib.Path(_reg_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(_reg_path).parent.mkdir(parents=True, exist_ok=True)
             open(_reg_path, "w", encoding="utf-8").write(
                 _json.dumps(imp_reg, ensure_ascii=False))
             _new = sum(1 for s2 in stories if s2.get("status") == "new")
@@ -1978,8 +1978,31 @@ def main() -> int:
         # 台账标签回注条目: items 与 items_all_enriched 是同一对象引用,
         # latest-24h 重写在后面(模式5), 前端据此降噪
         for _st in stories:
+            _seen = {}
+            _rok = _st.get('repeat_of')
+            if _rok and _st.get('status') in ('update', 'repeat'):
+                _seen = (imp_reg.get(_rok) or {}).get('seen') or {}
             for _it in _st.get('items', []):
                 _it['story_status'] = _st.get('status', 'new')
+                if _seen:
+                    _it['story_seen'] = {d: (t or '')[:60]
+                                         for d, t in sorted(_seen.items())[-5:]}
+        # 2026-12-12 修复: enrich_items 产出的 items_cross_enriched 是独立拷贝,
+        # story_status 此前只落在 stories 线副本上, latest-24h 一直拿不到标签;
+        # 按 URL 把 status/seen 二次回注到 latest-24h 线（模式5重写会持久化）
+        _url_status: dict[str, Any] = {}
+        for _st in stories:
+            for _it in _st.get('items', []):
+                _u = _it.get('url')
+                if _u and _u not in _url_status:
+                    _url_status[_u] = (_it.get('story_status', 'new'),
+                                       _it.get('story_seen') or {})
+        for _it in items_cross_enriched:
+            _hit = _url_status.get(_it.get('url'))
+            if _hit:
+                _it['story_status'] = _hit[0]
+                if _hit[1]:
+                    _it['story_seen'] = _hit[1]
         stories_payload = {
             "generated_at": iso(now),
             "total_stories": len(stories),
