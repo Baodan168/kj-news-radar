@@ -239,12 +239,13 @@ def merge_stories(
         return []
 
     n = len(items)
-    # v3.1 跨语言聚类：Jaccard 主通道优先用译后中文标题——中英文源报道同一事件
-    # 时 2-gram 重叠可命中（此前原始标题下中英永不重合，跨语言重复漏合）。
+    # v3.1 跨语言聚类（修正版，双通道取并）：主通道保留原语言标题
+    # （英文↔英文/中文↔中文不受翻译质量影响），新增译后中文标题为
+    # 第二 Jaccard 通道——中英文源报道同一事件时任一通道过阈值即合并。
+    # 首版只换成 title_zh 会丢英文主通道（实测 226→243 故事变多=合并退化）。
     # 实体辅通道保留原始标题：品牌/平台专名在原文里最稳定。
-    def _cluster_title(_it: dict[str, Any]) -> str:
-        return str(_it.get("title_zh") or _it.get("title") or "")
-    tokens = [_tokenize(_cluster_title(it)) for it in items]
+    tokens = [_tokenize(it.get("title") or "") for it in items]
+    tokens_zh = [_tokenize(str(it.get("title_zh") or "")) for it in items]
     ents = [_entity_set(it.get("title") or "") for it in items]
     times = [_event_time(it) for it in items]
     window = timedelta(hours=window_hours)
@@ -276,6 +277,10 @@ def merge_stories(
                 continue
             if _similar_enough(tokens[i], tokens[j], ents[i], ents[j],
                                similarity_threshold):
+                union(i, j)
+            elif (tokens_zh[i] and tokens_zh[j]
+                  and _similar_enough(tokens_zh[i], tokens_zh[j], ents[i], ents[j],
+                                      similarity_threshold)):
                 union(i, j)
 
     clusters: dict[int, list[int]] = {}
