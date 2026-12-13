@@ -733,6 +733,43 @@ def fetch_hmrc_uk(session: requests.Session, now: datetime) -> list[RawItem]:
                      max_age_hours=72)
 
 
+def fetch_amz123_policy(session: requests.Session, now: datetime) -> list[RawItem]:
+    """AMZ123 平台政策频道（v3.2，2026-12-13）。
+
+    /news/<uuid> 服务端渲染，与主源 /kx/ 快讯互补不重叠：政策通知
+    密度高、行动性强（平台政策/合规/截止日类）。URL 精确正则排除
+    频道自身导航（/news/category/...）。
+    """
+    items: list[RawItem] = []
+    try:
+        resp = session.get(
+            "https://www.amz-123.com/news/category/platform-policy",
+            timeout=15, headers={"User-Agent": BROWSER_UA})
+        resp.raise_for_status()
+        soup = parse_html(resp)
+        pat = re.compile(r"^/news/[0-9a-f]{8}-[0-9a-f-]{26,}$")
+        seen: set[str] = set()
+        for a in soup.find_all("a", href=True):
+            href = a.get("href") or ""
+            if isinstance(href, list):
+                href = href[0]
+            href = str(href).split("#")[0]
+            if not pat.match(href):
+                continue
+            title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+            if len(title) < 12 or title in seen:
+                continue
+            seen.add(title)
+            items.append(RawItem(site_id="amz123_policy", site_name="AMZ123 政策",
+                                 source="平台政策", title=title,
+                                 url="https://www.amz-123.com" + href,
+                                 published_at=None, meta={}))
+        items = items[:25]
+    except Exception as e:
+        print(f"  [WARN] amz123_policy fetch failed: {e}")
+    return items
+
+
 def fetch_tamebay(session: requests.Session, now: datetime) -> list[RawItem]:
     """TameBay — UK 卖家圈老牌媒体（2026-10-23 接入）。
 
