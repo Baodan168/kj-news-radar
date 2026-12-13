@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-13T08:42:42.719054Z",
-"total_items_all_mode": 136,
-"total_items_raw": 136,
+"generated_at": "2026-12-13T12:00:33.212969Z",
+"total_items_all_mode": 142,
+"total_items_raw": 142,
 "items_all_raw": [
 {
 "site_id": "t3n_de",
@@ -1549,8 +1549,8 @@
 ],
 "cross_why": "费用调整，直接影响利润率",
 "cross_platforms": [
-"亚马逊",
-"fba"
+"fba",
+"亚马逊"
 ],
 "cross_market_scores": {
 "uk": 0.38,
@@ -1925,8 +1925,8 @@
 "cross_sites": [],
 "cross_why": "行业动态｜命中 shopee/tiktok shop",
 "cross_platforms": [
-"tiktok shop",
-"shopee"
+"shopee",
+"tiktok shop"
 ],
 "cross_market_scores": {},
 "cross_signals": [
@@ -2497,8 +2497,8 @@
 "cross_sites": [],
 "cross_why": "行业动态｜命中 shopee/tiktok shop",
 "cross_platforms": [
-"tiktok shop",
-"shopee"
+"shopee",
+"tiktok shop"
 ],
 "cross_market_scores": {},
 "cross_signals": [
@@ -3208,6 +3208,152 @@
 "cross_evidence": {
 "tier": "none",
 "action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Etsy服务条款允许AI训练卖家内容，大批手工艺卖家关店抗议",
+"url": "https://www.amz123.com/kx/KEQ77RKO",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 etsy/卖家/卖家",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "FedEx计划关闭加州9处配送设施，裁减693个岗位",
+"url": "https://www.amz123.com/kx/buwDYXfZ",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"fedex"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国户外假日装饰销售额达3.87亿美元",
+"url": "https://www.amz123.com/kx/Tk5xAQ9d",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "大量店铺盗用！这几类产品快下架",
+"url": "https://www.cifnews.com/article/190614",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "产品/listing 相关变化，关注运营调整",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"店铺"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"下架"
+],
+"backing": null
+}
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "产品研发型卖家如何补齐站外营销短板？寻找擅长短视频创意的个人或小团队",
+"url": "https://www.wearesellers.com/question/127397",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "产品/listing 相关变化，关注运营调整",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "亚马逊DPV更新！多家机构一键比价，合规验证更省心",
+"url": "https://www.wearesellers.com/question/127396",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"合规"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"合规"
+],
 "backing": null
 }
 }
