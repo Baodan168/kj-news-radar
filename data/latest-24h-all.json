@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-13T12:02:25.450361Z",
-"total_items_all_mode": 142,
-"total_items_raw": 142,
+"generated_at": "2026-12-13T12:10:36.987250Z",
+"total_items_all_mode": 167,
+"total_items_raw": 167,
 "items_all_raw": [
 {
 "site_id": "t3n_de",
@@ -1117,8 +1117,8 @@
 ],
 "cross_why": "行业动态｜命中 amazon｜UK",
 "cross_platforms": [
-"亚马逊",
-"amazon"
+"amazon",
+"亚马逊"
 ],
 "cross_market_scores": {
 "uk": 0.3
@@ -3353,6 +3353,705 @@
 "tier": "medium",
 "action": [
 "合规"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊2027年1月19日起在Listing上传环节提供图片合规实时反馈",
+"url": "https://www.amz-123.com/news/c6bf7c96-94d1-4183-ac96-3b543757180b",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"listing",
+"合规"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"合规"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "美国海关用户费自2026年10月1日起上调，AGL进口卖家需补足ACH资金",
+"url": "https://www.amz-123.com/news/cb2b2fd8-6292-45dd-8f29-1cbecfc4e23d",
+"published_at": null,
+"cross_score": 0.93,
+"cross_label": "seller_action",
+"cross_sites": [
+"us"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"卖家",
+"海关",
+"卖家"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"上调"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊新版卖家中心上线退货管理功能",
+"url": "https://www.amz-123.com/news/13fd97c1-2a4b-418a-939f-2da7d1ba0512",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "亚马逊官方后台更新，留意后台通知",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家",
+"退货"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"上线"
+],
+"backing": "official_action"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Amazon TIC测试报价功能将于2026年12月3日上线：可向多家服务商比价",
+"url": "https://www.amz-123.com/news/5afe2935-5348-4dab-9de0-9a5c7d2fb9cf",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 amazon",
+"cross_platforms": [
+"amazon"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"amazon"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"上线"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊官方发布12月旺季延续指引：广告、补货、退货与订阅省并重",
+"url": "https://www.amz-123.com/news/4b860286-4ee3-44c9-9526-093bc9aa3cc7",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "advertising",
+"cross_sites": [],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"退货"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"旺季"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy 更新 AI 条款：卖家需核查 AI 工具使用合规",
+"url": "https://www.amz-123.com/news/f6047a9d-d8dd-47c8-9c3f-bce66863e5b7",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"卖家",
+"卖家",
+"合规"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"合规"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊商品捆绑新政：2027年起单一ASIN捆绑须由原品牌或制造商包装",
+"url": "https://www.amz-123.com/news/453cb0e7-a86f-40b5-93c1-567e68171e00",
+"published_at": null,
+"cross_score": 0.59,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "选品上架变化｜命中 亚马逊/asin",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"asin"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊Transparency防伪计划：入驻免费，一店备案覆盖10个站点",
+"url": "https://www.amz-123.com/news/03189d22-6528-42ec-b7c3-043f17de7bb4",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "compliance_deadline",
+"cross_sites": [],
+"cross_why": "合规截止节点｜命中 亚马逊",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"入驻"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊美国站FBA库存页面升级为Manage Amazon inventory，将Global Storage、AWD和FBA库存合并显示",
+"url": "https://www.amz-123.com/news/cbb33801-ba4f-4e39-acd1-261f5dda988b",
+"published_at": null,
+"cross_score": 0.59,
+"cross_label": "seller_action",
+"cross_sites": [
+"us"
+],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"fba",
+"amazon",
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"amazon",
+"fba",
+"亚马逊",
+"库存"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy修订AI训练条款：回应卖家担忧，但美国卖家仍无退出选项",
+"url": "https://www.amz-123.com/news/6953525d-db3a-4564-8362-e0501fb06319",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [
+"us"
+],
+"cross_why": "卖家操作事项｜命中 etsy/卖家/卖家｜US",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"etsy",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊推出卖家AI工具组合：Selling Partner插件与Ads MCP，全球卖家可领12个月免费AWS Quick",
+"url": "https://www.amz-123.com/news/503c12fb-79b6-4ed2-ad16-42555ff5626c",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "noise",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 亚马逊/卖家/卖家",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "美国进口商记录新规2027年1月5日生效，亚马逊卖家需核查IOR状态",
+"url": "https://www.amz-123.com/news/02438ef0-7f7a-4d01-bde1-356f70ffca26",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "policy_update",
+"cross_sites": [
+"us"
+],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"新规",
+"生效"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊推出AI卖家工具组合：Quick、Selling Partner插件与Ads MCP服务器备战旺季",
+"url": "https://www.amz-123.com/news/93f9fe5f-a1a9-4748-a895-6dc1bfe3f37e",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "noise",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy 建议卖家私信老客推节日促销，三天后撤回且未说明处罚",
+"url": "https://www.amz-123.com/news/76ba04d3-61f8-4d10-882a-0c835b076c35",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "advertising",
+"cross_sites": [],
+"cross_why": "广告投放变化｜命中 etsy/卖家/卖家",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊公布2027年美国站佣金与FBA费用调整：FBA履约费平均每件上涨0.19美元",
+"url": "https://www.amz-123.com/news/3a3a1b8b-6085-41ed-8b77-d9a203fe618c",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "fee_logistics",
+"cross_sites": [
+"us"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"fba",
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"fba",
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"佣金",
+"费用"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊定价政策集体诉讼获认证，涉及eBay与沃尔玛的数百万消费者",
+"url": "https://www.amz-123.com/news/c8fc9755-489e-4ba2-961d-764859b1c320",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"ebay",
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"ebay",
+"亚马逊",
+"沃尔玛",
+"政策"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"政策"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊品牌注册上线AI知识产权举报助手，协助卖家提交侵权报告",
+"url": "https://www.amz-123.com/news/8e15a136-2804-4a24-a14b-5f9c4a83d933",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "选品上架变化｜命中 亚马逊/卖家/卖家",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"上线"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊卖家论坛发布黑五网一备战清单：库存、Deal、账户健康、广告逐项核查",
+"url": "https://www.amz-123.com/news/a82d0bbc-810c-472c-bab2-bdedeec59024",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "advertising",
+"cross_sites": [],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家",
+"库存"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"网一",
+"黑五"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy 2026年第三季度买家数两年来首次回升，搜索调整影响商品曝光与广告收入",
+"url": "https://www.amz-123.com/news/e0c9a136-a802-4a4f-8717-4a0954972cc3",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "advertising",
+"cross_sites": [],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"买家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy 更新条款：扩大对卖家内容的 AI 训练授权，并收紧第三方 AI 使用",
+"url": "https://www.amz-123.com/news/3c83e69e-90c6-41f9-83ae-29dd687648e5",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 etsy/卖家/卖家",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊FBA新选品计划2026报名期延长至2027年3月31日",
+"url": "https://www.amz-123.com/news/e1c24ac1-245c-4341-9884-e5eca40744bd",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "noise",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"fba",
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"fba",
+"亚马逊",
+"选品"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊确定2026年节日季退货窗口：11月1日起算，退货延至1月31日并每年沿用",
+"url": "https://www.amz-123.com/news/d1ab0f2e-219a-4f86-9178-e30bc8d491fc",
+"published_at": null,
+"cross_score": 0.59,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "产品/listing 相关变化，关注运营调整",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"退货"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy明确禁止AI生成图案，图案类跨境卖家需提前自查Listing",
+"url": "https://www.amz-123.com/news/37e77424-1999-4a92-a2a7-1e0867f00084",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "产品/listing 相关变化，关注运营调整",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy",
+"卖家",
+"跨境",
+"listing",
+"卖家"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"禁止"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy假日季Share & Save返还提高至6.5%，合格订单免交易费",
+"url": "https://www.amz-123.com/news/d35faa59-df7f-484a-bdc3-010d961a0a71",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 etsy",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "Etsy 禁止 AI 生成图案，收紧商品照片规则",
+"url": "https://www.amz-123.com/news/133b29cf-c17d-4f5c-8b7d-437811cf0237",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "政策变动｜命中 etsy",
+"cross_platforms": [
+"etsy"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"etsy"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"禁止",
+"规则"
 ],
 "backing": null
 }
