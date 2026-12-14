@@ -239,6 +239,26 @@ SITE_KEYWORDS = {
     "us": ["美国站", "amazon.com", "us站", "美区", "美国", "united states", "fda", "cpsc", "ftc", "美国海关"],
 }
 
+# 目标市场（Lee 业务边界 UK/EU/AU；美国保留为全球政策源头——海关费/进口商
+# 新规影响采购与物流成本，不放行会误杀核心行动信号）
+TARGET_MARKET_KEYS = {"uk", "eu", "au", "us"}
+_TARGET_MARKET_KEYWORDS = (
+    SITE_KEYWORDS["uk"] + SITE_KEYWORDS["eu"] + SITE_KEYWORDS["au"] + SITE_KEYWORDS["us"]
+)
+
+# 非目标市场否决词（2026-12-14，业务边界收紧）：标题显式指向 Lee 无运营的
+# 市场且无任何目标市场词 → 不占精选版面（保留全量线）。覆盖东南亚/日韩/南亚/
+# 南美/加/土等纯区域市场内容（实测：泰国佣金费率 0.93、加拿大 TikTok 0.85、
+# 葡萄牙站点开通 0.79 混入精选，与 UK/EU/AU 无运营关联）。
+NON_TARGET_MARKET_KEYWORDS = [
+    # 东南亚
+    "泰国", "越南", "马来西亚", "印尼", "印度尼西亚", "菲律宾", "新加坡", "东南亚",
+    # 东亚
+    "日本站", "日本", "日区", "amazon.co.jp", "韩国", "韩区",
+    # 南亚/南美/中东/非洲
+    "印度", "加拿大", "巴西", "墨西哥", "土耳其", "以色列", "南非", "葡萄牙",
+]
+
 # 来源站点 → 市场硬关联（本土媒体的内容天然面向该市场，不依赖标题关键词命中）
 # 2026-12-12 v3 Phase 1：从源注册表派生（scripts/source_registry.py 单一事实源），
 # 加/删源的 markets 在注册表改，此处零改动
@@ -1008,6 +1028,15 @@ def pick_verdict(item: dict[str, Any],
     title_l = str(item.get("title") or "").lower()
     if contains_any_keyword(title_l, PICK_BLOCK_KEYWORDS):
         return False, PICK_THRESHOLD_AMAZON, "blocked_noise"
+
+    # 非目标市场否决门（2026-12-14）：标题显式指向无运营市场且无目标市场词
+    # （且条目自身 cross_sites 无目标市场）→ 不进精选，保留全量线。
+    # 双向条件防误杀："奥地利…德国站"含目标词保留；"泰国…美国站"同理。
+    own_sites = set(item.get("cross_sites") or [])
+    if (contains_any_keyword(title_l, NON_TARGET_MARKET_KEYWORDS)
+            and not contains_any_keyword(title_l, _TARGET_MARKET_KEYWORDS)
+            and not (own_sites & TARGET_MARKET_KEYS)):
+        return False, PICK_THRESHOLD_AMAZON, "non_target_market"
 
     platforms = item.get("cross_platforms") or []
     is_amazon = any(p in AMAZON_PLATFORM_KEYS for p in platforms)

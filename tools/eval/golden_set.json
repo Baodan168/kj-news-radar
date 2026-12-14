@@ -295,6 +295,60 @@
       "source": "官方新闻",
       "expect": "reject",
       "why": "企业CSR内容，对卖家无操作价值（CSR_NOISE_KEYWORDS）"
+    },
+    {
+      "id": "reject-thai-commission",
+      "title": "泰国要求三大电商平台恢复1月佣金费率，锁定至2027年5月",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "平台政策",
+      "expect": "reject",
+      "why": "非目标市场否决门：泰国市场，无目标市场词（实测0.93 seller_action混入精选）"
+    },
+    {
+      "id": "reject-canada-tiktok",
+      "title": "TikTok Shop官宣2027年上半年落地加拿大，具体上线时间未定",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "平台动态",
+      "expect": "reject",
+      "why": "非目标市场否决门：加拿大，无目标市场词（实测0.85混入精选）"
+    },
+    {
+      "id": "reject-portugal-site",
+      "title": "亚马逊计划2027年开通葡萄牙站点，已部署180个自提柜",
+      "site_id": "amz123_policy",
+      "site_name": "AMZ123 政策",
+      "source": "平台政策",
+      "expect": "reject",
+      "why": "非目标市场否决门：葡萄牙站点开通，对UK/EU/AU无运营关联（实测0.79混入精选）"
+    },
+    {
+      "id": "reject-japan-logistics",
+      "title": "日本站将调整跨境物流补贴政策，7月起执行",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "平台政策",
+      "expect": "reject",
+      "why": "非目标市场否决门：日本站，无目标市场词"
+    },
+    {
+      "id": "accept-austria-germany",
+      "title": "奥地利去年在亚马逊德国站消费34亿欧元，居欧盟跨境路由首位",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "行业资讯",
+      "expect": "pick",
+      "why": "非目标市场词（奥地利）+目标市场词（德国站）并存→不否决，保留"
+    },
+    {
+      "id": "accept-thai-us-mix",
+      "title": "泰国卖家必看：美国站新合规要求下月生效",
+      "site_id": "amz123",
+      "site_name": "AMZ123",
+      "source": "平台政策",
+      "expect": "pick",
+      "why": "非目标市场词（泰国）+目标市场词（美国站）并存→不否决，保留"
     }
   ]
 }
