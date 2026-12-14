@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-14T23:13:59.073197Z",
+"generated_at": "2026-12-14T23:17:33.850507Z",
 "window_hours": 24,
-"total_items": 14,
+"total_items": 7,
 "total_items_cross_raw": 77,
 "total_items_raw": 240,
 "total_items_all_mode": 236,
@@ -16,24 +16,6 @@
 "site_name": "AMZ123",
 "count": 5,
 "raw_count": 69
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 5,
-"raw_count": 23
-},
-{
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"count": 1,
-"raw_count": 3
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"count": 1,
-"raw_count": 4
 },
 {
 "site_id": "cifnews",
@@ -70,6 +52,12 @@
 "site_name": "知无不言",
 "count": 0,
 "raw_count": 15
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"count": 0,
+"raw_count": 23
 },
 {
 "site_id": "logisticsmanager_uk",
@@ -114,6 +102,12 @@
 "raw_count": 2
 },
 {
+"site_id": "tamebay",
+"site_name": "TameBay",
+"count": 0,
+"raw_count": 4
+},
+{
 "site_id": "insidefmcg_au",
 "site_name": "Inside FMCG AU",
 "count": 0,
@@ -130,6 +124,12 @@
 "site_name": "Amazon Newsroom",
 "count": 0,
 "raw_count": 2
+},
+{
+"site_id": "ecommercenews",
+"site_name": "Ecommerce News Europe",
+"count": 0,
+"raw_count": 3
 },
 {
 "site_id": "t3n_de",
@@ -172,127 +172,6 @@
 "要求"
 ],
 "backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"source": "欧洲电商新闻",
-"title": "Amazon Portugal launches next year",
-"title_zh": "亚马逊葡萄牙站将于明年上线",
-"url": "https://ecommercenews.eu/amazon-portugal-launches-next-year",
-"published_at": "2026-12-14T16:02:01Z",
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [
-"eu"
-],
-"cross_why": "行业动态｜命中 amazon｜EU",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {
-"eu": 0.3
-},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"launches"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Apply for permission to opt to tax land or buildings",
-"title_zh": "申请对土地或建筑物选择征税的许可",
-"url": "https://www.gov.uk/guidance/apply-for-permission-to-opt-to-tax-land-or-buildings",
-"published_at": "2026-12-14T12:13:00Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Guidance: HMRC Trusts and Estates newsletters",
-"title_zh": "指南：英国税务与海关总署（HMRC）信托与遗产通讯",
-"url": "https://www.gov.uk/government/publications/hm-revenue-and-customs-trusts-and-estates-newsletters",
-"published_at": "2026-12-14T11:01:43Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 hmrc｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [
-"hmrc"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"source": "UK卖家资讯",
-"title": "Prepare to sell on Amazon Portugal in 2027",
-"title_zh": "为2027年在亚马逊葡萄牙站销售做好准备",
-"url": "https://channelx.world/2026/12/prepare-to-sell-on-amazon-portugal-in-2027",
-"published_at": "2026-12-14T10:02:40Z",
-"cross_score": 0.68,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 amazon｜UK",
-"cross_platforms": [
-"amazon",
-"ebay"
-],
-"cross_market_scores": {
-"uk": 0.35
-},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
 },
 "story_status": "new"
 },
@@ -380,98 +259,6 @@
 "tier": "weak",
 "action": [],
 "backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Exclude a new building from an option to tax",
-"title_zh": "将新建筑排除在征税选择权之外",
-"url": "https://www.gov.uk/guidance/exclude-a-new-building-from-an-option-to-tax",
-"published_at": "2026-12-14T10:00:01Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Revoke an option to tax after 20 years have passed",
-"title_zh": "在20年期限届满后撤销征税选择权",
-"url": "https://www.gov.uk/guidance/revoke-an-option-to-tax-after-20-years-have-passed",
-"published_at": "2026-12-14T10:00:01Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Revoke an option to tax for VAT purposes within the first 6 months",
-"title_zh": "在前6个月内撤销增值税的纳税选择权",
-"url": "https://www.gov.uk/guidance/revoke-an-option-to-tax-for-vat-purposes-within-the-first-6-months",
-"published_at": "2026-12-14T10:00:00Z",
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
-},
-"cross_signals": [
-"vat",
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax",
-"vat"
-],
-"backing": "official_source"
 },
 "story_status": "new"
 },
@@ -587,15 +374,15 @@
 "item_count": 11
 },
 {
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
+"site_id": "eu_single_market",
+"site_name": "EU 单一市场总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "eu_single_market",
-"site_name": "EU 单一市场总司",
+"site_id": "eu_taxud",
+"site_name": "EU 关税税务总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
