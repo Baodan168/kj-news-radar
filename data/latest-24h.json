@@ -1,7 +1,7 @@
 {
-"generated_at": "2026-12-14T23:09:26.855326Z",
+"generated_at": "2026-12-14T23:13:59.073197Z",
 "window_hours": 24,
-"total_items": 17,
+"total_items": 14,
 "total_items_cross_raw": 77,
 "total_items_raw": 240,
 "total_items_all_mode": 236,
@@ -12,16 +12,16 @@
 "source_count": 20,
 "site_stats": [
 {
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 8,
-"raw_count": 23
-},
-{
 "site_id": "amz123",
 "site_name": "AMZ123",
 "count": 5,
 "raw_count": 69
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"count": 5,
+"raw_count": 23
 },
 {
 "site_id": "ecommercenews",
@@ -211,99 +211,6 @@
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "source": "英国税务海关",
-"title": "Tell HMRC about Capital Gains Tax on UK property or land if you’re not a UK resident",
-"title_zh": "如果您不是英国居民，请向英国税务海关总署（HMRC）申报英国房产或土地的资本利得税",
-"url": "https://www.gov.uk/guidance/capital-gains-tax-for-non-residents-uk-residential-property",
-"published_at": "2026-12-14T12:19:52Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 hmrc/tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"hmrc",
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Policy paper: Directions under section 43E of the Taxes Management Act 1970 and regulation 65A(5) and (6) of the Income Tax (Pay As You Earn) Regulations 2003 and Regulation 189 of the Income Tax (Pay As You Earn) Regulations 2003",
-"title_zh": "政策文件： 根据《1970年税收管理法》第43E条以及《2003年所得税（预扣税）条例》第65A(5)和(6)条及第189条制定的指导意见",
-"url": "https://www.gov.uk/government/publications/directions-under-section-43e-of-the-taxes-management-act-1970-and-regulation-65a5-and-6-of-the-income-tax-pay-as-you-earn-regulations-2003-and-r",
-"published_at": "2026-12-14T12:17:41Z",
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
-},
-"cross_signals": [
-"regulation",
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"regulation",
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Claim tax relief for your job expenses by post",
-"title_zh": "通过邮寄方式申请工作费用的税收减免",
-"url": "https://www.gov.uk/guidance/send-an-income-tax-relief-claim-for-job-expenses-by-post-or-phone",
-"published_at": "2026-12-14T12:15:48Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 tax｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
 "title": "Apply for permission to opt to tax land or buildings",
 "title_zh": "申请对土地或建筑物选择征税的许可",
 "url": "https://www.gov.uk/guidance/apply-for-permission-to-opt-to-tax-land-or-buildings",
@@ -334,88 +241,26 @@
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "source": "英国税务海关",
-"title": "Data Element 2/3: Documents and Other Reference Codes (National) of the Customs Declaration Service (CDS)",
-"title_zh": "数据要素2/3 ：海关申报服务（ CDS ）的文件和其他参考代码（国家）",
-"url": "https://www.gov.uk/guidance/data-element-23-documents-and-other-reference-codes-national-of-the-customs-declaration-service-cds",
-"published_at": "2026-12-14T11:46:57Z",
-"cross_score": 1.0,
+"title": "Guidance: HMRC Trusts and Estates newsletters",
+"title_zh": "指南：英国税务与海关总署（HMRC）信托与遗产通讯",
+"url": "https://www.gov.uk/government/publications/hm-revenue-and-customs-trusts-and-estates-newsletters",
+"published_at": "2026-12-14T11:01:43Z",
+"cross_score": 0.61,
 "cross_label": "general",
 "cross_sites": [
 "uk"
 ],
-"cross_why": "行业动态｜命中 —｜UK",
+"cross_why": "行业动态｜命中 hmrc｜UK",
 "cross_platforms": [],
 "cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"customs"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Opting to tax land and buildings (VAT Notice 742A)",
-"title_zh": "选择对土地和建筑物征税（增值税通告第742A号）",
-"url": "https://www.gov.uk/guidance/opting-to-tax-land-and-buildings-notice-742a",
-"published_at": "2026-12-14T10:55:48Z",
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
+"uk": 0.45
 },
 "cross_signals": [
-"vat",
-"tax"
+"hmrc"
 ],
 "cross_evidence": {
-"tier": "hard",
-"action": [
-"tax",
-"vat"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "VAT Tertiary Legislation",
-"title_zh": "增值税三级立法",
-"url": "https://www.gov.uk/guidance/vat-tertiary-legislation",
-"published_at": "2026-12-14T10:21:19Z",
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
-},
-"cross_signals": [
-"vat"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"vat"
-],
+"tier": "weak",
+"action": [],
 "backing": "official_source"
 },
 "story_status": "new"
@@ -435,8 +280,8 @@
 ],
 "cross_why": "行业动态｜命中 amazon｜UK",
 "cross_platforms": [
-"ebay",
-"amazon"
+"amazon",
+"ebay"
 ],
 "cross_market_scores": {
 "uk": 0.35
@@ -542,9 +387,9 @@
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "source": "英国税务海关",
-"title": "Disapply the option to tax land sold to housing associations",
-"title_zh": "取消对出售给住房协会的土地征税的规定",
-"url": "https://www.gov.uk/guidance/disapply-the-option-to-tax-land-sold-to-housing-associations",
+"title": "Exclude a new building from an option to tax",
+"title_zh": "将新建筑排除在征税选择权之外",
+"url": "https://www.gov.uk/guidance/exclude-a-new-building-from-an-option-to-tax",
 "published_at": "2026-12-14T10:00:01Z",
 "cross_score": 1.0,
 "cross_label": "general",
@@ -563,6 +408,68 @@
 "tier": "hard",
 "action": [
 "tax"
+],
+"backing": "official_source"
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Revoke an option to tax after 20 years have passed",
+"title_zh": "在20年期限届满后撤销征税选择权",
+"url": "https://www.gov.uk/guidance/revoke-an-option-to-tax-after-20-years-have-passed",
+"published_at": "2026-12-14T10:00:01Z",
+"cross_score": 1.0,
+"cross_label": "general",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 tax｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_signals": [
+"tax"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"tax"
+],
+"backing": "official_source"
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Revoke an option to tax for VAT purposes within the first 6 months",
+"title_zh": "在前6个月内撤销增值税的纳税选择权",
+"url": "https://www.gov.uk/guidance/revoke-an-option-to-tax-for-vat-purposes-within-the-first-6-months",
+"published_at": "2026-12-14T10:00:00Z",
+"cross_score": 1.0,
+"cross_label": "policy_update",
+"cross_sites": [
+"uk"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.65
+},
+"cross_signals": [
+"vat",
+"tax"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"tax",
+"vat"
 ],
 "backing": "official_source"
 },
@@ -680,15 +587,15 @@
 "item_count": 11
 },
 {
-"site_id": "eu_single_market",
-"site_name": "EU 单一市场总司",
+"site_id": "eu_taxud",
+"site_name": "EU 关税税务总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
+"site_id": "eu_single_market",
+"site_name": "EU 单一市场总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
@@ -743,6 +650,13 @@
 "item_count": 30
 },
 {
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"tier": 2,
+"ok": true,
+"item_count": 25
+},
+{
 "site_id": "ennews",
 "site_name": "亿恩网",
 "tier": 2,
@@ -752,13 +666,6 @@
 {
 "site_id": "amz123_policy",
 "site_name": "AMZ123 政策",
-"tier": 2,
-"ok": true,
-"item_count": 25
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
 "tier": 2,
 "ok": true,
 "item_count": 25
@@ -792,15 +699,15 @@
 "item_count": 10
 },
 {
-"site_id": "kjds365",
-"site_name": "跨境电商365",
+"site_id": "baijing",
+"site_name": "白鲸出海",
 "tier": 2,
 "ok": true,
 "item_count": 10
 },
 {
-"site_id": "baijing",
-"site_name": "白鲸出海",
+"site_id": "kjds365",
+"site_name": "跨境电商365",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -820,15 +727,15 @@
 "item_count": 6
 },
 {
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
 "tier": 2,
 "ok": true,
 "item_count": 5
