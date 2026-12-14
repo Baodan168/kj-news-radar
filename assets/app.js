@@ -432,24 +432,25 @@ function renderActionItems() {
     });
   });
   
-  // From high-score seller_action signals (official sources only)
+  // From high-score seller_action signals：seller_action 标签即行动性内容，
+  // 聚合源（amz123 等）的政策行动条目同样应进清单（此前仅官方源可进，
+  // 海关用户费/AGL 资金类行动被误挡）；其余仅官方源。
   const OFFICIAL_AGGREGATORS = ["amz123", "amzdh", "cifnews", "kjds365", "ennews",
-    "ecommercenews", "channelx", "marketplace_pulse", "ecomengine",
-    "wearesellers"];
+    "ecommercenews", "channelx", "marketplace_pulse", "ecomengine", "wearesellers"];
   (state.itemsAi || []).filter(it => it.cross_score >= 0.80).forEach(it => {
     const tone = sourceTone(it.site_id);
     const isAggregator = OFFICIAL_AGGREGATORS.includes(it.site_id);
-    if (tone !== "official" || isAggregator) return;
-    if (it.cross_label === "seller_action" || (it.impact_summary && it.impact_summary.urgency === "立即行动")) {
-      actions.push({
-        title: (it.title || "").substring(0, 80),
-        detail: it.impact_summary ? `${it.impact_summary.who || "卖家"} · ${it.impact_summary.urgency}` : "高影响信号",
-        deadline: it.impact_summary && it.impact_summary.deadline ? it.impact_summary.deadline : "",
-        urgency: "high",
-        type: "signal",
-        url: it.url,
-      });
-    }
+    const isAction = it.cross_label === "seller_action" ||
+      (it.impact_summary && it.impact_summary.urgency === "立即行动");
+    if (!isAction && (tone !== "official" || isAggregator)) return;
+    actions.push({
+      title: (it.title || "").substring(0, 80),
+      detail: it.impact_summary ? `${it.impact_summary.who || "卖家"} · ${it.impact_summary.urgency}` : "高影响信号",
+      deadline: it.impact_summary && it.impact_summary.deadline ? it.impact_summary.deadline : "",
+      urgency: "high",
+      type: "signal",
+      url: it.url,
+    });
   });
   
   // Sort: high first, then by deadline
@@ -858,16 +859,16 @@ function renderCrossPicks() {
     const ms = st.max_score || 0;
     return sc >= 2 ? ms >= 0.50 : ms >= 0.60;
   });
-  // 面板语义：跨源事件面板（非推送通知）——新事件排前，跨日持续事件保留展示
-  // 并标记"持续跟进"，避免周末连采下（窗口内容与昨天重叠）面板被清空。
-  // 连续事件封顶 3 条，防周一面板堆满上周旧闻。
+  // 面板语义：跨源事件面板（非推送通知）——展示当前 24h 窗口内得分最高的
+  // 跨源事件，状态只作徽章（新/有进展/持续跟进）不作过滤；窗口内容与
+  // 已入库内容重叠是滚动窗口的正常现象，封顶只防版面过长（10 条）。
   stories.sort((a, b) => {
-    if (a.status === b.status) return (b.max_score || 0) - (a.max_score || 0);
-    return a.status === "new" ? -1 : 1;
+    const sa = a.status === "repeat" ? 1 : 0;
+    const sb = b.status === "repeat" ? 1 : 0;
+    if (sa !== sb) return sa - sb;
+    return (b.max_score || 0) - (a.max_score || 0);
   });
-  const fresh = stories.filter(st => st.status !== "repeat");
-  const continuing = stories.filter(st => st.status === "repeat").slice(0, 3);
-  stories = [...fresh, ...continuing];
+  stories = stories.slice(0, 10);
 
   if (metaEl) {
     metaEl.textContent = stories.length > 0
