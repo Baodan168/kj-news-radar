@@ -268,9 +268,10 @@ NON_TARGET_MARKET_KEYWORDS = [
 # 官方源+政策词骗得硬证据 1.00 分挤占精选版面，但对跨境卖家无操作价值——
 # 与重噪音同一性质，精选层一票否决（保留全量线）。
 ADMIN_BOILERPLATE_KEYWORDS = [
-    "tell hmrc", "claim tax relief", "opting to tax", "vat notice",
-    "policy paper", "tertiary legislation", "data element", "disapply",
-    "how to claim", "report this", "check you can", "guidance note",
+    "tell hmrc", "claim tax relief", "opting to tax", "option to tax",
+    "opt to tax", "vat notice", "policy paper", "tertiary legislation",
+    "data element", "disapply", "trusts and estates", "newsletter",
+    "guidance:", "how to claim", "report this", "check you can", "guidance note",
 ]
 
 # 来源站点 → 市场硬关联（本土媒体的内容天然面向该市场，不依赖标题关键词命中）
@@ -1044,12 +1045,11 @@ def pick_verdict(item: dict[str, Any],
         return False, PICK_THRESHOLD_AMAZON, "blocked_noise"
 
     # 非目标市场否决门（2026-12-14）：标题显式指向无运营市场且无目标市场词
-    # （且条目自身 cross_sites 无目标市场）→ 不进精选，保留全量线。
-    # 双向条件防误杀："奥地利…德国站"含目标词保留；"泰国…美国站"同理。
-    own_sites = set(item.get("cross_sites") or [])
+    # → 不进精选，保留全量线。标题是具体信号、源硬关联（markets）是泛化信号，
+    # 标题地理赢——ecommercenews 的泛化 eu 关联不能让标题明确写 Portugal 的
+    # 条目免于否决（实测漏网）。双向条件防误杀："奥地利…德国站"含目标词保留。
     if (contains_any_keyword(title_l, NON_TARGET_MARKET_KEYWORDS)
-            and not contains_any_keyword(title_l, _TARGET_MARKET_KEYWORDS)
-            and not (own_sites & TARGET_MARKET_KEYS)):
+            and not contains_any_keyword(title_l, _TARGET_MARKET_KEYWORDS)):
         return False, PICK_THRESHOLD_AMAZON, "non_target_market"
 
     # 行政公文否决门（2026-12-14）：官方源的表单/指引模板话术（HMRC 等

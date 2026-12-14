@@ -385,6 +385,33 @@
       "source": "英国税务海关",
       "expect": "reject",
       "why": "行政公文否决门：Tell HMRC 表单模板话术，硬证据1.00骗分但无卖家操作价值"
+    },
+    {
+      "id": "reject-portugal-eusource",
+      "title": "Amazon Portugal launches next year",
+      "site_id": "ecommercenews",
+      "site_name": "Ecommerce News",
+      "source": "行业资讯",
+      "expect": "reject",
+      "why": "标题地理赢：源硬关联 eu 是泛化信号，标题显式 Portugal → 否决（实测漏网）"
+    },
+    {
+      "id": "reject-portugal-uksource",
+      "title": "Prepare to sell on Amazon Portugal in 2027",
+      "site_id": "tamebay",
+      "site_name": "TameBay",
+      "source": "行业资讯",
+      "expect": "reject",
+      "why": "标题地理赢：源硬关联 uk 是泛化信号，标题显式 Portugal → 否决"
+    },
+    {
+      "id": "reject-hmrc-option",
+      "title": "Revoke an option to tax after 20 years have passed",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "英国税务海关",
+      "expect": "reject",
+      "why": "行政公文否决门变体：option to tax（非 opting to tax）"
     }
   ]
 }
