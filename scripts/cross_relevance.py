@@ -253,10 +253,24 @@ _TARGET_MARKET_KEYWORDS = (
 NON_TARGET_MARKET_KEYWORDS = [
     # 东南亚
     "泰国", "越南", "马来西亚", "印尼", "印度尼西亚", "菲律宾", "新加坡", "东南亚",
+    "thailand", "vietnam", "malaysia", "indonesia", "philippines", "singapore",
     # 东亚
     "日本站", "日本", "日区", "amazon.co.jp", "韩国", "韩区",
+    "japan", "japanese", "korea", "korean",
     # 南亚/南美/中东/非洲
     "印度", "加拿大", "巴西", "墨西哥", "土耳其", "以色列", "南非", "葡萄牙",
+    "india", "canada", "canadian", "brazil", "mexico", "mexican", "turkey", "turkish",
+    "israel", "israeli", "south africa", "portugal", "portuguese",
+]
+
+# 行政公文/表单模板话术（2026-12-14 实测混入）：英国 HMRC 等官方源每日大量
+# 发布行政指引/表单模板（Tell HMRC about…/Claim tax relief/Opting to tax…），
+# 官方源+政策词骗得硬证据 1.00 分挤占精选版面，但对跨境卖家无操作价值——
+# 与重噪音同一性质，精选层一票否决（保留全量线）。
+ADMIN_BOILERPLATE_KEYWORDS = [
+    "tell hmrc", "claim tax relief", "opting to tax", "vat notice",
+    "policy paper", "tertiary legislation", "data element", "disapply",
+    "how to claim", "report this", "check you can", "guidance note",
 ]
 
 # 来源站点 → 市场硬关联（本土媒体的内容天然面向该市场，不依赖标题关键词命中）
@@ -1037,6 +1051,11 @@ def pick_verdict(item: dict[str, Any],
             and not contains_any_keyword(title_l, _TARGET_MARKET_KEYWORDS)
             and not (own_sites & TARGET_MARKET_KEYS)):
         return False, PICK_THRESHOLD_AMAZON, "non_target_market"
+
+    # 行政公文否决门（2026-12-14）：官方源的表单/指引模板话术（HMRC 等
+    # 每日批量发布）骗得硬证据分但无卖家操作价值 → 不进精选，保留全量线。
+    if contains_any_keyword(title_l, ADMIN_BOILERPLATE_KEYWORDS):
+        return False, PICK_THRESHOLD_AMAZON, "admin_boilerplate"
 
     platforms = item.get("cross_platforms") or []
     is_amazon = any(p in AMAZON_PLATFORM_KEYS for p in platforms)

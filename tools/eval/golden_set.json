@@ -349,6 +349,42 @@
       "source": "平台政策",
       "expect": "pick",
       "why": "非目标市场词（泰国）+目标市场词（美国站）并存→不否决，保留"
+    },
+    {
+      "id": "reject-portugal-en",
+      "title": "Amazon Portugal launches next year",
+      "site_id": "gs_amazon",
+      "site_name": "亚马逊全球开店",
+      "source": "平台动态",
+      "expect": "reject",
+      "why": "非目标市场否决门英文版：portugal（实测1.00分混入精选）"
+    },
+    {
+      "id": "reject-japan-en",
+      "title": "Japan to introduce new cross-border tax rules for marketplaces",
+      "site_id": "gs_amazon",
+      "site_name": "亚马逊全球开店",
+      "source": "平台政策",
+      "expect": "reject",
+      "why": "非目标市场否决门英文版：japan，无目标市场词"
+    },
+    {
+      "id": "reject-hmrc-admin2",
+      "title": "Opting to tax land and buildings (VAT Notice 742)",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "英国税务海关",
+      "expect": "reject",
+      "why": "行政公文否决门：VAT Notice 模板"
+    },
+    {
+      "id": "reject-hmrc-cgt",
+      "title": "Tell HMRC about Capital Gains Tax on UK property",
+      "site_id": "hmrc_uk",
+      "site_name": "HMRC 官方",
+      "source": "英国税务海关",
+      "expect": "reject",
+      "why": "行政公文否决门：Tell HMRC 表单模板话术，硬证据1.00骗分但无卖家操作价值"
     }
   ]
 }
