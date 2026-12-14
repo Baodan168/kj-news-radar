@@ -858,7 +858,16 @@ function renderCrossPicks() {
     const ms = st.max_score || 0;
     return sc >= 2 ? ms >= 0.50 : ms >= 0.60;
   });
-  stories = stories.filter(st => st.status !== "repeat");
+  // 面板语义：跨源事件面板（非推送通知）——新事件排前，跨日持续事件保留展示
+  // 并标记"持续跟进"，避免周末连采下（窗口内容与昨天重叠）面板被清空。
+  // 连续事件封顶 3 条，防周一面板堆满上周旧闻。
+  stories.sort((a, b) => {
+    if (a.status === b.status) return (b.max_score || 0) - (a.max_score || 0);
+    return a.status === "new" ? -1 : 1;
+  });
+  const fresh = stories.filter(st => st.status !== "repeat");
+  const continuing = stories.filter(st => st.status === "repeat").slice(0, 3);
+  stories = [...fresh, ...continuing];
 
   if (metaEl) {
     metaEl.textContent = stories.length > 0
@@ -893,7 +902,7 @@ function renderCrossPicks() {
             ${sourceHits}
           </div>
           <div class="pick-row-title">${esc(primary.title_zh || primary.title || st.primary_title || "")}</div>
-          ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : ""}
+          ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : st.status === "repeat" ? '<div class="pick-row-repeat">⏳ 持续跟进</div>' : ""}
           ${(() => {
             const e = state.enrichMap && state.enrichMap[primary.url];
             if (!e) return "";
@@ -931,11 +940,13 @@ function renderPolicyCalendar() {
     return;
   }
 
-  // 过滤：已生效超过 90 天的政策不再展示（避免日历堆满历史条目）；
+  // 过滤：持续执行类（kind=ongoing，如 GPSR/PPWR）永远保留，不受宽限限制；
+  // 里程碑类（kind=milestone）生效超 90 天不再展示（避免日历堆满历史条目）；
   // 近 90 天内已生效的保留，标记为"已生效"提醒仍在执行期
   const now = Date.now();
   const GRACE_DAYS = 90;
   const visible = [...state.policyData].filter(p => {
+    if (p.kind === "ongoing") return true;
     const d = new Date(p.effective_date);
     if (isNaN(d)) return false;
     const daysLeft = Math.ceil((d - now) / 86400000);
