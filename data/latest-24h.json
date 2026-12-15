@@ -1,21 +1,21 @@
 {
-"generated_at": "2026-12-14T23:17:33.850507Z",
+"generated_at": "2026-12-15T00:40:54.590974Z",
 "window_hours": 24,
-"total_items": 7,
-"total_items_cross_raw": 77,
-"total_items_raw": 240,
-"total_items_all_mode": 236,
+"total_items": 8,
+"total_items_cross_raw": 79,
+"total_items_raw": 233,
+"total_items_all_mode": 229,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3310,
+"archive_total": 3179,
 "site_count": 37,
-"source_count": 20,
+"source_count": 19,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 5,
-"raw_count": 69
+"count": 6,
+"raw_count": 71
 },
 {
 "site_id": "cifnews",
@@ -27,31 +27,7 @@
 "site_id": "smartcompany_au",
 "site_name": "SmartCompany AU",
 "count": 1,
-"raw_count": 12
-},
-{
-"site_id": "about_amazon_uk",
-"site_name": "Amazon UK 新闻",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"count": 0,
 "raw_count": 9
-},
-{
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
-"count": 0,
-"raw_count": 6
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"count": 0,
-"raw_count": 15
 },
 {
 "site_id": "hmrc_uk",
@@ -72,6 +48,12 @@
 "raw_count": 4
 },
 {
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"count": 0,
+"raw_count": 7
+},
+{
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "count": 0,
@@ -80,6 +62,12 @@
 {
 "site_id": "retailbiz_au",
 "site_name": "RetailBiz AU",
+"count": 0,
+"raw_count": 4
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
 "count": 0,
 "raw_count": 4
 },
@@ -112,6 +100,12 @@
 "site_name": "Inside FMCG AU",
 "count": 0,
 "raw_count": 5
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"count": 0,
+"raw_count": 14
 },
 {
 "site_id": "eu_single_market",
@@ -149,13 +143,45 @@
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "亚马逊要求品牌卖家2026年12月22日前提交供应链文件，逾期将停售",
-"url": "https://www.amz123.com/kx/5jM01pn0",
+"title": "亚马逊美国站仓储费将于2027年2月起改按库龄阶梯计费",
+"url": "https://www.amz123.com/kx/U5AibzzY",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "fee_logistics",
+"cross_sites": [
+"us"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"亚马逊",
+"仓储"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"仓储费"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊要求卖家12月22日前提交品牌商品采购凭证",
+"url": "https://www.amz123.com/kx/E1UILF4v",
 "published_at": null,
 "cross_score": 0.99,
 "cross_label": "listing_product",
 "cross_sites": [],
-"cross_why": "选品上架变化｜命中 亚马逊/卖家/供应链",
+"cross_why": "选品上架变化｜命中 亚马逊/卖家/卖家",
 "cross_platforms": [
 "亚马逊"
 ],
@@ -163,8 +189,8 @@
 "cross_signals": [
 "亚马逊",
 "卖家",
-"供应链",
-"卖家"
+"卖家",
+"采购"
 ],
 "cross_evidence": {
 "tier": "hard",
@@ -172,6 +198,65 @@
 "要求"
 ],
 "backing": "explicit_date"
+},
+"story_status": "repeat"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊允许卖家分三期偿还挂靠佣金欠款",
+"url": "https://www.amz123.com/kx/xRIMmlRj",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"佣金"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "哈萨克斯坦2027年起跨境电商商品须独立申报，超额征5%关税",
+"url": "https://www.amz123.com/kx/wPlEnVIU",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"关税",
+"跨境",
+"跨境电商",
+"电商",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
 },
 "story_status": "new"
 },
@@ -203,7 +288,7 @@
 ],
 "backing": "explicit_date"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -230,7 +315,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -260,7 +345,7 @@
 "action": [],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "smartcompany_au",
@@ -290,64 +375,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊将于2027年1月19日起对商品图片实施实时合规检测",
-"url": "https://www.amz123.com/kx/5Awif6zH",
-"published_at": null,
-"cross_score": 0.99,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"合规"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"合规",
-"实施"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美拟对14经济体加征关税，航空货运或现抢运潮",
-"url": "https://www.amz123.com/kx/1zpfC3H8",
-"published_at": null,
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"关税",
-"货运"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"税"
-],
-"backing": null
-},
-"story_status": "new"
+"story_status": "repeat"
 }
 ],
 "all_mode_data_url": "data/latest-24h-all.json",
@@ -374,15 +402,15 @@
 "item_count": 11
 },
 {
-"site_id": "eu_single_market",
-"site_name": "EU 单一市场总司",
+"site_id": "eu_taxud",
+"site_name": "EU 关税税务总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
+"site_id": "eu_single_market",
+"site_name": "EU 单一市场总司",
 "tier": 1,
 "ok": true,
 "item_count": 5
@@ -437,15 +465,15 @@
 "item_count": 30
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
+"site_id": "ennews",
+"site_name": "亿恩网",
 "tier": 2,
 "ok": true,
 "item_count": 25
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
 "tier": 2,
 "ok": true,
 "item_count": 25
@@ -465,13 +493,6 @@
 "item_count": 20
 },
 {
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"tier": 2,
-"ok": true,
-"item_count": 15
-},
-{
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
 "tier": 2,
@@ -486,6 +507,13 @@
 "item_count": 10
 },
 {
+"site_id": "kjds365",
+"site_name": "跨境电商365",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
 "site_id": "baijing",
 "site_name": "白鲸出海",
 "tier": 2,
@@ -493,8 +521,8 @@
 "item_count": 10
 },
 {
-"site_id": "kjds365",
-"site_name": "跨境电商365",
+"site_id": "amzdh",
+"site_name": "AMZDH",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -535,15 +563,15 @@
 "item_count": 4
 },
 {
-"site_id": "tamebay",
-"site_name": "TameBay",
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
 "tier": 2,
 "ok": true,
 "item_count": 4
 },
 {
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
+"site_id": "tamebay",
+"site_name": "TameBay",
 "tier": 2,
 "ok": true,
 "item_count": 4
@@ -612,5 +640,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 220
+"total_stories": 216
 }
