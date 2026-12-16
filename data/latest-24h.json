@@ -1,135 +1,81 @@
 {
-"generated_at": "2026-12-15T10:00:42.945433Z",
+"generated_at": "2026-12-16T00:40:05.646512Z",
 "window_hours": 24,
-"total_items": 19,
-"total_items_cross_raw": 138,
-"total_items_raw": 380,
-"total_items_all_mode": 374,
+"total_items": 20,
+"total_items_cross_raw": 108,
+"total_items_raw": 282,
+"total_items_all_mode": 280,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3326,
+"archive_total": 3266,
 "site_count": 37,
-"source_count": 20,
+"source_count": 22,
 "site_stats": [
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "count": 7,
-"raw_count": 28
+"raw_count": 29
 },
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
 "count": 6,
-"raw_count": 106
+"raw_count": 87
 },
 {
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
-"count": 3,
-"raw_count": 39
+"count": 5,
+"raw_count": 29
 },
 {
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
 "count": 1,
-"raw_count": 9
+"raw_count": 2
 },
 {
 "site_id": "baijing",
 "site_name": "白鲸出海",
 "count": 1,
-"raw_count": 24
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"count": 1,
-"raw_count": 10
+"raw_count": 13
 },
 {
 "site_id": "channelx",
 "site_name": "ChannelX",
 "count": 0,
+"raw_count": 2
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"count": 0,
 "raw_count": 6
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"count": 0,
+"raw_count": 6
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"count": 0,
+"raw_count": 5
 },
 {
 "site_id": "insideretail_au",
 "site_name": "Inside Retail AU",
 "count": 0,
-"raw_count": 14
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"count": 0,
-"raw_count": 3
+"raw_count": 9
 },
 {
 "site_id": "retailbiz_au",
 "site_name": "RetailBiz AU",
 "count": 0,
-"raw_count": 8
-},
-{
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
-"count": 0,
-"raw_count": 9
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"count": 0,
-"raw_count": 47
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"count": 0,
-"raw_count": 2
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"count": 0,
-"raw_count": 6
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"count": 0,
-"raw_count": 10
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"count": 0,
-"raw_count": 20
-},
-{
-"site_id": "eu_single_market",
-"site_name": "EU 单一市场总司",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"count": 0,
-"raw_count": 2
-},
-{
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"count": 0,
-"raw_count": 3
-},
-{
-"site_id": "t3n_de",
-"site_name": "t3n E-Commerce",
-"count": 0,
-"raw_count": 1
+"raw_count": 4
 },
 {
 "site_id": "retailtimes_uk",
@@ -138,13 +84,282 @@
 "raw_count": 27
 },
 {
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
+"site_id": "ennews",
+"site_name": "亿恩网",
+"count": 0,
+"raw_count": 22
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"count": 0,
+"raw_count": 3
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
+"count": 0,
+"raw_count": 2
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"count": 0,
+"raw_count": 8
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
 "count": 0,
 "raw_count": 5
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"count": 0,
+"raw_count": 14
+},
+{
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
+"count": 0,
+"raw_count": 2
+},
+{
+"site_id": "eu_single_market",
+"site_name": "EU 单一市场总司",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "ecommercenews",
+"site_name": "Ecommerce News Europe",
+"count": 0,
+"raw_count": 2
+},
+{
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "emarketing_fr",
+"site_name": "E-Marketing FR",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"count": 0,
+"raw_count": 2
 }
 ],
 "items": [
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "亚马逊CPF绿标申报规则调整：2027年2月起，GTIN替代ASIN",
+"url": "https://www.cifnews.com/article/190687",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "政策变动｜命中 亚马逊/asin",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"asin"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"规则"
+],
+"backing": "explicit_date"
+},
+"story_status": "new",
+"related_sources": 2
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊2027年1月19日起对不合规图片实施拦截",
+"url": "https://www.amz123.com/kx/qIBeqzIY",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"合规"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"合规",
+"实施"
+],
+"backing": "explicit_date"
+},
+"story_status": "update"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊要求卖家12月22日前提交四大品牌供应链文件",
+"url": "https://www.amz123.com/kx/Chd5LFnm",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "选品上架变化｜命中 亚马逊/卖家/供应链",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"供应链",
+"卖家"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"要求"
+],
+"backing": "explicit_date"
+},
+"story_status": "update"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "TikTok Shop欧代审核升级：2026年12月21日起新增RP须提交合同",
+"url": "https://www.amz123.com/kx/VVgaAqkt",
+"published_at": null,
+"cross_score": 0.89,
+"cross_label": "tiktok",
+"cross_sites": [
+"eu"
+],
+"cross_why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
+"cross_platforms": [
+"tiktok shop"
+],
+"cross_market_scores": {
+"eu": 0.33
+},
+"cross_signals": [
+"tiktok shop"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"审核"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Transparency data: HMRC: senior officials’ business expenses, hospitality and meetings, July to September 2026",
+"title_zh": "透明度数据：英国税务与海关总署（HMRC）：高级官员的公务开支、招待费及会议情况，2026年7月至9月",
+"url": "https://www.gov.uk/government/publications/hmrc-senior-officials-business-expenses-hospitality-and-meetings-july-to-september-2026",
+"published_at": "2026-12-15T16:00:12Z",
+"cross_score": 0.61,
+"cross_label": "general",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 hmrc｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [
+"hmrc"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "official_source"
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Corporate report: HMRC and Valuation Office Agency: gender pay gap report and data 2026",
+"title_zh": "企业报告：英国税务与海关总署（HMRC）和估值办公室署：2026年性别薪酬差距报告及数据",
+"url": "https://www.gov.uk/government/publications/hmrc-and-valuation-office-agency-gender-pay-gap-report-and-data-2026",
+"published_at": "2026-12-15T16:00:10Z",
+"cross_score": 0.61,
+"cross_label": "general",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 hmrc｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [
+"hmrc"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "official_source"
+},
+"story_status": "new"
+},
+{
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
+"source": "Amazon官方",
+"title": "Amazon Now 30-minute delivery expands to more than 300 cities and towns, reaching millions more customers just in time for the holidays",
+"title_zh": "亚马逊“30分钟送达”服务已扩展至300多个城市和城镇，恰逢节日季来临之际，又为数百万新客户提供了服务",
+"url": "https://www.aboutamazon.com/news/retail/amazon-now-expansion-300-cities-30-minute-delivery",
+"published_at": "2026-12-15T13:00:07Z",
+"cross_score": 1.0,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 amazon",
+"cross_platforms": [
+"amazon"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"amazon"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"expands"
+],
+"backing": "official_source"
+},
+"story_status": "new"
+},
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
@@ -175,7 +390,7 @@
 ],
 "backing": "explicit_date"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -207,7 +422,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -242,7 +457,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -269,7 +484,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -298,7 +513,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -325,7 +540,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -354,7 +569,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -380,7 +595,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "hmrc_uk",
@@ -410,33 +625,7 @@
 ],
 "backing": "official_source"
 },
-"story_status": "new"
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"source": "英国物流",
-"title": "JD.com completes German warehouse automation project",
-"title_zh": "京东完成德国仓库自动化项目",
-"url": "https://www.logisticsmanager.com/jd-com-completes-german-warehouse-automation-project",
-"published_at": "2026-12-15T09:51:14Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-},
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "baijing",
@@ -462,7 +651,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "hmrc_uk",
@@ -472,7 +661,7 @@
 "title_zh": "请确认您的货物是否需缴纳进口相关费用",
 "url": "https://www.gov.uk/guidance/check-if-your-goods-have-been-subject-to-an-import-based-charge",
 "published_at": "2026-12-15T09:16:09Z",
-"cross_score": 0.63,
+"cross_score": 0.61,
 "cross_label": "general",
 "cross_sites": [
 "uk"
@@ -488,7 +677,7 @@
 "action": [],
 "backing": "official_source"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "hmrc_uk",
@@ -517,68 +706,6 @@
 "regulation"
 ],
 "backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊美国站仓储费将于2027年2月起改按库龄阶梯计费",
-"url": "https://www.amz123.com/kx/U5AibzzY",
-"published_at": null,
-"cross_score": 0.99,
-"cross_label": "fee_logistics",
-"cross_sites": [
-"us"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"us": 0.38
-},
-"cross_signals": [
-"亚马逊",
-"仓储"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"仓储费"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊要求卖家12月22日前提交品牌商品采购凭证",
-"url": "https://www.amz123.com/kx/E1UILF4v",
-"published_at": null,
-"cross_score": 0.99,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "选品上架变化｜命中 亚马逊/卖家/卖家",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"卖家",
-"采购"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"要求"
-],
-"backing": "explicit_date"
 },
 "story_status": "repeat"
 },
@@ -609,93 +736,6 @@
 ],
 "backing": null
 },
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美国邮政拟要求单次取件超5个商业件提供扫描表，2027年7月生效",
-"url": "https://www.amz123.com/kx/X3FiZTj3",
-"published_at": null,
-"cross_score": 0.93,
-"cross_label": "general",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 邮政｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.33
-},
-"cross_signals": [
-"邮政"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"生效",
-"要求"
-],
-"backing": "explicit_date"
-},
-"story_status": "repeat"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "亚马逊邀评广告上线半个月，带来33条评论?",
-"url": "https://www.cifnews.com/article/190636",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"上线"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"source": "澳洲商业",
-"title": "GST, debt support, and cyber resilience: What MYEFO means for small businesses",
-"title_zh": "商品及服务税（GST）、债务支持与网络弹性：MYEFO对小企业的意义",
-"url": "https://www.smartcompany.com.au/tax/gst-debt-support-cyber-resilience-what-myefo-means-for-small-businesses",
-"published_at": "2026-12-14T01:06:21Z",
-"cross_score": 0.74,
-"cross_label": "general",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 gst｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.5
-},
-"cross_signals": [
-"gst"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"gst"
-],
-"backing": null
-},
 "story_status": "repeat"
 }
 ],
@@ -723,6 +763,20 @@
 "item_count": 11
 },
 {
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
+"tier": 1,
+"ok": true,
+"item_count": 6
+},
+{
+"site_id": "eu_single_market",
+"site_name": "EU 单一市场总司",
+"tier": 1,
+"ok": true,
+"item_count": 6
+},
+{
 "site_id": "eu_taxud",
 "site_name": "EU 关税税务总司",
 "tier": 1,
@@ -730,29 +784,15 @@
 "item_count": 5
 },
 {
-"site_id": "eu_single_market",
-"site_name": "EU 单一市场总司",
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
-"tier": 1,
-"ok": true,
-"item_count": 4
-},
-{
 "site_id": "about_amazon_uk",
 "site_name": "Amazon UK 新闻",
-"tier": 1,
-"ok": true,
-"item_count": 3
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
 "item_count": 3
@@ -825,11 +865,18 @@
 "site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
-"item_count": 11
+"item_count": 12
 },
 {
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -842,8 +889,8 @@
 "item_count": 10
 },
 {
-"site_id": "baijing",
-"site_name": "白鲸出海",
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -856,8 +903,8 @@
 "item_count": 10
 },
 {
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
+"site_id": "baijing",
+"site_name": "白鲸出海",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -870,13 +917,6 @@
 "item_count": 10
 },
 {
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"tier": 2,
-"ok": true,
-"item_count": 9
-},
-{
 "site_id": "retailbiz_au",
 "site_name": "RetailBiz AU",
 "tier": 2,
@@ -884,18 +924,11 @@
 "item_count": 8
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
+"site_id": "ecommercenews",
+"site_name": "Ecommerce News Europe",
 "tier": 2,
 "ok": true,
-"item_count": 6
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 6
+"item_count": 5
 },
 {
 "site_id": "internetretailing_au",
@@ -905,18 +938,18 @@
 "item_count": 5
 },
 {
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"tier": 2,
-"ok": true,
-"item_count": 3
-},
-{
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "tier": 2,
 "ok": true,
-"item_count": 3
+"item_count": 5
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"tier": 2,
+"ok": true,
+"item_count": 4
 },
 {
 "site_id": "t3n_de",
@@ -926,18 +959,11 @@
 "item_count": 2
 },
 {
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
+"site_id": "emarketing_fr",
+"site_name": "E-Marketing FR",
 "tier": 2,
 "ok": true,
-"item_count": 2
-},
-{
-"site_id": "ecommercenews_nl",
-"site_name": "EcommerceNews NL",
-"tier": 2,
-"ok": true,
-"item_count": 0
+"item_count": 1
 },
 {
 "site_id": "jdn_fr",
@@ -947,8 +973,22 @@
 "item_count": 0
 },
 {
-"site_id": "emarketing_fr",
-"site_name": "E-Marketing FR",
+"site_id": "ecommercenews_nl",
+"site_name": "EcommerceNews NL",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "channelx",
+"site_name": "ChannelX",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -961,5 +1001,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 346
+"total_stories": 261
 }
