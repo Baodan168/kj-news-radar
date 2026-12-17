@@ -1,8 +1,1948 @@
 {
-"generated_at": "2026-12-17T00:41:31.695757Z",
-"total_items_all_mode": 228,
-"total_items_raw": 234,
+"generated_at": "2026-12-17T10:00:22.986840Z",
+"total_items_all_mode": 237,
+"total_items_raw": 243,
 "items_all_raw": [
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "HDE调查：72%德国零售商不满圣诞前销售表现",
+"url": "https://www.ennews.com/news-151285.html",
+"published_at": "2026-12-17T17:35:43Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "敦豪新开内罗毕至列日航线 提升肯尼亚鲜花出口欧洲运力",
+"url": "https://www.ennews.com/news-151283.html",
+"published_at": "2026-12-17T17:25:35Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"eu"
+],
+"cross_why": "行业动态｜命中 —｜EU",
+"cross_platforms": [],
+"cross_market_scores": {
+"eu": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "韩国化妆品出口激增，K-beauty有望成为明年主导板块",
+"url": "https://www.ennews.com/news-151280.html",
+"published_at": "2026-12-17T17:12:38Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "Wildberries前物流经理因受贿被判八年监禁",
+"url": "https://www.ennews.com/news-151279.html",
+"published_at": "2026-12-17T17:12:29Z",
+"cross_score": 0.65,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"wildberries"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"wildberries",
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "德国半数线上商家圣诞季不搞促销",
+"url": "https://www.ennews.com/news-151281.html",
+"published_at": "2026-12-17T17:07:08Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "荷兰三季度中国网店购物量同比降43%",
+"url": "https://www.ennews.com/news-151278.html",
+"published_at": "2026-12-17T17:07:05Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "土耳其将为潜在出口商提供最高21.5亿美元融资",
+"url": "https://www.ennews.com/news-151277.html",
+"published_at": "2026-12-17T17:02:02Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "中国邮政开通贵阳至仰光国际货邮航线 每周三班",
+"url": "https://www.ennews.com/news-151275.html",
+"published_at": "2026-12-17T16:45:53Z",
+"cross_score": 0.53,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 邮政",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"邮政"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [
+"开通"
+],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "美国11月无店铺零售商销售额同比增长11.7%",
+"url": "https://www.ennews.com/news-151276.html",
+"published_at": "2026-12-17T16:39:18Z",
+"cross_score": 0.53,
+"cross_label": "platform_trend",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.1
+},
+"cross_signals": [
+"店铺"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "阿根廷经济连续两季度萎缩",
+"url": "https://www.ennews.com/news-151274.html",
+"published_at": "2026-12-17T16:36:06Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "TikTok Shop 12月17日起调整卖家账户健康评级机制",
+"url": "https://www.ennews.com/news-151273.html",
+"published_at": "2026-12-17T16:36:02Z",
+"cross_score": 0.45,
+"cross_label": "tiktok",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 tiktok shop/卖家/卖家",
+"cross_platforms": [
+"tiktok shop"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"tiktok shop",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "Circana：美国黑五和网一两周一般商品销售额同比降1.3%",
+"url": "https://www.ennews.com/news-151272.html",
+"published_at": "2026-12-17T16:21:14Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "深圳一货代催款49.6万 逾期将留置货物",
+"url": "https://www.ennews.com/news-151271.html",
+"published_at": "2026-12-17T16:13:44Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "安克创新就无线充电专利纠纷达成和解，欧洲8国销售恢复正常",
+"url": "https://www.ennews.com/news-151270.html",
+"published_at": "2026-12-17T16:10:07Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"eu"
+],
+"cross_why": "行业动态｜命中 —｜EU",
+"cross_platforms": [],
+"cross_market_scores": {
+"eu": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "法国Vatry机场拟关闭 电商小包货量较月均跌95%",
+"url": "https://www.ennews.com/news-151269.html",
+"published_at": "2026-12-17T16:02:56Z",
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 电商",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"电商"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "Shopee阿根廷站跨境直邮佣金费率调至21%",
+"url": "https://www.ennews.com/news-151268.html",
+"published_at": "2026-12-17T16:02:52Z",
+"cross_score": 0.65,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee",
+"跨境"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"佣金",
+"费率"
+],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "瑞士圣诞玩具预算降16%至357瑞郎黑五购买创新高",
+"url": "https://www.ennews.com/news-151267.html",
+"published_at": "2026-12-17T15:59:17Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "Meta将AI助手Muse引入智能眼镜，美国测试版逐步推出",
+"url": "https://www.ennews.com/news-151266.html",
+"published_at": "2026-12-17T15:52:02Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.1
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "新加坡11月非石油国内出口增速大幅放缓",
+"url": "https://www.ennews.com/news-151265.html",
+"published_at": "2026-12-17T15:44:28Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "瑞士11月腕表出口同比增长16%",
+"url": "https://www.ennews.com/news-151264.html",
+"published_at": "2026-12-17T15:39:07Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "阿里速卖通Brand+入选联合国报告",
+"url": "https://www.ennews.com/article-32097-1.html",
+"published_at": "2026-12-17T13:09:21Z",
+"cross_score": 0.45,
+"cross_label": "platform_trend",
+"cross_sites": [],
+"cross_why": "平台趋势｜命中 速卖通",
+"cross_platforms": [
+"速卖通"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"速卖通"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "订单排到2027年！深圳储能卖家却在偷偷算现金流",
+"url": "https://www.ennews.com/article-32096-1.html",
+"published_at": "2026-12-17T11:33:00Z",
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 卖家/卖家",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "轮胎单品年销数亿美元！汽配线上需求暴涨",
+"url": "https://www.ennews.com/article-32095-1.html",
+"published_at": "2026-12-17T11:05:56Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "channelx",
+"site_name": "ChannelX",
+"source": "平台新闻",
+"title": "Amazon Autos expands UK marketplace with Nissan, Hendy and Lookers",
+"title_zh": "亚马逊汽车（Amazon Autos）携手日产、Hendy和Lookers拓展英国市场",
+"url": "https://channelx.world/2026/12/amazon-autos-expands-uk-marketplace-with-nissan-hendy-and-lookers",
+"published_at": "2026-12-17T09:59:18Z",
+"cross_score": 0.9,
+"cross_label": "seller_action",
+"cross_sites": [
+"uk"
+],
+"cross_why": "UK 市场动态，与英国站业务直接相关",
+"cross_platforms": [
+"amazon"
+],
+"cross_market_scores": {
+"uk": 0.25
+},
+"cross_signals": [
+"amazon",
+"marketplace",
+"marketplace"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"expands"
+],
+"backing": null
+}
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
+"source": "UK卖家资讯",
+"title": "Amazon Autos expands UK marketplace with Nissan, Hendy and Lookers",
+"title_zh": "亚马逊汽车（Amazon Autos）携手日产、Hendy和Lookers拓展英国市场",
+"url": "https://channelx.world/2026/12/amazon-autos-expands-uk-marketplace-with-nissan-hendy-and-lookers",
+"published_at": "2026-12-17T09:59:18Z",
+"cross_score": 0.9,
+"cross_label": "seller_action",
+"cross_sites": [
+"uk"
+],
+"cross_why": "UK 市场动态，与英国站业务直接相关",
+"cross_platforms": [
+"ebay",
+"amazon"
+],
+"cross_market_scores": {
+"uk": 0.4
+},
+"cross_signals": [
+"amazon",
+"marketplace",
+"marketplace"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"expands"
+],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "LFC and adidas launch new Culture Collection",
+"title_zh": "利物浦足球俱乐部与阿迪达斯联合推出全新“Culture”系列",
+"url": "https://retailtimes.co.uk/lfc-and-adidas-launch-new-culture-collection",
+"published_at": "2026-12-17T09:56:44Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.3
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "Spar North of England grants £70,000 to 12 community groups as part of 70 years celebrations",
+"title_zh": "作为70周年庆典活动的一部分，Spar北英格兰分公司向12个社区团体拨款70,000英镑",
+"url": "https://retailtimes.co.uk/spar-north-of-england-grants-70000-to-12-community-groups-as-part-of-70-years-celebrations",
+"published_at": "2026-12-17T09:55:05Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.3
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "Christmas stock worries hit 57% of UK shoppers as retailer loyalty wavers",
+"title_zh": "随着消费者对零售商的忠诚度动摇，57%的英国购物者对圣诞节商品供应感到担忧",
+"url": "https://retailtimes.co.uk/christmas-stock-worries-hit-57-of-uk-shoppers-as-retailer-loyalty-wavers",
+"published_at": "2026-12-17T09:50:54Z",
+"cross_score": 0.61,
+"cross_label": "seller_action",
+"cross_sites": [
+"uk"
+],
+"cross_why": "卖家操作事项｜命中 retailer｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.35
+},
+"cross_signals": [
+"retailer"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "Denhay bucks the bacon decline with a record-breaking year",
+"title_zh": "Denhay逆势而上，在培根市场整体下滑的背景下创下历史最佳业绩",
+"url": "https://retailtimes.co.uk/denhay-bucks-the-bacon-decline-with-a-record-breaking-year",
+"published_at": "2026-12-17T09:48:09Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.3
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "Christmas party food prices rising twice as fast as dinner essentials as festive spending flatlines",
+"title_zh": "随着节日消费停滞不前，圣诞派对食品价格的涨幅是晚餐必需品的两倍",
+"url": "https://retailtimes.co.uk/christmas-party-food-prices-rising-twice-as-fast-as-dinner-essentials-as-festive-spending-flatlines",
+"published_at": "2026-12-17T09:46:20Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.3
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"source": "英国零售",
+"title": "Spode Group announces partnership with Blue Light Card to reach over six",
+"title_zh": "斯波德集团宣布与“蓝光卡”建立合作伙伴关系，以覆盖超过六",
+"url": "https://retailtimes.co.uk/spode-group-announces-partnership-with-blue-light-card-to-reach-over-six",
+"published_at": "2026-12-17T09:40:12Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.3
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "靠脑洞小游戏拿下1.5亿用户，这家广州厂商又在海外做起了大生意",
+"url": "https://www.baijing.cn/article/57755",
+"published_at": "2026-12-17T09:34:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "channelx",
+"site_name": "ChannelX",
+"source": "平台新闻",
+"title": "Athena Vooght, Artefact – Who owns the customer when AI does the shopping?",
+"title_zh": "雅典娜·沃格特，《Artefact》——当人工智能代为购物时，客户归谁所有？",
+"url": "https://channelx.world/2026/12/athena-vooght-artefact-who-owns-the-customer-when-ai-does-the-shopping",
+"published_at": "2026-12-17T09:30:20Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
+"source": "UK卖家资讯",
+"title": "Athena Vooght, Artefact – Who owns the customer when AI does the shopping?",
+"title_zh": "雅典娜·沃格特，《Artefact》——当人工智能代为购物时，客户归谁所有？",
+"url": "https://channelx.world/2026/12/athena-vooght-artefact-who-owns-the-customer-when-ai-does-the-shopping",
+"published_at": "2026-12-17T09:30:20Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [
+"ebay"
+],
+"cross_market_scores": {
+"uk": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "UK regional trade in goods statistics, third quarter, July to September 2026: business counts data",
+"title_zh": "英国各地区商品贸易统计数据，2026年第三季度（7月至9月）：企业数量数据",
+"url": "https://www.gov.uk/government/statistical-data-sets/uk-regional-trade-in-goods-statistics-third-quarter-july-to-september-2026-business-counts-data",
+"published_at": "2026-12-17T09:30:09Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Accredited official statistics: UK regional trade in goods statistics, third quarter, July to September 2026",
+"title_zh": "经认证的官方统计数据：2026年第三季度（7月至9月）英国区域商品贸易统计数据",
+"url": "https://www.gov.uk/government/statistics/uk-regional-trade-in-goods-statistics-third-quarter-july-to-september-2026",
+"published_at": "2026-12-17T09:30:08Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "UK regional trade in goods statistics, third quarter, July to September 2026: accompanying tables",
+"title_zh": "英国地区货物贸易统计数据，2026年第三季度（7月至9月）：附表",
+"url": "https://www.gov.uk/government/statistical-data-sets/uk-regional-trade-in-goods-statistics-third-quarter-july-to-september-2026-accompanying-tables",
+"published_at": "2026-12-17T09:30:08Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Accredited official statistics: Background quality report: statistics on trusts in the UK",
+"title_zh": "经认证的官方统计数据：质量背景报告：英国信托统计数据",
+"url": "https://www.gov.uk/government/statistics/quality-report-trusts",
+"published_at": "2026-12-17T09:30:07Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Accredited official statistics: Statistics on trusts in the UK",
+"title_zh": "经认证的官方统计数据：英国信托统计数据",
+"url": "https://www.gov.uk/government/statistics/trust-statistics",
+"published_at": "2026-12-17T09:30:03Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"source": "澳洲中小企业",
+"title": "Nevermind knowledge base and workflow automation",
+"title_zh": "别管知识库和工作流自动化了",
+"url": "https://dynamicbusiness.com/ai-tools/nevermind-knowledge-base-and-workflow-automation.html",
+"published_at": "2026-12-17T09:15:45Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.2
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"source": "英国物流",
+"title": "Veho trials four-legged robots for last-mile deliveries",
+"title_zh": "Veho测试四足机器人用于“最后一公里”配送",
+"url": "https://www.logisticsmanager.com/veho-trials-four-legged-robots-for-last-mile-deliveries",
+"published_at": "2026-12-17T09:00:52Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"source": "英国物流",
+"title": "DP World expands European shipping network with methanol-capable vessels",
+"title_zh": "迪拜环球港务集团（DP World）借助可运输甲醇的船舶扩展欧洲航运网络",
+"url": "https://www.logisticsmanager.com/dp-world-expands-european-shipping-network-with-methanol-capable-vessels",
+"published_at": "2026-12-17T09:00:43Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "Omdia：2026年东欧以220%的收入增长引领全球微短剧热潮",
+"url": "https://www.baijing.cn/article/57754",
+"published_at": "2026-12-17T09:00:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "不甘只做小米生态链，它转身自立门户，如今年营收17亿+",
+"url": "https://www.baijing.cn/article/57753",
+"published_at": "2026-12-17T09:00:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"source": "法国电商",
+"title": "Cdiscount : une fuite de données personnelles sans compromission des données bancaires",
+"title_zh": "Cdiscount：发生个人数据泄露事件，但银行数据未受影响",
+"url": "https://www.ecommercemag.fr/retail-1220/cdiscount-une-fuite-de-donnees-personnelles-sans-compromission-des-donnees-bancaires-61809",
+"published_at": "2026-12-17T08:12:47Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"eu"
+],
+"cross_why": "行业动态｜命中 —｜EU",
+"cross_platforms": [
+"emag",
+"cdiscount"
+],
+"cross_market_scores": {
+"eu": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "海外短剧周报：昆仑万维TopShort跻身增长榜TOP3，带球跑虐恋题材登顶热榜",
+"url": "https://www.baijing.cn/article/57752",
+"published_at": "2026-12-17T08:00:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"source": "澳洲中小企业",
+"title": "NiceScribe transcription tool for audio and video",
+"title_zh": "NiceScribe 音频和视频转录工具",
+"url": "https://dynamicbusiness.com/ai-tools/nicescribe-transcription-tool-for-audio-and-video.html",
+"published_at": "2026-12-17T07:15:45Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.2
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "圈内传要关停？Shopee越南3PF回款已卡壳半月",
+"url": "https://www.baijing.cn/article/57751",
+"published_at": "2026-12-17T07:00:36.691483Z",
+"cross_score": 0.45,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 shopee",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"source": "澳洲快消零售",
+"title": "Kraft Heinz combines CEO, chairman roles under Steve Cahillane",
+"title_zh": "卡夫亨氏由史蒂夫·卡希兰兼任首席执行官和董事长职务",
+"url": "https://insidefmcg.com.au/2026/12/17/kraft-heinz-combines-ceo-chairman-roles-under-steve-cahillane",
+"published_at": "2026-12-17T06:53:23Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"source": "澳洲快消零售",
+"title": "Moa Brewing and Colossal Biosciences launch ‘Resurrection APA’",
+"title_zh": "Moa Brewing 与 Colossal Biosciences 联合推出“Resurrection APA”",
+"url": "https://insidefmcg.com.au/2026/12/17/moa-brewing-and-colossal-biosciences-launch-resurrection-apa",
+"published_at": "2026-12-17T06:44:28Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"source": "澳洲快消零售",
+"title": "The Woolworths cyber attack has hit food supplies hard. Fixing it won’t be easy",
+"title_zh": "伍尔沃思遭遇的网络攻击对食品供应造成了严重影响。要解决这个问题绝非易事。",
+"url": "https://insidefmcg.com.au/2026/12/17/the-woolworths-cyber-attack-has-hit-food-supplies-hard-fixing-it-wont-be-easy",
+"published_at": "2026-12-17T06:41:22Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Shein expands Australian operations with local teams, Melbourne facilities",
+"title_zh": "Shein 通过组建当地团队和在墨尔本设立设施，扩大在澳大利亚的业务",
+"url": "https://insideretail.com.au/business/shein-expands-australian-operations-with-local-teams-melbourne-facilities-202612",
+"published_at": "2026-12-17T06:35:00Z",
+"cross_score": 0.71,
+"cross_label": "general",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 shein｜AU",
+"cross_platforms": [
+"shein"
+],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [
+"shein"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"expands"
+],
+"backing": null
+}
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"source": "澳洲电商",
+"title": "AI in 2027: The trends that may shape the year ahead",
+"title_zh": "2027年的人工智能：可能塑造未来一年的趋势",
+"url": "https://internetretailing.com.au/ai-in-2027-the-trends-that-may-shape-the-year-ahead",
+"published_at": "2026-12-17T06:18:11Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.38
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"source": "澳洲电商",
+"title": "Universal Store among the growing list of retailers hit by data breaches",
+"title_zh": "随着受数据泄露影响的零售商名单不断扩大，Universal Store也榜上有名",
+"url": "https://internetretailing.com.au/universal-store-among-the-growing-list-of-retailers-hit-by-data-breaches",
+"published_at": "2026-12-17T06:13:18Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.38
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Why 2027 will split the retail store in two",
+"title_zh": "为什么2027年将把零售店一分为二",
+"url": "https://insideretail.com.au/stores/store-design/why-2027-will-split-the-retail-store-in-two-202612",
+"published_at": "2026-12-17T06:04:04Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "eBay Live黑五网一迎来爆发式增长，中国卖家直播创历史新高",
+"url": "https://www.baijing.cn/article/57750",
+"published_at": "2026-12-17T06:00:36.691483Z",
+"cross_score": 0.65,
+"cross_label": "advertising",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [
+"ebay"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"ebay",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"网一",
+"黑五"
+],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Inside Camilla’s decade-long play for Hawaii’s luxury shoppers",
+"title_zh": "揭秘卡米拉为吸引夏威夷奢侈品消费者而展开的十年布局",
+"url": "https://insideretail.com.au/sectors/luxury/inside-camillas-decade-long-play-for-hawaiis-luxury-shoppers-202612",
+"published_at": "2026-12-17T05:56:41Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"source": "澳洲中小企业",
+"title": "Waku Agent unifies AI agent memory",
+"title_zh": "Waku Agent 统一了 AI 代理的内存",
+"url": "https://dynamicbusiness.com/ai-tools/waku-agent-unifies-ai-agent-memory.html",
+"published_at": "2026-12-17T05:45:46Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.2
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "When shoppers stop clicking: Retail’s emerging AI challenge",
+"title_zh": "当消费者不再点击时：零售业面临的新兴人工智能挑战",
+"url": "https://insideretail.com.au/digital/when-shoppers-stop-clicking-retails-emerging-ai-challenge-202612",
+"published_at": "2026-12-17T05:22:34Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Four more David Jones stores to close",
+"title_zh": "大卫·琼斯还将关闭四家门店",
+"url": "https://insideretail.com.au/sectors/four-more-david-jones-stores-to-close-202612",
+"published_at": "2026-12-17T05:18:41Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Akubra opens first Melbourne store at Melbourne Walk",
+"title_zh": "Akubra在墨尔本步行街开设了首家墨尔本门店",
+"url": "https://insideretail.com.au/stores/akubra-opens-first-melbourne-store-at-melbourne-walk-202612",
+"published_at": "2026-12-17T05:16:29Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"source": "澳洲快消零售",
+"title": "Cobram Estate scores record US harvest amid Woolworths disruption",
+"title_zh": "在伍尔沃思供应链中断之际，科布拉姆酒庄创下美国收成纪录",
+"url": "https://insidefmcg.com.au/2026/12/17/cobram-estate-scores-record-us-harvest-amid-woolworths-disruption",
+"published_at": "2026-12-17T05:13:03Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "Can Ross raise its style profile?",
+"title_zh": "罗斯能提升其时尚形象吗？",
+"url": "https://insideretail.com.au/business/can-ross-raise-its-style-profile-202612",
+"published_at": "2026-12-17T05:12:05Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"source": "澳洲零售",
+"title": "How Tania Chan keeps Singapore’s New Bahru in a constant state of discovery",
+"title_zh": "陈塔妮亚如何让新加坡的新巴鲁始终充满新发现",
+"url": "https://insideretail.com.au/business/how-tania-chan-keeps-singapores-new-bahru-in-a-constant-state-of-discovery-202612",
+"published_at": "2026-12-17T05:07:40Z",
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.4
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"source": "澳洲零售",
+"title": "Pop-ups – how online-first brands can show up in person",
+"title_zh": "快闪店——如何让“线上优先”的品牌在实体世界中崭露头角",
+"url": "https://www.retailbiz.com.au/latest-news/pop-ups-how-online-first-brands-can-show-up-in-person",
+"published_at": "2026-12-17T05:06:31Z",
+"cross_score": 0.59,
+"cross_label": "general",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 ups｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.32
+},
+"cross_signals": [
+"ups"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "TikTok进一步加码本土漫剧激励，单部最高3万美元",
+"url": "https://www.baijing.cn/article/57749",
+"published_at": "2026-12-17T05:00:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"source": "美国零售科技",
+"title": "How THC brands are pivoting following the federal hemp ban",
+"title_zh": "在联邦政府颁布大麻禁令后，THC品牌如何调整战略",
+"url": "https://www.modernretail.co/operations/how-thc-brands-are-pivoting-following-the-federal-hemp-ban",
+"published_at": "2026-12-17T05:00:00Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.55
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"source": "美国零售科技",
+"title": "Marketers seeking distinctive ads mull limits of creator-led production",
+"title_zh": "寻求打造独特广告的营销人员正在思考创作者主导型制作的局限性",
+"url": "https://www.modernretail.co/marketing/marketers-seeking-distinctive-ads-mull-limits-of-creator-led-production",
+"published_at": "2026-12-17T05:00:00Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.55
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"source": "澳洲零售",
+"title": "Saint Laurent expands Sydney retail presence with Chatswood Chase store",
+"title_zh": "圣罗兰通过在查茨伍德切斯开设新店，进一步拓展了在悉尼的零售版图",
+"url": "https://www.retailbiz.com.au/latest-news/saint-laurent-expands-sydney-retail-presence-with-chatswood-chase-store",
+"published_at": "2026-12-17T04:58:36Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.32
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"source": "澳洲快消零售",
+"title": "Nespresso opens over 100 recycling points at The Good Guys",
+"title_zh": "奈斯派索在“The Good Guys”开设了100多个回收点",
+"url": "https://insidefmcg.com.au/2026/12/17/nespresso-opens-over-100-recycling-points-at-the-good-guys",
+"published_at": "2026-12-17T04:56:13Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.25
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"source": "澳洲零售",
+"title": "Christmas shoppers beefing about pricey proteins",
+"title_zh": "圣诞购物者对高价肉类产品抱怨连连",
+"url": "https://www.retailbiz.com.au/latest-news/christmas-shoppers-beefing-about-pricey-proteins",
+"published_at": "2026-12-17T04:52:05Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.32
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "David Jones to shutter four more stores in latest blow to retail giant",
+"title_zh": "大卫·琼斯将再关闭四家门店，这对这家零售巨头而言是又一重击",
+"url": "https://www.smartcompany.com.au/retail/david-jones-shutter-four-more-stores-latest-blow-to-retail-giant",
+"published_at": "2026-12-17T04:34:11Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"source": "澳洲中小企业",
+"title": "How record trade payment defaults make 'easy cash' riskier for businesses",
+"title_zh": "创纪录的贸易付款违约如何让企业的“轻松赚钱”变得风险更大",
+"url": "https://dynamicbusiness.com/news/how-record-trade-payment-defaults-make-easy-cash-riskier-for-businesses",
+"published_at": "2026-12-17T04:15:45Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.2
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "曝光跌至谷底，Temu卖家销量创新低",
+"url": "https://www.baijing.cn/article/57748",
+"published_at": "2026-12-17T04:00:36.691483Z",
+"cross_score": 0.45,
+"cross_label": "temu",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 temu/卖家/卖家",
+"cross_platforms": [
+"temu"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"temu",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "泰国电商的“紧箍咒”来了，三大平台涨费不再随心所欲",
+"url": "https://www.baijing.cn/article/57747",
+"published_at": "2026-12-17T03:00:36.691483Z",
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 电商",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"电商"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"source": "出海行业资讯",
+"title": "踢走第三方AI后，Meta在印度上线Muse，抢占五亿用户市场",
+"url": "https://www.baijing.cn/article/57745",
+"published_at": "2026-12-17T03:00:36.691483Z",
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "After 57 years supplying stores, Le Specs’ owner is opening its own",
+"title_zh": "在为零售店供货57年后，Le Specs的老板即将开设自己的门店",
+"url": "https://www.smartcompany.com.au/retail/after-57-years-supplying-stores-le-specs-owner-is-opening-its-own",
+"published_at": "2026-12-17T02:30:00Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
+"source": "澳洲中小企业",
+"title": "AI agents will turn customer loyalty on its head: Five predictions for businesses in 2027",
+"title_zh": "人工智能代理将彻底改变客户忠诚度：关于2027年企业发展的五大预测",
+"url": "https://dynamicbusiness.com/expert/ai-agents-will-turn-customer-loyalty-on-its-head-five-predictions-for-businesses-in-2027",
+"published_at": "2026-12-17T02:15:45Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.2
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "SmartCompany’s most read retail stories in 2026",
+"title_zh": "SmartCompany 2026年阅读量最高的零售类文章",
+"url": "https://www.smartcompany.com.au/retail/smartcompanys-most-read-retail-stories-in-2026",
+"published_at": "2026-12-17T01:42:31Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "Cyber crisis prompts government rethink on business data collection",
+"title_zh": "网络危机促使政府重新审视企业数据收集问题",
+"url": "https://www.smartcompany.com.au/technology/cyber-crisis-prompts-government-rethink-on-business-data-collection",
+"published_at": "2026-12-17T00:43:50Z",
+"cross_score": 0.05,
+"cross_label": "not_cross",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 —｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.35
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
 {
 "site_id": "smartcompany_au",
 "site_name": "SmartCompany AU",
@@ -236,7 +2176,7 @@
 "title_zh": "美国商务部推出人工智能工具，旨在简化日常电子商务运营",
 "url": "https://channelx.world/2026/12/commerce-launches-ai-tools-to-simplify-day-to-day-ecommerce-operations",
 "published_at": "2026-12-16T20:24:34Z",
-"cross_score": 0.55,
+"cross_score": 0.53,
 "cross_label": "seller_action",
 "cross_sites": [],
 "cross_why": "卖家操作事项｜命中 ecommerce",
@@ -261,7 +2201,7 @@
 "title_zh": "美国商务部推出人工智能工具，旨在简化日常电子商务运营",
 "url": "https://channelx.world/2026/12/commerce-launches-ai-tools-to-simplify-day-to-day-ecommerce-operations",
 "published_at": "2026-12-16T20:24:34Z",
-"cross_score": 0.61,
+"cross_score": 0.59,
 "cross_label": "seller_action",
 "cross_sites": [
 "uk"
@@ -298,6 +2238,33 @@
 "cross_why": "行业动态｜未命中具体规则，需结合原文判断",
 "cross_platforms": [],
 "cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
+"title": "December 16, 2026 SP-API Release",
+"title_zh": "2026年12月16日 SP-API 发布",
+"url": "https://amalert.co.uk/updates/december-16-2026-sp-api-release-cf2ff645",
+"published_at": "2026-12-16T18:01:55Z",
+"cross_score": 0.2,
+"cross_label": "not_cross",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 —｜UK",
+"cross_platforms": [
+"amazon"
+],
+"cross_market_scores": {
+"uk": 0.4
+},
 "cross_signals": [],
 "cross_evidence": {
 "tier": "none",
@@ -408,232 +2375,6 @@
 }
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "eBay托管运输将扩展至时尚、珠宝与手表正品保证服务",
-"url": "https://www.ennews.com/news-151175.html",
-"published_at": "2026-12-16T17:39:10Z",
-"cross_score": 0.45,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 ebay",
-"cross_platforms": [
-"ebay"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"ebay"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "尼泊尔本财年前4个月对华出口额同比增逾两倍",
-"url": "https://www.ennews.com/news-151174.html",
-"published_at": "2026-12-16T17:30:51Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "韩国美妆出口激增业绩向好估值低",
-"url": "https://www.ennews.com/news-151173.html",
-"published_at": "2026-12-16T17:18:36Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "韩国HD建设机械北美发电引擎订单近1万亿韩元",
-"url": "https://www.ennews.com/news-151172.html",
-"published_at": "2026-12-16T17:14:05Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "美国货物盗窃价值飙升 55% 至近 4 亿美元，AI 芯片需求成主因",
-"url": "https://www.ennews.com/news-151171.html",
-"published_at": "2026-12-16T17:11:02Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 —｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.1
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "亚马逊将莱比锡物流中心改为战略中转仓",
-"url": "https://www.ennews.com/news-151170.html",
-"published_at": "2026-12-16T17:05:16Z",
-"cross_score": 0.79,
-"cross_label": "fee_logistics",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"物流"
-],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "TikTok Shop巴西健康美妆年化GMV达35亿雷亚尔",
-"url": "https://www.ennews.com/news-151169.html",
-"published_at": "2026-12-16T17:01:12Z",
-"cross_score": 0.45,
-"cross_label": "tiktok",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 tiktok shop",
-"cross_platforms": [
-"tiktok shop"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"tiktok shop"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "俄罗斯 11 月新摩托车销量降 22.6% 至 1118 辆，10 个月来首次转负",
-"url": "https://www.ennews.com/news-151168.html",
-"published_at": "2026-12-16T16:54:24Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "俄罗斯 10 月对欧出口本币结算占比升至 78.7%",
-"url": "https://www.ennews.com/news-151167.html",
-"published_at": "2026-12-16T16:47:50Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "英国电商平台Comet重启三周年化销售额破2亿英镑",
-"url": "https://www.ennews.com/news-151166.html",
-"published_at": "2026-12-16T16:41:48Z",
-"cross_score": 0.59,
-"cross_label": "seller_action",
-"cross_sites": [
-"uk"
-],
-"cross_why": "UK 市场动态，与英国站业务直接相关",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.23
-},
-"cross_signals": [
-"电商",
-"电商平台"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "source": "英国税务海关",
@@ -684,46 +2425,6 @@
 }
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "PostNord报告：瑞典线上药房三季度销售增长10%",
-"url": "https://www.ennews.com/news-151165.html",
-"published_at": "2026-12-16T16:33:36Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "HBR Realty预计旗下四购物中心圣诞销售增长至多6%",
-"url": "https://www.ennews.com/news-151164.html",
-"published_at": "2026-12-16T16:33:34Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "source": "英国税务海关",
@@ -748,76 +2449,6 @@
 "tier": "weak",
 "action": [],
 "backing": "official_source"
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "美国 CBP 放宽外国进口商新规，分阶段执法至明年 5 月",
-"url": "https://www.ennews.com/news-151163.html",
-"published_at": "2026-12-16T16:28:16Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "轮胎踏板11月售出2515件 销售额超12.07万美元",
-"url": "https://www.ennews.com/news-151162.html",
-"published_at": "2026-12-16T16:21:48Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "速卖通推出\"Merry Winter\"促销",
-"url": "https://www.ennews.com/news-151161.html",
-"published_at": "2026-12-16T16:10:28Z",
-"cross_score": 0.65,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "广告投放变化｜命中 速卖通",
-"cross_platforms": [
-"速卖通"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"速卖通"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"推出"
-],
-"backing": null
 }
 },
 {
@@ -871,50 +2502,6 @@
 }
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "Ozon调查：44%俄罗斯人主要在线购买新年礼物",
-"url": "https://www.ennews.com/news-151160.html",
-"published_at": "2026-12-16T16:05:12Z",
-"cross_score": 0.45,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 ozon",
-"cross_platforms": [
-"ozon"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"ozon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "家乐福终止 Atacadão 在法国的\"反通胀公式\"试验",
-"url": "https://www.ennews.com/news-151159.html",
-"published_at": "2026-12-16T16:04:26Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "source": "英国零售",
@@ -935,34 +2522,6 @@
 "cross_signals": [],
 "cross_evidence": {
 "tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "网络周美国包裹量增8.5%，FedEx和UPS准时率达99.4%",
-"url": "https://www.ennews.com/news-151158.html",
-"published_at": "2026-12-16T16:01:06Z",
-"cross_score": 0.53,
-"cross_label": "general",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 fedex/ups/包裹｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.1
-},
-"cross_signals": [
-"fedex",
-"ups",
-"包裹"
-],
-"cross_evidence": {
-"tier": "weak",
 "action": [],
 "backing": null
 }
@@ -1020,26 +2579,6 @@
 }
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "德国对华机械贸易今年首现逆差",
-"url": "https://www.ennews.com/news-151157.html",
-"published_at": "2026-12-16T15:55:56Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "source": "英国零售",
@@ -1088,34 +2627,6 @@
 "cross_evidence": {
 "tier": "none",
 "action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "俄罗斯工贸部拟对跨境电商平台商品实施强制标识",
-"url": "https://www.ennews.com/news-151156.html",
-"published_at": "2026-12-16T15:48:35Z",
-"cross_score": 0.65,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 跨境/跨境电商/电商",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"跨境",
-"跨境电商",
-"电商",
-"电商平台"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"实施",
-"强制"
-],
 "backing": null
 }
 },
@@ -1280,32 +2791,6 @@
 ],
 "cross_evidence": {
 "tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "多平台厦门同城招商，速卖通以“三个0”招商新政争夺欧美卖家",
-"url": "https://www.ennews.com/article-32094-1.html",
-"published_at": "2026-12-16T14:54:45Z",
-"cross_score": 0.45,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 卖家/速卖通/卖家",
-"cross_platforms": [
-"速卖通"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"卖家",
-"速卖通",
-"卖家"
-],
-"cross_evidence": {
-"tier": "weak",
 "action": [],
 "backing": null
 }
@@ -1637,6 +3122,35 @@
 }
 },
 {
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
+"title": "12 Amazon Ranking Factors That Affect Your Organic Search Position",
+"title_zh": "影响您自然搜索排名的12个亚马逊排名因素",
+"url": "https://amalert.co.uk/updates/12-amazon-ranking-factors-that-affect-your-organic-search-position-6c11b65f",
+"published_at": "2026-12-16T11:30:00Z",
+"cross_score": 0.7,
+"cross_label": "general",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 amazon｜UK",
+"cross_platforms": [
+"amazon"
+],
+"cross_market_scores": {
+"uk": 0.4
+},
+"cross_signals": [
+"amazon"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "official_source"
+}
+},
+{
 "site_id": "about_amazon_uk",
 "site_name": "Amazon UK 新闻",
 "source": "亚马逊英国官方",
@@ -1651,9 +3165,9 @@
 ],
 "cross_why": "行业动态｜命中 —｜UK",
 "cross_platforms": [
-"amazon",
+"prime",
 "亚马逊",
-"prime"
+"amazon"
 ],
 "cross_market_scores": {
 "uk": 0.3
@@ -1911,30 +3425,6 @@
 "cross_signals": [],
 "cross_evidence": {
 "tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "深圳品牌出海卖戒指，干到亚马逊类目第一",
-"url": "https://www.ennews.com/article-32093-1.html",
-"published_at": "2026-12-16T10:50:38Z",
-"cross_score": 0.59,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "选品上架变化｜命中 亚马逊",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "weak",
 "action": [],
 "backing": null
 }
@@ -2356,26 +3846,6 @@
 }
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "“出海明星”追觅卷入欠款漩涡！",
-"url": "https://www.ennews.com/article-32092-1.html",
-"published_at": "2026-12-16T10:06:42Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "source": "英国物流",
@@ -2403,756 +3873,6 @@
 }
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"source": "英国零售",
-"title": "Hasbro is expanding its Harry Potter collection with six new releases",
-"title_zh": "孩之宝将推出六款新产品，进一步扩充其《哈利·波特》系列产品线",
-"url": "https://retailtimes.co.uk/hasbro-is-expanding-its-harry-potter-collection-with-six-new-releases",
-"published_at": "2026-12-16T09:59:58Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.3
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "《白银之城》曝光：PC占比超70%，杀入日韩畅销Top4",
-"url": "https://www.baijing.cn/article/57738",
-"published_at": "2026-12-16T09:57:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"source": "英国零售",
-"title": "Christmas Eve yellow sticker hunt getting harder as supermarkets improve forecasting, says Hotukdeals",
-"title_zh": "Hotukdeals称，随着超市预测能力的提升，圣诞夜“黄标商品”的寻宝活动正变得越来越难",
-"url": "https://retailtimes.co.uk/christmas-eve-yellow-sticker-hunt-getting-harder-as-supermarkets-improve-forecasting-says-hotukdeals",
-"published_at": "2026-12-16T09:56:49Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.3
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"source": "英国零售",
-"title": "Asda head office colleagues donate over 900 gifts to help spread festive magic across the city",
-"title_zh": "阿斯达总部员工捐赠了900多份礼物，助力将节日魔力传递到整个城市",
-"url": "https://retailtimes.co.uk/asda-head-office-colleagues-donate-over-900-gifts-to-help-spread-festive-magic-across-the-city",
-"published_at": "2026-12-16T09:55:31Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.3
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"source": "英国零售",
-"title": "An estimated 2.3 million Brits have had to go out to buy a turkey on Christmas day, as more than a third say local shops have saved Christmas",
-"title_zh": "据估计，约有230万英国人不得不在圣诞节当天出门购买火鸡，其中超过三分之一的人表示，当地商店拯救了他们的圣诞节。",
-"url": "https://retailtimes.co.uk/an-estimated-2-3-million-brits-have-had-to-go-out-to-buy-a-turkey-on-christmas-day-as-more-than-a-third-say-local-shops-have-saved-christmas",
-"published_at": "2026-12-16T09:53:34Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.3
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"source": "英国零售",
-"title": "Aldi teams up with viral food creator to give leftovers a new lease of life",
-"title_zh": "Aldi 与一位网络爆红的美食博主合作，让剩菜焕发新生",
-"url": "https://retailtimes.co.uk/aldi-teams-up-with-viral-food-creator-to-give-leftovers-a-new-lease-of-life",
-"published_at": "2026-12-16T09:52:44Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.3
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"source": "英国物流",
-"title": "Urban Crawley fully let following Indra deal",
-"title_zh": "在与英德拉达成交易后，Urban Crawley已全部出租",
-"url": "https://www.logisticsmanager.com/urban-crawley-fully-let-following-indra-deal",
-"published_at": "2026-12-16T09:44:04Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Policy paper: Inheritance Tax on Pensions: Technical note 3",
-"title_zh": "政策文件：养老金的遗产税：技术说明第3号",
-"url": "https://www.gov.uk/government/publications/inheritance-tax-on-pensions-technical-note-3",
-"published_at": "2026-12-16T09:30:05Z",
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
-},
-"cross_signals": [
-"tax"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"tax"
-],
-"backing": "official_source"
-}
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Official Statistics: Quality report: Value Added Tax (VAT) annual statistics",
-"title_zh": "官方统计：质量报告：增值税（VAT）年度统计数据",
-"url": "https://www.gov.uk/government/statistics/quality-report-value-added-tax-vat-annual-statistics",
-"published_at": "2026-12-16T09:30:02Z",
-"cross_score": 0.2,
-"cross_label": "noise",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"vat",
-"tax"
-],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Official Statistics: Value Added Tax (VAT) annual statistics",
-"title_zh": "官方统计：增值税（VAT）年度统计",
-"url": "https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics",
-"published_at": "2026-12-16T09:30:01Z",
-"cross_score": 0.2,
-"cross_label": "noise",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [
-"vat",
-"tax"
-],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Promotional material: Carbon Border Adjustment Mechanism (CBAM) — communications resources",
-"title_zh": "宣传材料：碳边境调整机制（CBAM）——宣传资料",
-"url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-cbam-communications-resources",
-"published_at": "2026-12-16T09:30:01Z",
-"cross_score": 0.2,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "11月全球投放月报｜高图“种水果”登顶中国台湾素材榜，雷霆、莉莉丝、星辉互娱表现亮眼",
-"url": "https://www.baijing.cn/article/57737",
-"published_at": "2026-12-16T09:18:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"source": "英国物流",
-"title": "Trafford Park warehouse acquired for £17m",
-"title_zh": "以1700万英镑收购特拉福德公园仓库",
-"url": "https://www.logisticsmanager.com/trafford-park-warehouse-acquired-for-17m",
-"published_at": "2026-12-16T09:00:48Z",
-"cross_score": 0.59,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "把短剧做成AI流水线的印度公司，要去美国抢饭碗了",
-"url": "https://www.baijing.cn/article/57739",
-"published_at": "2026-12-16T09:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 —｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.18
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "最新实测：18亿下载的游戏大厂杀入AI短剧，最懂买量的对手来了",
-"url": "https://www.baijing.cn/article/57736",
-"published_at": "2026-12-16T09:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"source": "法国电商",
-"title": "Leboncoin veut s’imposer dans le commerce agentique avec ses 96 millions d’annonces",
-"title_zh": "Leboncoin希望凭借其9600万条广告在代理商电商领域占据一席之地",
-"url": "https://www.ecommercemag.fr/retail-1220/leboncoin-veut-simposer-dans-le-commerce-agentique-avec-ses-96-millions-dannonces-61771",
-"published_at": "2026-12-16T08:55:30Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"eu"
-],
-"cross_why": "行业动态｜命中 —｜EU",
-"cross_platforms": [
-"emag"
-],
-"cross_market_scores": {
-"eu": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"source": "英国物流",
-"title": "Cainiao deploys climbing robots at Hong Kong warehouse",
-"title_zh": "菜鸟在香港仓库部署爬行机器人",
-"url": "https://www.logisticsmanager.com/cainiao-deploys-climbing-robots-at-hong-kong-warehouse",
-"published_at": "2026-12-16T08:30:44Z",
-"cross_score": 0.59,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "11月新游数据丨腾讯《怪物猎人：旅人》首月收入超3.82亿元；《饥困荒野》国内收入登顶；《蓝色星原》同步上线多地并上榜",
-"url": "https://www.baijing.cn/article/57735",
-"published_at": "2026-12-16T08:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"source": "英国物流",
-"title": "Arvato invests in UK warehouse capacity",
-"title_zh": "Arvato投资英国仓储能力",
-"url": "https://www.logisticsmanager.com/arvato-invests-in-uk-warehouse-capacity",
-"published_at": "2026-12-16T08:00:17Z",
-"cross_score": 0.59,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "Woolworths won’t reopen its e-commerce sites until next year",
-"title_zh": "伍尔沃思的电商网站要到明年才会重新上线",
-"url": "https://insideretail.com.au/digital/woolworths-wont-reopen-its-e-commerce-sites-until-next-year-202612",
-"published_at": "2026-12-16T07:01:21Z",
-"cross_score": 0.57,
-"cross_label": "seller_action",
-"cross_sites": [
-"au"
-],
-"cross_why": "卖家操作事项｜命中 e-commerce｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.45
-},
-"cross_signals": [
-"e-commerce"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "Woolworths won’t reopen its e-commerce sites until next year",
-"title_zh": "伍尔沃思的电商网站要到明年才会重新上线",
-"url": "https://insidefmcg.com.au/2026/12/16/woolworths-wont-reopen-its-e-commerce-sites-until-next-year",
-"published_at": "2026-12-16T07:01:21Z",
-"cross_score": 0.57,
-"cross_label": "seller_action",
-"cross_sites": [
-"au"
-],
-"cross_why": "卖家操作事项｜命中 e-commerce｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.3
-},
-"cross_signals": [
-"e-commerce"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "聚焦区域变量、玩家触达与Steam发行，这场全球游戏对接会为出海人指了三条路",
-"url": "https://www.baijing.cn/article/57740",
-"published_at": "2026-12-16T07:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "那些借谷爱凌做全球化的品牌们，还好吗？",
-"url": "https://www.baijing.cn/article/57734",
-"published_at": "2026-12-16T07:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "大卖关店“逼”泰国二次降佣？Thaimart趁势截胡",
-"url": "https://www.baijing.cn/article/57733",
-"published_at": "2026-12-16T06:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "Dusk partners with Haribo on 22-piece limited-edition collection",
-"title_zh": "Dusk 与哈瑞宝合作推出22件装限量版系列",
-"url": "https://insidefmcg.com.au/2026/12/16/dusk-partners-with-haribo-on-22-piece-limited-edition-collection",
-"published_at": "2026-12-16T06:00:34Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "Mars ANZ names Ange Cameron as new petcare marketing leader",
-"title_zh": "玛氏澳新公司任命安吉·卡梅伦为新任宠物护理营销负责人",
-"url": "https://insidefmcg.com.au/2026/12/16/mars-anz-names-ange-cameron-as-new-petcare-marketing-leader",
-"published_at": "2026-12-16T05:59:11Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "How to choose the right shipping software for your business",
-"title_zh": "如何为您的企业选择合适的物流软件",
-"url": "https://insideretail.com.au/business/how-to-choose-the-right-shipping-software-for-your-business-202612",
-"published_at": "2026-12-16T05:43:47Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.55
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "Will Woolworths customers return after spending Christmas with rivals?",
-"title_zh": "在与竞争对手共度圣诞节后，伍尔沃思的顾客还会回来吗？",
-"url": "https://insidefmcg.com.au/2026/12/16/will-woolworths-customers-return-after-spending-christmas-with-rivals",
-"published_at": "2026-12-16T05:42:03Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "Stealth Group strikes $69m deal to expand into convenience",
-"title_zh": "Stealth Group达成6900万美元交易，进军便利店领域",
-"url": "https://insidefmcg.com.au/2026/12/16/stealth-group-strikes-69m-deal-to-expand-into-convenience",
-"published_at": "2026-12-16T05:38:32Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "How Elka Collective is targeting ‘the real fashion girl’ in Australia and the US",
-"title_zh": "Elka Collective 如何瞄准澳大利亚和美国的“真正的时尚女孩”",
-"url": "https://insideretail.com.au/business/strategy/how-elka-collective-is-targeting-the-real-fashion-girl-in-australia-and-the-us-202612",
-"published_at": "2026-12-16T05:37:42Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "国产家纺闯美又火了，趣味毛毯卖出107万美元",
-"url": "https://www.baijing.cn/article/57732",
-"published_at": "2026-12-16T05:00:34.657415Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "source": "美国零售科技",
@@ -3169,407 +3889,6 @@
 "cross_platforms": [],
 "cross_market_scores": {
 "us": 0.55
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"source": "澳洲快消零售",
-"title": "‘Leadership is all about the action, not the title’ – Arnotts’ Olivia Noble",
-"title_zh": "“领导力在于行动，而非头衔”——阿诺茨百货的奥利维亚·诺布尔",
-"url": "https://insidefmcg.com.au/2026/12/16/leadership-is-all-about-the-action-not-the-title-arnotts-olivia-noble",
-"published_at": "2026-12-16T04:49:33Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.25
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "What happens when a department store leaves? Here’s one Singapore mall’s answer",
-"title_zh": "当一家百货公司撤离后会发生什么？新加坡某购物中心的做法是这样的",
-"url": "https://insideretail.com.au/sectors/what-happens-when-a-department-store-leaves-heres-tampines-malls-answer-202612",
-"published_at": "2026-12-16T04:01:52Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
-"source": "澳洲中小企业",
-"title": "Going global: Five Trends Australian Exporters Need To Know About In 2027",
-"title_zh": "走向全球：澳大利亚出口商在2027年需要了解的五大趋势",
-"url": "https://dynamicbusiness.com/expert/going-global-five-trends-australian-exporters-need-to-know-about-in-2027",
-"published_at": "2026-12-16T04:00:47Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.2
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"source": "出海行业资讯",
-"title": "义乌夜光粘粘球翻红，TikTok跨境卖家连夜上架",
-"url": "https://www.baijing.cn/article/57731",
-"published_at": "2026-12-16T04:00:34.657415Z",
-"cross_score": 0.53,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "产品/listing 相关变化，关注运营调整",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"卖家",
-"跨境",
-"卖家"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "Universal Store among the growing list of retailers hit by data breaches",
-"title_zh": "随着受数据泄露影响的零售商名单不断扩大，Universal Store也榜上有名",
-"url": "https://insideretail.com.au/digital/security/universal-store-among-the-growing-list-of-retailers-hit-by-data-breaches-202612",
-"published_at": "2026-12-16T03:26:53Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.4
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"source": "澳洲商业",
-"title": "The art of shopping? CJ Hendry brings her colourful blooms to Melbourne in 14-city tour",
-"title_zh": "购物的艺术？CJ·亨德里在14城巡展中将她色彩斑斓的花卉作品带到了墨尔本",
-"url": "https://www.smartcompany.com.au/retail/cj-hendry-flower-shop-colourful-blooms-melbourne-4-city-tour",
-"published_at": "2026-12-16T03:17:04Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"source": "澳洲商业",
-"title": "Neural Notes’ five AI startups to watch in 2027",
-"title_zh": "《Neural Notes》评选的2027年值得关注的五家人工智能初创公司",
-"url": "https://www.smartcompany.com.au/artificial-intelligence/neural-notes-five-ai-startups-to-watch-in-2027",
-"published_at": "2026-12-16T02:30:00Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"source": "澳洲商业",
-"title": "Universal Store confirms data breach involving customers and employees",
-"title_zh": "Universal Store证实发生了一起涉及客户和员工的数据泄露事件",
-"url": "https://www.smartcompany.com.au/retail/universal-store-confirms-data-breach-involving-customers-and-employees",
-"published_at": "2026-12-16T02:01:27Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
-"source": "澳洲中小企业",
-"title": "Fighting AI with AI: Inside Australia's new cybersecurity problem",
-"title_zh": "以AI对抗AI：澳大利亚面临的新网络安全问题内幕",
-"url": "https://dynamicbusiness.com/news/fighting-ai-with-ai-inside-australia-s-new-cybersecurity-problem",
-"published_at": "2026-12-16T02:00:46Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.2
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "Will this be the Christmas of the low-price retailer?",
-"title_zh": "今年会是低价零售商的圣诞节吗？",
-"url": "https://insideretail.com.au/ir-pro/will-this-be-the-christmas-of-the-low-price-retailer-202612",
-"published_at": "2026-12-16T01:39:14Z",
-"cross_score": 0.57,
-"cross_label": "seller_action",
-"cross_sites": [
-"au"
-],
-"cross_why": "卖家操作事项｜命中 retailer｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.45
-},
-"cross_signals": [
-"retailer"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"source": "澳洲零售",
-"title": "In 2027, will Australian retail be ready for the agentic shopper?",
-"title_zh": "到2027年，澳大利亚零售业能否做好迎接“主动型消费者”的准备？",
-"url": "https://www.retailbiz.com.au/latest-news/in-2027-will-australian-retail-be-ready-for-the-agentic-shopper",
-"published_at": "2026-12-16T01:38:28Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.32
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"source": "澳洲零售",
-"title": "Specialty retailers target Australian store expansion",
-"title_zh": "专业零售商瞄准澳大利亚市场，计划扩大门店规模",
-"url": "https://www.retailbiz.com.au/latest-news/specialty-retailers-target-australian-store-expansion",
-"published_at": "2026-12-16T01:26:07Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.32
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"source": "澳洲零售",
-"title": "NSW retail theft reaches 30-year high as incidents exceed 100 a day",
-"title_zh": "新南威尔士州零售盗窃案数量达到30年来最高水平，每日案件数超过100起",
-"url": "https://www.retailbiz.com.au/latest-news/nsw-retail-theft-reaches-30-year-high-as-incidents-exceed-100-a-day",
-"published_at": "2026-12-16T01:14:32Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.32
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"source": "澳洲零售",
-"title": "Criminal gang links probed in Woolworths data breach",
-"title_zh": "伍尔沃思数据泄露事件中涉嫌犯罪团伙的关联正在接受调查",
-"url": "https://www.retailbiz.com.au/latest-news/criminal-gang-links-probed-in-woolworths-data-breach",
-"published_at": "2026-12-16T01:07:22Z",
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.32
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"source": "澳洲商业",
-"title": "Victoria Police launches specialist team to tackle organised retail crime",
-"title_zh": "维多利亚州警方成立专门小组，打击有组织零售犯罪",
-"url": "https://www.smartcompany.com.au/retail/victoria-police-launches-specialist-team-to-tackle-organised-retail-crime",
-"published_at": "2026-12-16T00:44:23Z",
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"source": "澳洲零售",
-"title": "Stitch Fix’s Amy Kohler Sullivan talks brand collabs, private labels and AI",
-"title_zh": "Stitch Fix的艾米·科勒·沙利文谈品牌合作、自有品牌和人工智能",
-"url": "https://insideretail.com.au/business/how-stitch-fixs-amy-kohler-sullivan-got-her-start-in-retail-202612",
-"published_at": "2026-12-16T00:43:58Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 —｜AU",
-"cross_platforms": [],
-"cross_market_scores": {
-"au": 0.4
 },
 "cross_signals": [],
 "cross_evidence": {
@@ -3608,1344 +3927,6 @@
 }
 },
 {
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"source": "Amazon官方聚合",
-"title": "New York City and the Delivery Protection Act",
-"title_zh": "纽约市与《配送保护法》",
-"url": "https://amalert.co.uk/updates/new-york-city-and-the-delivery-protection-act-05a405f1",
-"published_at": "2026-12-15T20:54:12Z",
-"cross_score": 0.2,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {
-"uk": 0.55
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"source": "UK卖家资讯",
-"title": "Santa’s workshop 2026 Toys Secrets Revealed",
-"title_zh": "2026年圣诞老人的工坊：玩具秘密大揭秘",
-"url": "https://channelx.world/2026/12/santas-workshop-2026-toys-secrets-revealed",
-"published_at": "2026-12-15T18:33:37Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [
-"ebay"
-],
-"cross_market_scores": {
-"uk": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "channelx",
-"site_name": "ChannelX",
-"source": "平台新闻",
-"title": "Santa’s workshop 2026 Toys Secrets Revealed",
-"title_zh": "2026年圣诞老人的工坊：玩具秘密大揭秘",
-"url": "https://channelx.world/2026/12/santas-workshop-2026-toys-secrets-revealed",
-"published_at": "2026-12-15T18:33:37Z",
-"cross_score": 0.2,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"source": "UK卖家资讯",
-"title": "Meta’s Muse is only the beginning of AI agents in retail",
-"title_zh": "Meta的Muse只是零售领域人工智能代理的开端",
-"url": "https://channelx.world/2026/12/metas-muse-is-only-the-beginning-of-ai-agents-in-retail",
-"published_at": "2026-12-15T18:26:35Z",
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
-"cross_platforms": [
-"ebay"
-],
-"cross_market_scores": {
-"uk": 0.35
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "channelx",
-"site_name": "ChannelX",
-"source": "平台新闻",
-"title": "Meta’s Muse is only the beginning of AI agents in retail",
-"title_zh": "Meta的Muse只是零售领域人工智能代理的开端",
-"url": "https://channelx.world/2026/12/metas-muse-is-only-the-beginning-of-ai-agents-in-retail",
-"published_at": "2026-12-15T18:26:35Z",
-"cross_score": 0.2,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"source": "Amazon官方聚合",
-"title": "Amazon Now 30-minute delivery expands to more than 300 cities and towns, reaching millions more customers just in time for the holidays",
-"title_zh": "亚马逊“30分钟送达”服务已扩展至300多个城市和城镇，恰逢节日季来临之际，又为数百万新客户提供了服务",
-"url": "https://amalert.co.uk/updates/null",
-"published_at": "2026-12-15T13:00:07Z",
-"cross_score": 1.0,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 amazon｜UK",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {
-"uk": 0.55
-},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"expands"
-],
-"backing": "official_source"
-}
-},
-{
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
-"source": "EU 海关税务",
-"title": "EU-Indonesia Comprehensive Economic Partnership Agreement soon to be applied",
-"title_zh": "《欧盟—印度尼西亚全面经济伙伴关系协定》即将生效",
-"url": "https://taxation-customs.ec.europa.eu/customs/international-affairs/third-countries/indonesia_en",
-"published_at": "2026-12-14T23:00:00Z",
-"cross_score": 0.2,
-"cross_label": "not_cross",
-"cross_sites": [
-"eu"
-],
-"cross_why": "行业动态｜命中 —｜EU",
-"cross_platforms": [],
-"cross_market_scores": {
-"eu": 0.55
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "哈萨克斯坦2027年起跨境电商商品须独立申报，超额征5%关税",
-"url": "https://www.amzdh.com/kjtt/10786.html",
-"published_at": null,
-"cross_score": 0.72,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"跨境",
-"跨境电商",
-"电商",
-"关税"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"税"
-],
-"backing": null
-}
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "亚马逊日本站2027费用新政：降的是配送，涨的是库龄和小件",
-"url": "https://www.amzdh.com/kjtt/10785.html",
-"published_at": null,
-"cross_score": 0.7,
-"cross_label": "fee_logistics",
-"cross_sites": [
-"jp"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"费用"
-],
-"backing": null
-}
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "新站点接连官宣！TikTok Shop即将进军韩国、加拿大",
-"url": "https://www.amzdh.com/kjtt/10784.html",
-"published_at": null,
-"cross_score": 0.84,
-"cross_label": "tiktok",
-"cross_sites": [
-"ca"
-],
-"cross_why": "行业动态｜命中 tiktok shop",
-"cross_platforms": [
-"tiktok shop"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"tiktok shop"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"官宣",
-"新站点"
-],
-"backing": "official_action"
-}
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"source": "跨境头条",
-"title": "新站点来了！亚马逊葡萄牙站Amazon.pt，2027年正式上线",
-"url": "https://www.amzdh.com/kjtt/10783.html",
-"published_at": null,
-"cross_score": 0.78,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon/亚马逊",
-"cross_platforms": [
-"amazon",
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"amazon",
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"上线",
-"新站点"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊公布2027年战略，推出20余项跨境新举措",
-"url": "https://www.amz123.com/kx/Dw3gCaxc",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊/跨境",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"跨境"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"推出"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美国清关协会起诉CBP，要求撤销外国IOR新规",
-"url": "https://www.amz123.com/kx/uZvBZRjw",
-"published_at": null,
-"cross_score": 0.35,
-"cross_label": "policy_update",
-"cross_sites": [
-"us"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.38
-},
-"cross_signals": [
-"清关",
-"清关"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"新规",
-"清关",
-"要求"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "Shopee中国台湾本土店提醒卖家更换绑定银行账户",
-"url": "https://www.amz123.com/kx/Nz3xaxYC",
-"published_at": null,
-"cross_score": 0.45,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 shopee/卖家/卖家",
-"cross_platforms": [
-"shopee"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"shopee",
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "印尼中小微企业部长警告：白牌进口货贴本地标签销售问题引关注",
-"url": "https://www.amz123.com/kx/EhWBosCb",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "泰国批准对入境游客统一收取450泰铢旅游费，单次缴费30天内有效",
-"url": "https://www.amz123.com/kx/K6ReynW8",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "马士基明年1月起下调美加内陆联运紧急燃油附加费，进口干箱降至310美元",
-"url": "https://www.amz123.com/kx/RGZuAD8V",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "马士基公布欧洲四国跨年燃油附加费，比荷卢卡车运输费率9%、波兰8%",
-"url": "https://www.amz123.com/kx/BlanDuP8",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"eu"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [],
-"cross_market_scores": {
-"eu": 0.33
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "马士基调整东南亚十国至非洲九国旺季附加费，40英尺箱每箱1600美元",
-"url": "https://www.amz123.com/kx/FwT8mHz5",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "越南电商2027年增长目标设定为15%-17%，明年起强制推行主播实名认证",
-"url": "https://www.amz123.com/kx/c4phRAFc",
-"published_at": null,
-"cross_score": 0.73,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"电商"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"强制"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "曼谷查扣4座仓库逾7.2万件无TIS认证商品，业主均为中国籍商人",
-"url": "https://www.amz123.com/kx/hAkMw027",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "菲律宾发薪日多家银行与GCash支付中断，卖家回款出现滞留",
-"url": "https://www.amz123.com/kx/FoXPKnhq",
-"published_at": null,
-"cross_score": 0.53,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 卖家/卖家",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "俄罗斯Lenta接入MCP服务器开放AI购物代理，购物车最多支持100项商品",
-"url": "https://www.amz123.com/kx/5YhPKrUz",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "Shopee越南站点2027年1月起增值税恢复10%，佣金升至18.33%",
-"url": "https://www.amz123.com/kx/LaOWrnXE",
-"published_at": null,
-"cross_score": 0.85,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"shopee"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"shopee",
-"增值税"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"佣金",
-"税"
-],
-"backing": "explicit_date"
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "黑五后巴西电商商品价格回升，中位涨幅达8.1%",
-"url": "https://www.amz123.com/kx/UMNbh6zQ",
-"published_at": null,
-"cross_score": 0.73,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"电商"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"黑五"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "速卖通推出Merry Winter促销活动，滑雪品类GMV环比增长310%",
-"url": "https://www.amz123.com/kx/Uv7kvIBO",
-"published_at": null,
-"cross_score": 0.65,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"速卖通"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"速卖通"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"推出"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "泡泡玛特美国首家全球旗舰店将落地纽约第五大道",
-"url": "https://www.amz123.com/kx/N6OC4lWu",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 —｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.18
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "报告：泰国电商2026年规模预计达430亿美元，同比增长20%",
-"url": "https://www.amz123.com/kx/cM1RLwcx",
-"published_at": null,
-"cross_score": 0.53,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"电商"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美国三季度PC出货量下滑13.6%，内存涨价推动营收逆势增长17%",
-"url": "https://www.amz123.com/kx/XW8IfCEL",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.33
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "德国对华机械贸易今年首现逆差，对华贸易逆差达1035亿欧元",
-"url": "https://www.amz123.com/kx/0tduKC3C",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "网络周美国包裹量同比增8.5% FedEx与UPS准时率达99.4%",
-"url": "https://www.amz123.com/kx/4yrnwvCb",
-"published_at": null,
-"cross_score": 0.53,
-"cross_label": "general",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 fedex/ups/包裹｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.18
-},
-"cross_signals": [
-"fedex",
-"ups",
-"包裹"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "TikTok Shop退货异议：2个工作日或15个自然日内提交",
-"url": "https://www.amz123.com/kx/xnBsCsnU",
-"published_at": null,
-"cross_score": 0.45,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "产品/listing 相关变化，关注运营调整",
-"cross_platforms": [
-"tiktok shop"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"tiktok shop",
-"退货"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "俄罗斯拟对跨境电商商品实施强制标识，2029年起涵盖海外直购",
-"url": "https://www.amz123.com/kx/kIuxKHuu",
-"published_at": null,
-"cross_score": 0.65,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 跨境/跨境电商/电商",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"跨境",
-"跨境电商",
-"电商"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"实施",
-"强制"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊：非原厂包装组合套装2027年起禁售",
-"url": "https://www.amz123.com/kx/pAnSTpmv",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"禁售"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "谷歌2027年1月起改版欧洲购物广告，比价平台将争夺整个广告轮播位",
-"url": "https://www.amz123.com/kx/ZEzqIgzO",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"eu"
-],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [],
-"cross_market_scores": {
-"eu": 0.33
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊莱比锡物流中心改为中转仓，员工规模将扩至千人以上",
-"url": "https://www.amz123.com/kx/4bbsGqNV",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "fee_logistics",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"物流"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "欧盟32.5%企业已应用人工智能，较2024年占比翻倍",
-"url": "https://www.amz123.com/kx/qw1PBJSO",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"eu"
-],
-"cross_why": "EU 市场动态，欧洲站卖家关注",
-"cross_platforms": [],
-"cross_market_scores": {
-"eu": 0.18
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "印尼零售媒体广告支出年增17.8% 数字广告2031年达45亿美元",
-"url": "https://www.amz123.com/kx/idUDCsiF",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "11月波兰电商销售额同比增长10.5%，Temu用户规模下滑46%",
-"url": "https://www.amz123.com/kx/tzGDfONJ",
-"published_at": null,
-"cross_score": 0.45,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"temu"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"temu",
-"电商"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "追觅扫地机器人前三季度全球出货量同比增长82.8%",
-"url": "https://www.amz123.com/kx/TPd6EHUW",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "英国要求Meta开放第三方AI智能体接入WhatsApp，竞管局发布临时令",
-"url": "https://www.amz123.com/kx/g39SFFOl",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [
-"uk"
-],
-"cross_why": "UK 市场动态，与英国站业务直接相关",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.18
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "USTR发布美印临时贸易协议声明 印度商品或适用17%附加关税",
-"url": "https://www.amz123.com/kx/NGf6CyHq",
-"published_at": null,
-"cross_score": 0.65,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"关税"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"税"
-],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "调研：76%印尼女性购买美妆首选本地品牌，跨境入局需具备双认证",
-"url": "https://www.amz123.com/kx/K3e06wAS",
-"published_at": null,
-"cross_score": 0.53,
-"cross_label": "listing_product",
-"cross_sites": [],
-"cross_why": "选品上架变化｜命中 跨境",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"跨境"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "印尼11月电商平台网站流量普降，Shopee逆势实现增长",
-"url": "https://www.amz123.com/kx/Y6zxk5Y3",
-"published_at": null,
-"cross_score": 0.45,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [
-"shopee"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"shopee",
-"流量",
-"电商",
-"电商平台"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "法国对Meta处以2.75亿欧元罚款，涉广告验证服务准入限制",
-"url": "https://www.amz123.com/kx/sKorpmlO",
-"published_at": null,
-"cross_score": 0.15,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "营收增长60%！EcoFlow用AI激活全球用户",
-"url": "https://www.cifnews.com/article/190702",
-"published_at": null,
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业趋势/大促节点，提前布局参考",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "小众品类也能卖破亿！广州工厂在这个平台逆袭了",
-"url": "https://www.cifnews.com/article/190697",
-"published_at": null,
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "24家店铺被击中！7幅魔幻画作发起TRO！",
-"url": "https://www.cifnews.com/article/190695",
-"published_at": null,
-"cross_score": 0.53,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 店铺",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"店铺"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "亚马逊的新战略，如何重构卖家的供应链管理方式？",
-"url": "https://www.cifnews.com/article/190694",
-"published_at": null,
-"cross_score": 0.59,
-"cross_label": "seller_action",
-"cross_sites": [],
-"cross_why": "卖家操作事项｜命中 亚马逊/卖家/供应链",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"供应链",
-"卖家"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "千万众筹之后，一把中国椅子如何跨过美国的“最后一公里”？",
-"url": "https://www.cifnews.com/article/190693",
-"published_at": null,
-"cross_score": 0.1,
-"cross_label": "not_cross",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 —｜US",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.18
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "德国做了一年多了，忽然亚马逊说VAT号匹配到一家没听过的公司，让我们去改公司名字或者去修改税务信息。。。",
-"url": "https://www.wearesellers.com/question/127488",
-"published_at": null,
-"cross_score": 0.79,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"vat",
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"vat",
-"税"
-],
-"backing": null
-}
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "发布帖子赢众多好礼，发布 AI 实操/提效类内容倍率翻倍，奖励可累积自由兑换，让优质知识分享收获匹配价值",
-"url": "https://www.wearesellers.com/question/103592",
-"published_at": null,
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "亚马逊广告的建议竞价，到底有没有参考价值？",
-"url": "https://www.wearesellers.com/question/127478",
-"published_at": null,
-"cross_score": 0.59,
-"cross_label": "advertising",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-}
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "2027年日本站销售佣金和亚马逊物流费用调整通知",
-"url": "https://www.wearesellers.com/question/127500",
-"published_at": null,
-"cross_score": 0.71,
-"cross_label": "fee_logistics",
-"cross_sites": [
-"jp"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"佣金",
-"物流",
-"费用"
-],
-"backing": null
-}
-},
-{
-"site_id": "wearesellers",
-"site_name": "知无不言",
-"source": "卖家社区",
-"title": "从让 AI 帮我看广告开始，做着做着成了一套AI工作台，开源了",
-"url": "https://www.wearesellers.com/question/121133",
-"published_at": null,
-"cross_score": 0.05,
-"cross_label": "not_cross",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "none",
-"action": [],
-"backing": null
-}
-},
-{
 "site_id": "amz123_policy",
 "site_name": "AMZ123 政策",
 "source": "平台政策",
@@ -4959,8 +3940,8 @@
 ],
 "cross_why": "费用调整，直接影响利润率",
 "cross_platforms": [
-"fba",
-"亚马逊"
+"亚马逊",
+"fba"
 ],
 "cross_market_scores": {
 "us": 0.3
@@ -5722,6 +4703,1260 @@
 "cross_evidence": {
 "tier": "weak",
 "action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊FBA上线退货回收新入口：卖家可在卖家平台首页查看并报名",
+"url": "https://www.amz-123.com/news/a7c657eb-363f-4dae-accf-91409afe0e2d",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "noise",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"亚马逊",
+"fba"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"fba",
+"亚马逊",
+"卖家",
+"卖家",
+"退货"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊视频验证流程升级：法人须共享屏幕独立操作后台",
+"url": "https://www.amz123.com/kx/urkgJTQ2",
+"published_at": null,
+"cross_score": 0.59,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "亚马逊官方后台更新，留意后台通知",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊美国站新规：2027年1月11日起捆绑商品须由品牌方完成组配",
+"url": "https://www.amz123.com/kx/FWPdPBZW",
+"published_at": null,
+"cross_score": 0.99,
+"cross_label": "policy_update",
+"cross_sites": [
+"us"
+],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"新规"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "MRFR预测：2035年全球电商市场规模将达19.83万亿美元，跨境交易占比升至35%",
+"url": "https://www.amz123.com/kx/6oMN4luE",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "platform_trend",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"跨境",
+"电商"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Shopee印尼第三季度面霜榜：中国品牌Skintific位居第二",
+"url": "https://www.amz123.com/kx/5i56KRWe",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "选品上架变化｜命中 shopee",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "德迅拟收购丹麦FREJA全部股权，拓展北欧公路货运网络",
+"url": "https://www.amz123.com/kx/09djQmsN",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 货运",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"货运"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [
+"收购"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "东南亚电商平台佣金从5%–10%涨至25%–30%，品牌重新评估销售渠道",
+"url": "https://www.amz123.com/kx/hHefsD0l",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"电商",
+"电商平台"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"佣金"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "京东推出个人AI代理JoyAI测试版，打通零售、物流、外卖及第三方服务",
+"url": "https://www.amz123.com/kx/jBdrYd4v",
+"published_at": null,
+"cross_score": 0.35,
+"cross_label": "domestic_ecommerce_noise",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "荷兰三季度中国网店购物量同比下降43%，支出降至8000万欧元",
+"url": "https://www.amz123.com/kx/tShVNhL5",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Shopee越南站公布2027年元旦运营安排 三方仓与本地卖家适用",
+"url": "https://www.amz123.com/kx/4xdbNyTh",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 shopee/卖家/卖家",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "东方海外一周锁定27艘船：12艘新造订购、15艘租入",
+"url": "https://www.amz123.com/kx/ssEYrWND",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "TikTok Shop印尼将自2027年起对联盟佣金代扣0.5%所得税",
+"url": "https://www.amz123.com/kx/KmiHc25c",
+"published_at": null,
+"cross_score": 0.65,
+"cross_label": "tiktok",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [
+"tiktok shop"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"tiktok shop"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"佣金",
+"税"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "越南年内下架超11.8万件商品，封禁3.1万余家店铺",
+"url": "https://www.amz123.com/kx/XYlWZWSf",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 店铺",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"店铺"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"下架"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Shopee马来西亚推出共付优惠券计划 卖家与平台各承担50%成本",
+"url": "https://www.amz123.com/kx/mlBJF6It",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "noise",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 shopee/卖家/卖家",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee",
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Lotmi官方辟谣：GLS仓库停发消息不实",
+"url": "https://www.amz123.com/kx/86KAjYsN",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "空中云汇升级Billing计费产品，推出多维定价与自动算税功能",
+"url": "https://www.amz123.com/kx/neJh9e9w",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "全球港口10月吞吐量达1789万TEU创历史新高，CTS价格指数小幅回落",
+"url": "https://www.amz123.com/kx/s9F8IW0s",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "2027年起俄罗斯对进口商品征22%增值税，速卖通切换4PL物流模式",
+"url": "https://www.amz123.com/kx/kga7Tftr",
+"published_at": null,
+"cross_score": 0.57,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [
+"速卖通"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"速卖通",
+"增值税",
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流",
+"税"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "泰国商标快速注册周期缩至六个月，须在线一次性提交",
+"url": "https://www.amz123.com/kx/CGHlLsju",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "俄罗斯DPD卖家自配送模式收入增长4.2倍，重货大件成主要品类",
+"url": "https://www.amz123.com/kx/gHZJebcM",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"卖家",
+"卖家",
+"dpd"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "数码卷尺TikTok美区30天销售额达155万美元，涨价后日销仍超900把",
+"url": "https://www.amz123.com/kx/qRAr8fDG",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.33
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "无App智能猫砂盆30天在TikTok美区销售额达90万美元",
+"url": "https://www.amz123.com/kx/PVhuZTUv",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "UPS在欧洲首阶段部署RFID包裹追踪技术，法德客户率先受益",
+"url": "https://www.amz123.com/kx/xYoPUUV9",
+"published_at": null,
+"cross_score": 0.57,
+"cross_label": "general",
+"cross_sites": [
+"eu"
+],
+"cross_why": "行业动态｜命中 ups/包裹/追踪｜EU",
+"cross_platforms": [],
+"cross_market_scores": {
+"eu": 0.18
+},
+"cross_signals": [
+"ups",
+"包裹",
+"追踪"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊推出拉美速通计划，面向3000个中国品牌",
+"url": "https://www.amz123.com/kx/QbR4gNUh",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "选品上架变化｜命中 亚马逊",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"推出"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "瑞士圣诞玩具平均预算下降16%至357瑞郎，黑五当天购买比例创新高",
+"url": "https://www.amz123.com/kx/MZqXnk1x",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国参议院通过法案，拟禁中国汽车在美销售制造至2042年",
+"url": "https://www.amz123.com/kx/HF2pVT8G",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "德国社媒广告支出三年增长55%，传统信息流广告效力趋弱",
+"url": "https://www.amz123.com/kx/glgZdvZt",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "巴西AI购物推荐榜出炉，美客多以36%提及率居首",
+"url": "https://www.amz123.com/kx/nK7kPI1u",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 美客多",
+"cross_platforms": [
+"美客多"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"美客多"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "俄罗斯Yandex中小企业广告主数量增长33.9%",
+"url": "https://www.amz123.com/kx/PQAuWd6C",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "广告政策/工具变化，影响投放策略",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国取消对哥伦比亚部分商品加征关税，涉及出口额约21亿美元",
+"url": "https://www.amz123.com/kx/RRfTKTsa",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [
+"us"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "泰国内阁批准对铁钢铜铝废料征收50%出口关税",
+"url": "https://www.amz123.com/kx/c2iKbVe8",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Naver拟投1万亿韩元建设物流体系，2027年底覆盖首尔凌晨配送",
+"url": "https://www.amz123.com/kx/yHBadJZW",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "MSC、达飞上调欧线运价，北非大柜至10500美元",
+"url": "https://www.amz123.com/kx/tMbW28Vb",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美公布301调查拟议措施 部分商品或加征最高40%关税",
+"url": "https://www.amz123.com/kx/rcshoRRV",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊启动印度商品出口计划，首批落地阿联酋市场",
+"url": "https://www.amz123.com/kx/Ap1zXd7e",
+"published_at": null,
+"cross_score": 0.51,
+"cross_label": "platform_trend",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "eBay托管运输计划2027年起扩展至时尚、珠宝及手表品类",
+"url": "https://www.amz123.com/kx/VlBc3nnN",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 ebay",
+"cross_platforms": [
+"ebay"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"ebay"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "泡泡玛特纽约第五大道开设美国首家全球旗舰店",
+"url": "https://www.amz123.com/kx/1Rm79U4O",
+"published_at": null,
+"cross_score": 0.15,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Allegro官仓放宽电池入仓限制并扩容，2027年1月起包装不合规将予退回",
+"url": "https://www.amz123.com/kx/BsxpjREJ",
+"published_at": null,
+"cross_score": 0.85,
+"cross_label": "policy_update",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"allegro"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"合规"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"合规"
+],
+"backing": "explicit_date"
+}
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "亚马逊2027战略落地厦门：跨境电商进入\"一键全球\"时代",
+"url": "https://www.amzdh.com/kjtt/10790.html",
+"published_at": null,
+"cross_score": 0.58,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 亚马逊/跨境/跨境电商",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"跨境",
+"跨境电商",
+"电商"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "欧盟要收\"第三项费用\"了！直邮小包再挨一刀，海外仓或成最大赢家",
+"url": "https://www.amzdh.com/kjtt/10789.html",
+"published_at": null,
+"cross_score": 0.76,
+"cross_label": "policy_update",
+"cross_sites": [
+"eu"
+],
+"cross_why": "费用调整，直接影响利润率",
+"cross_platforms": [],
+"cross_market_scores": {
+"eu": 0.38
+},
+"cross_signals": [
+"海外仓"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"费用"
+],
+"backing": null
+}
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "Qoo10日本站11月香水榜出炉，LUAFEE包揽冠亚军",
+"url": "https://www.amzdh.com/kjtt/10788.html",
+"published_at": null,
+"cross_score": 0.0,
+"cross_label": "not_cross",
+"cross_sites": [
+"jp"
+],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"source": "跨境头条",
+"title": "南非\"国民银行\"Capitec联手Mama Money，转账手续费直降超50%",
+"url": "https://www.amzdh.com/kjtt/10787.html",
+"published_at": null,
+"cross_score": 0.0,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "面向Amazon亚马逊卖家 OA Flex 产品发布会在厦门正式启动：以数据构建信用，驱动跨境电商可持续增长",
+"url": "https://www.cifnews.com/article/190715",
+"published_at": null,
+"cross_score": 0.61,
+"cross_label": "listing_product",
+"cross_sites": [],
+"cross_why": "产品/listing 相关变化，关注运营调整",
+"cross_platforms": [
+"亚马逊",
+"amazon"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"amazon",
+"亚马逊",
+"卖家",
+"跨境",
+"跨境电商",
+"卖家",
+"电商"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "中国卖家不到2成！安克在这里半年拿下5.68亿",
+"url": "https://www.cifnews.com/article/190714",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 卖家/卖家",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "独立站月访问百万、复购率18%：清闲智能的海外DTC样本",
+"url": "https://www.cifnews.com/article/190713",
+"published_at": null,
+"cross_score": 0.53,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 独立站",
+"cross_platforms": [
+"独立站"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"独立站"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "无绳锂电占比首超60%，美国千亿草坪与户外设备赛道再洗牌！",
+"url": "https://www.cifnews.com/article/190712",
+"published_at": null,
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "爆款不只是旺季限定！工贸老板在Shopee全托管，年销数十万件手表",
+"url": "https://www.cifnews.com/article/190711",
+"published_at": null,
+"cross_score": 0.65,
+"cross_label": "platform_trend",
+"cross_sites": [],
+"cross_why": "行业趋势/大促节点，提前布局参考",
+"cross_platforms": [
+"shopee"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"shopee",
+"爆款"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"旺季"
+],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "13次卖断货！上市不到一年，这款AI儿童打印机被巨头收购",
+"url": "https://www.cifnews.com/article/190709",
+"published_at": null,
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "操作违规！警惕品牌滥用！",
+"url": "https://www.cifnews.com/article/190708",
+"published_at": null,
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [],
+"cross_why": "行业动态｜未命中具体规则，需结合原文判断",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "赛维的性感内衣，在美国爆单",
+"url": "https://www.cifnews.com/article/190707",
+"published_at": null,
+"cross_score": 0.1,
+"cross_label": "not_cross",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 —｜US",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [],
+"cross_evidence": {
+"tier": "none",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "单干亚马逊1一年，每月平均算下来净利润1w左右，但是整体大盘算下来亏损10w，有大佬帮忙分享一下原因吗？",
+"url": "https://www.wearesellers.com/question/127493",
+"published_at": null,
+"cross_score": 0.45,
+"cross_label": "general",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 亚马逊",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": null
+}
+},
+{
+"site_id": "wearesellers",
+"site_name": "知无不言",
+"source": "卖家社区",
+"title": "被亚马逊新版AI客服逼疯？隐藏路径一键切回旧版开Case页面！这个方法特别适合处理FBA货件异常、转仓申请、账号申诉等AI解决不了的疑难杂症",
+"url": "https://www.wearesellers.com/question/125468",
+"published_at": null,
+"cross_score": 0.79,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "账号安全类信号，涉及封号/申诉风险",
+"cross_platforms": [
+"亚马逊",
+"fba"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"fba",
+"亚马逊",
+"客服"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"申诉"
+],
 "backing": null
 }
 }
