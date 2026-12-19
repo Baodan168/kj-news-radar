@@ -1,177 +1,116 @@
 {
-  "generated_at": "2026-12-18T01:23:31.661662+00:00",
+  "generated_at": "2026-12-19T01:16:08Z",
   "items": [
+    {
+      "url": "https://www.gov.uk/guidance/product-safety-advice-for-businesses",
+      "tier": "normal",
+      "sites": ["uk"],
+      "topic": "产品安全",
+      "action": "核查UK在售品安全文件与警示标识"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/trade-specialised-committee-on-administrative-co-operation-in-vat-and-recovery-of-taxes-and-duties-third-meeting",
+      "tier": "normal",
+      "sites": ["uk"],
+      "topic": "VAT政策",
+      "action": ""
+    },
+    {
+      "url": "https://www.gov.uk/hmrc-internal-manuals/civil-evasion-penalties-for-customs-excise-and-vat",
+      "tier": "high",
+      "sites": ["uk"],
+      "topic": "海关罚则",
+      "action": "核查清关申报资料，避免逃税罚则风险",
+      "timeline": ["12-15 英国海关民事罚款上限升至1万英镑", "12-19 HMRC逃税罚则手册再次更新"],
+      "brief": "海关逃税民事处罚执行趋严，申报不实罚款上限已升至1万英镑"
+    },
     {
       "url": "https://www.gov.uk/hmrc-internal-manuals/tax-compliance-risk-management",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
+      "sites": ["uk"],
       "topic": "税务合规",
       "action": ""
     },
     {
       "url": "https://www.gov.uk/guidance/customs-declaration-service-service-availability-and-issues",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
+      "sites": ["uk"],
       "topic": "报关服务",
       "action": ""
     },
     {
       "url": "https://www.gov.uk/guidance/national-regulation-enforcement-services",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
-      "topic": "法规执法",
+      "sites": ["uk"],
+      "topic": "执法监管",
       "action": ""
     },
     {
       "url": "https://www.gov.uk/guidance/tax-agents-handbook",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
+      "sites": ["uk"],
       "topic": "税务代理",
       "action": ""
     },
     {
       "url": "https://www.gov.uk/hmrc-internal-manuals/sharepoint-tax-manuals-test-site",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
-      "topic": "税务手册",
+      "sites": ["uk"],
+      "topic": "手册维护",
       "action": ""
     },
     {
       "url": "https://www.gov.uk/guidance/proving-originating-status-and-claiming-a-reduced-rate-of-customs-duty-for-trade-between-the-uk-and-eu",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
-      "topic": "关税减免",
-      "action": "欧向发货核查原产地申报"
+      "sites": ["uk", "eu"],
+      "topic": "原产地关税",
+      "action": "核查UK发EU货件原产地证明文件"
     },
     {
       "url": "https://www.gov.uk/guidance/threaded-rods-tariff-notice-13",
       "tier": "normal",
-      "sites": [
-        "uk"
-      ],
+      "sites": ["uk"],
       "topic": "关税公告",
       "action": ""
     },
     {
-      "url": "https://www.amz123.com/kx/FWPdPBZW",
+      "url": "https://taxation-customs.ec.europa.eu/news/sharing-knowledge-and-innovation-european-commission-conference-explores-ai-customs-education-2026-12-18_en",
       "tier": "normal",
-      "sites": [],
-      "topic": "捆绑新规",
-      "action": "",
-      "timeline": [
-        "12-13 捆绑新政首次披露",
-        "12-14 政策细则引发热议",
-        "12-17 卖家咨询实施细节",
-        "12-18 条目再次出现"
-      ],
-      "brief": "无实质新进展，持续关注"
-    },
-    {
-      "url": "https://www.gov.uk/hmrc-internal-manuals/tax-credits-manual",
-      "tier": "normal",
-      "sites": [
-        "uk"
-      ],
-      "topic": "税收抵免",
-      "action": ""
-    },
-    {
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2846",
-      "tier": "normal",
-      "sites": [
-        "eu"
-      ],
-      "topic": "欧盟VAT",
+      "sites": ["eu"],
+      "topic": "海关AI",
       "action": ""
     },
     {
       "url": "https://www.amz123.com/kx/nmcTE5Rz",
-      "tier": "normal",
-      "sites": [
-        "uk",
-        "au"
-      ],
-      "topic": "FFO全球履约",
-      "action": "评估英澳接入FFO试运营",
-      "timeline": [
-        "12-15 开售即全球战略发布",
-        "12-16 战略细则及20余项举措",
-        "12-17 2027跨境举措公布",
-        "12-18 FFO三国试运营确认"
-      ],
-      "brief": "无实质新进展，持续关注"
+      "tier": "high",
+      "sites": ["uk", "au"],
+      "topic": "物流新模式",
+      "action": "评估FFO直发对UK/AU补货成本影响",
+      "timeline": ["12-15 亚马逊发布开售即全球战略", "12-16 同步推出20余项创新举措", "12-18 首批日澳英三站试运营", "12-18 官方称仓储成本最高降45%"],
+      "brief": "FFO进入UK/AU试运营，官方称仓储成本最高降45%，补货模式可评估切换"
     },
     {
-      "url": "https://channelx.world/2026/12/amazon-autos-expands-uk-marketplace-with-nissan-hendy-and-lookers",
-      "tier": "normal",
-      "sites": [
-        "uk"
-      ],
-      "topic": "亚马逊汽车",
-      "action": "",
-      "timeline": [
-        "12-17 汽车业务扩张首报",
-        "12-18 条目再次出现"
-      ],
-      "brief": "无实质新进展，持续关注"
+      "url": "https://www.cifnews.com/article/190760",
+      "tier": "high",
+      "sites": ["eu"],
+      "topic": "EUDR合规",
+      "action": "排查EU店木制品/橡胶/皮革类SKU",
+      "timeline": ["12-18 EUDR合规排查指南发布", "12-19 指南持续发酵并被多渠道转载"],
+      "brief": "EU店涉及木制品、橡胶、皮革SKU须完成EUDR尽职调查文件，未合规有下架风险"
     },
     {
-      "url": "https://www.amz123.com/kx/BsxpjREJ",
+      "url": "https://www.cifnews.com/article/190767",
       "tier": "normal",
       "sites": [],
-      "topic": "电池入仓",
-      "action": "",
-      "timeline": [
-        "12-17 官仓电池新政首报",
-        "12-18 条目再次出现"
-      ],
-      "brief": "无实质新进展，持续关注"
+      "topic": "专利投诉",
+      "action": ""
     },
     {
-      "url": "https://www.amz123.com/kx/fn1Px17C",
+      "url": "https://www.cifnews.com/article/190765",
       "tier": "normal",
-      "sites": [
-        "uk",
-        "au"
-      ],
-      "topic": "FFO轻量试销",
-      "action": "评估小批量直发英澳三站",
-      "timeline": [
-        "12-15 开售即全球战略发布",
-        "12-16 战略细则及20余项举措",
-        "12-17 2027跨境举措公布",
-        "12-18 FFO三国试运营确认"
-      ],
-      "brief": "无实质新进展，持续关注"
-    },
-    {
-      "url": "https://www.amz123.com/kx/yONyVXhb",
-      "tier": "normal",
-      "sites": [
-        "uk",
-        "au"
-      ],
-      "topic": "仓储成本",
-      "action": "测算英澳仓储成本空间",
-      "timeline": [
-        "12-15 开售即全球战略发布",
-        "12-16 战略细则及20余项举措",
-        "12-17 2027跨境举措公布",
-        "12-18 FFO三国试运营确认"
-      ],
-      "brief": "无实质新进展，持续关注"
+      "sites": ["uk", "eu", "au"],
+      "topic": "后台功能",
+      "action": ""
     }
   ]
 }
