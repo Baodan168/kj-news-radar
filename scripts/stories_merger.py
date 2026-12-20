@@ -30,11 +30,24 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-__all__ = ["merge_stories", "title_similarity", "classify_stories"]
+__all__ = ["merge_stories", "title_similarity", "classify_stories",
+           "is_roundup_title", "compute_heat"]
 
 # CJK 统一表意文字(含扩展A) + 假名 + 谚文, 覆盖中日韩标题
-_CJK_RUN_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]+")
+_CJK_RUN_RE = re.compile(r"[㐀-䶿一-鿿぀-ヿ가-힯]+")
 _ASCII_WORD_RE = re.compile(r"[a-z0-9]+")
+
+# 汇总稿信号（借鉴 AIHOT ROUNDUP 概念）：标题本身就是"多事件打包"的条目，
+# 不单独成事件，只挂到它提到的具体事件下。
+_ROUNDUP_RE = re.compile(
+    r"(跨境|亚马逊)?(早报|晚报|日报|周报|月报|旬报)|"
+    r"汇总|盘点|合集|一览|榜单|速览|快讯汇总|回顾|"
+    r"roundup|digest|weekly digest|recap|top \d+|best of"
+)
+
+# 汇总稿挂事件时用的宽松阈值：它标题长、事件词密度低，
+# 用主阈值 0.35 几乎永远挂不上，放宽到 0.18 后靠实体重合/同段词命中。
+ROUNDUP_ATTACH_THRESHOLD = 0.18
 
 # 排序哨兵: 无时间戳的条目排在最后
 _TIME_MAX = datetime.max.replace(tzinfo=timezone.utc)
@@ -229,6 +242,11 @@ def _source_key(item: dict[str, Any]) -> str:
     return str(item.get("site_id") or item.get("site_name") or "unknown")
 
 
+def is_roundup_title(title: str) -> bool:
+    """标题是否为"多事件打包"的汇总稿（早报/周报/合集/roundup 类）。"""
+    return bool(_ROUNDUP_RE.search(str(title or "")))
+
+
 def merge_stories(
     items: list[dict[str, Any]],
     similarity_threshold: float = 0.35,
@@ -248,6 +266,7 @@ def merge_stories(
     tokens_zh = [_tokenize(str(it.get("title_zh") or "")) for it in items]
     ents = [_entity_set(it.get("title") or "") for it in items]
     times = [_event_time(it) for it in items]
+    is_roundup = [is_roundup_title(it.get("title") or "") for it in items]
     window = timedelta(hours=window_hours)
 
     # ---- union-find: 相似 且 在窗口内 => 连边; 链式传递 ----
@@ -275,12 +294,15 @@ def merge_stories(
                 continue
             if times[i] and times[j] and abs(times[i] - times[j]) > window:
                 continue
-            if _similar_enough(tokens[i], tokens[j], ents[i], ents[j],
-                               similarity_threshold):
+            # 汇总稿挂事件：一方是汇总稿一方是具体报道时放宽阈值，
+            # 两边都是汇总稿维持主阈值（两个早报互相不该合并）
+            thr = ROUNDUP_ATTACH_THRESHOLD if is_roundup[i] != is_roundup[j] \
+                else similarity_threshold
+            if _similar_enough(tokens[i], tokens[j], ents[i], ents[j], thr):
                 union(i, j)
             elif (tokens_zh[i] and tokens_zh[j]
                   and _similar_enough(tokens_zh[i], tokens_zh[j], ents[i], ents[j],
-                                      similarity_threshold)):
+                                      thr)):
                 union(i, j)
 
     clusters: dict[int, list[int]] = {}
@@ -332,6 +354,9 @@ def merge_stories(
                     seen_sources[key] = str(it.get("site_name") or it.get("site_id") or key)
 
             seg_times = [times[k] for k in seg if times[k] is not None]
+            # kind: roundup = 全部成员都是汇总稿（纯早报/合集不单独成事件，
+            # 不进精选）；混有具体报道的事件归为 event
+            all_roundup = all(is_roundup[k] for k in seg)
             stories.append({
                 "story_id": hashlib.sha1(primary_title.encode("utf-8")).hexdigest()[:12],
                 "primary_title": primary_title,
@@ -345,6 +370,7 @@ def merge_stories(
                 "source_names": list(seen_sources.values()),
                 "max_score": max(_score(it) for it in seg_items),
                 "category": primary_item.get("cross_label"),
+                "kind": "roundup" if all_roundup else "event",
                 "items": seg_items,
                 "earliest_time": _iso(min(seg_times)) if seg_times else None,
                 "latest_time": _iso(max(seg_times)) if seg_times else None,
@@ -353,6 +379,87 @@ def merge_stories(
     stories.sort(key=lambda s: (s["max_score"], s["source_count"], s["item_count"]),
                  reverse=True)
     return stories
+
+
+# ---------------------------------------------------------------------------
+# 事件热度（借鉴 AIHOT hot 算法 heat-v1：48h 窗口 / 24h 半衰期 / 独立来源计一次）
+# ---------------------------------------------------------------------------
+
+HEAT_WINDOW_HOURS = 48
+HEAT_HALF_LIFE_HOURS = 24.0
+HEAT_TREND_COMPARE_HOURS = 6.0
+
+
+def _heat_contrib(age_hours: float) -> float:
+    """半衰期衰减：每 24h 热度减半。"""
+    return 2.0 ** (-age_hours / HEAT_HALF_LIFE_HOURS)
+
+
+def compute_heat(stories: list[dict[str, Any]],
+                 now: datetime | None = None) -> None:
+    """就地给每个故事补充热度字段（热力学口径见模块顶部）。
+
+    - heat: 48h 窗口内，每个独立来源只计一次，按该来源最新证据的距今时间
+      做 24h 半衰期衰减后求和
+    - participant_count: 48h 窗口内的独立来源数
+    - heat_trend / heat_badges: 与 6 小时前的快照对比（对比窗口 54h：现在
+      已掉出 48h 窗口但 6h 前还在的证据也计入快照），涨得快标 up/surge，
+      6h 前有热度现在归零标 down，6h 内才出现的新证据标 new
+    不改 stories 的排序（排序仍由 max_score 决定，热度是独立维度）。
+    """
+    now = now or datetime.now(timezone.utc)
+    for st in stories:
+        items = st.get("items", [])
+        latest_by_source: dict[str, datetime] = {}
+        prev_by_source: dict[str, datetime] = {}
+        for it in items:
+            t = _event_time(it)
+            if t is None:
+                continue
+            age = (now - t).total_seconds() / 3600.0
+            if age < 0:
+                continue
+            key = _source_key(it)
+            if age <= HEAT_WINDOW_HOURS:
+                if key not in latest_by_source or t > latest_by_source[key]:
+                    latest_by_source[key] = t
+            if HEAT_TREND_COMPARE_HOURS < age <= HEAT_WINDOW_HOURS + HEAT_TREND_COMPARE_HOURS:
+                if key not in prev_by_source or t > prev_by_source[key]:
+                    prev_by_source[key] = t
+
+        heat = sum(_heat_contrib((now - t).total_seconds() / 3600.0)
+                   for t in latest_by_source.values())
+        heat_prev = sum(_heat_contrib(
+            (now - t).total_seconds() / 3600.0 - HEAT_TREND_COMPARE_HOURS)
+            for t in prev_by_source.values())
+
+        participants = len(latest_by_source)
+        if participants == 0 and heat_prev <= 0:
+            st["heat"] = 0.0
+            st["participant_count"] = 0
+            st["heat_trend"] = "flat"
+            st["heat_badges"] = []
+            continue
+
+        if heat <= 0:
+            trend, badges = "down", []          # 6h 前有热度，现在掉出窗口
+        elif heat_prev <= 0:
+            trend, badges = "new", ["new"]      # 6h 内才出现的新证据
+        else:
+            ratio = heat / heat_prev
+            if ratio >= 1.5:
+                trend, badges = "up", ["surge", "rising"]
+            elif ratio >= 1.2:
+                trend, badges = "up", ["rising"]
+            elif ratio <= 0.8:
+                trend, badges = "down", []
+            else:
+                trend, badges = "flat", []
+
+        st["heat"] = round(heat, 2)
+        st["participant_count"] = participants
+        st["heat_trend"] = trend
+        st["heat_badges"] = badges
 
 
 if __name__ == "__main__":
@@ -501,6 +608,90 @@ if __name__ == "__main__":
                              "url": "https://x/1", "published_at": ago(1.0),
                              "cross_score": 0.9, "cross_label": "general"}])
     assert len(single) == 1 and single[0]["item_count"] == 1
+
+    # ---- ROUNDUP：汇总稿挂事件，不单独成事件 ----
+    print("== roundup 检测 ==")
+    ru_items = [
+        # 汇总稿应挂到下面的具体事件故事里
+        {"title": "跨境早报：亚马逊美国站FBA仓储费用调整与物流新规", "site_id": "amz123",
+         "site_name": "AMZ123", "url": "https://x/ru1",
+         "published_at": at_off(B, 1.0), "first_seen_at": at_off(B, 1.0),
+         "cross_score": 0.62, "cross_label": "policy_update"},
+        {"title": "亚马逊宣布调整美国站FBA仓储费用标准", "site_id": "amzdh",
+         "site_name": "AMZDH", "url": "https://x/ru2",
+         "published_at": at_off(B, 0.5), "first_seen_at": at_off(B, 0.5),
+         "cross_score": 0.85, "cross_label": "policy_update"},
+        # 纯汇总稿：无具体事件可挂，单独成故事但 kind=roundup
+        {"title": "跨境日报：本周跨境要闻大盘点", "site_id": "cifnews",
+         "site_name": "雨果跨境", "url": "https://x/ru3",
+         "published_at": at_off(B, 2.0), "first_seen_at": at_off(B, 2.0),
+         "cross_score": 0.55, "cross_label": "general"},
+    ]
+    assert is_roundup_title(ru_items[0]["title"]) and is_roundup_title(ru_items[2]["title"])
+    assert not is_roundup_title(ru_items[1]["title"]), "具体报道不应被判为汇总稿"
+    ru_stories = merge_stories(ru_items)
+    assert len(ru_stories) == 2, f"早报应挂到事件故事, 应剩2个故事, 实得{len(ru_stories)}"
+    ru_event = next(s for s in ru_stories if s["item_count"] == 2)
+    assert not is_roundup_title(ru_event["primary_title"]) or \
+        any(not is_roundup_title(it["title"]) for it in ru_event["items"])
+    assert ru_event["kind"] == "event", "挂了具体报道的故事应为 event"
+    ru_only = next(s for s in ru_stories if s["item_count"] == 1)
+    assert ru_only["kind"] == "roundup", "纯汇总稿故事应标 roundup"
+    # 两个互不相干的早报不得互相合并（同为 roundup 维持主阈值）
+    two_ru = merge_stories([
+        {"title": "跨境早报：亚马逊FBA费用调整", "site_id": "a", "url": "https://x/1",
+         "published_at": at_off(B, 1.0), "first_seen_at": at_off(B, 1.0),
+         "cross_score": 0.6, "cross_label": "general"},
+        {"title": "跨境早报：欧盟GPSR合规新规盘点", "site_id": "b", "url": "https://x/2",
+         "published_at": at_off(B, 1.5), "first_seen_at": at_off(B, 1.5),
+         "cross_score": 0.6, "cross_label": "general"},
+    ])
+    assert len(two_ru) == 2, f"两个不相干早报不应合并, 实得{len(two_ru)}"
+    assert all(s["kind"] == "roundup" for s in two_ru)
+
+    # ---- 热度：48h 窗口 / 24h 半衰期 / 独立来源计一次 / 6h 趋势 ----
+    print("== compute_heat ==")
+    heat_items = [
+        # 事件1：2 源，证据 4h 前 → heat=2×0.5^(4/24)≈1.78，6h 前无证据→new
+        {"title": "亚马逊美国站FBA费用调整", "site_id": "amz123", "site_name": "AMZ123",
+         "url": "https://x/h1", "published_at": ago(4), "first_seen_at": ago(4),
+         "cross_score": 0.8, "cross_label": "policy_update"},
+        {"title": "亚马逊美国站FBA费用调整", "site_id": "cifnews", "site_name": "雨果跨境",
+         "url": "https://x/h2", "published_at": ago(4.5), "first_seen_at": ago(4.5),
+         "cross_score": 0.7, "cross_label": "policy_update"},
+        # 事件2：2 源，证据 20h 前 → 稳定衰减比值 2^(-6/24)≈0.84，未掉出窗口算 flat
+        {"title": "欧盟GPSR合规新规生效", "site_id": "amzdh", "site_name": "AMZDH",
+         "url": "https://x/h3", "published_at": ago(20), "first_seen_at": ago(20),
+         "cross_score": 0.7, "cross_label": "compliance_deadline"},
+        {"title": "欧盟GPSR合规新规生效", "site_id": "ennews", "site_name": "亿恩网",
+         "url": "https://x/h4", "published_at": ago(20.5), "first_seen_at": ago(20.5),
+         "cross_score": 0.6, "cross_label": "compliance_deadline"},
+        # 事件4：证据 50h 前 → 现掉出 48h 窗口，6h 前快照还有热度 → down
+        {"title": "亚马逊欧洲站VAT申报新规发布", "site_id": "t4", "site_name": "T4",
+         "url": "https://x/h6", "published_at": ago(50), "first_seen_at": ago(50),
+         "cross_score": 0.6, "cross_label": "policy_update"},
+        # 事件3：55h 前的旧事 → 超出对比窗口，零热度
+        {"title": "亚马逊日本站佣金费率上调", "site_id": "t3", "site_name": "T3",
+         "url": "https://x/h5", "published_at": ago(55), "first_seen_at": ago(55),
+         "cross_score": 0.6, "cross_label": "policy_update"},
+    ]
+    h_stories = merge_stories(heat_items)
+    compute_heat(h_stories, now)
+    for s in h_stories:
+        print(f"  [{s['primary_title'][:20]}] heat={s['heat']} "
+              f"participants={s['participant_count']} trend={s['heat_trend']}")
+    st1 = next(s for s in h_stories if "FBA费用" in s["primary_title"])
+    assert abs(st1["heat"] - 2 * 2 ** (-4.5 / 24)) < 0.2, f"事件1 热度算错: {st1['heat']}"
+    assert st1["participant_count"] == 2
+    assert st1["heat_trend"] == "new", f"6h 前无证据应为 new: {st1['heat_trend']}"
+    st2 = next(s for s in h_stories if "GPSR" in s["primary_title"])
+    assert st2["heat_trend"] == "flat", f"20h 稳定衰减应为 flat: {st2['heat_trend']}"
+    assert st2["participant_count"] == 2
+    st4 = next(s for s in h_stories if "VAT" in s["primary_title"])
+    assert st4["heat_trend"] == "down", f"掉出 48h 窗口应为 down: {st4['heat_trend']}"
+    assert st4["heat"] == 0.0 and st4["participant_count"] == 0
+    st3 = next(s for s in h_stories if "日本站" in s["primary_title"])
+    assert st3["heat"] == 0.0 and st3["participant_count"] == 0, "超 54h 对比窗口应零热度"
 
     print("ALL TESTS PASSED")
 
