@@ -2496,6 +2496,7 @@ OPP_LABELS = {"platform_trend", "listing_product", "advertising",
 DIGEST_MAIN_ENTRIES = 5      # 正文：头条1 + 看点4
 DIGEST_FLASH_ENTRIES = 8     # 快讯上限
 DIGEST_POLICY_WINDOW_DAYS = 30  # 政策提醒：近 30 天内生效
+DIGEST_POLICY_CANDIDATE_DAYS = 90  # 政策候选分发：近 90 天到期（与日历宽限口径一致）
 
 _LABEL_ZH = {
     "policy_update": "政策", "compliance_deadline": "合规",
@@ -2581,10 +2582,23 @@ def build_daily_digest(items_cross: list[dict[str, Any]],
         "risk": risk,
         "opportunity": opp,
         "policy": policy,
-        # 当日政策候选（待确认）：只推未入 seed 的，已入日历的不重复提醒
-        "policy_candidates": [c for c in (policy_candidates or [])
-                              if not c.get("in_seed")],
+        # 当日政策候选（待确认）：只推未入 seed 的 + 近 90 天内到期的
+        # （与日历宽限口径一致，远期生效日期不进日报防刷屏）
+        "policy_candidates": [
+            c for c in (policy_candidates or [])
+            if not c.get("in_seed")
+            and _candidate_within_days(c, now, DIGEST_POLICY_CANDIDATE_DAYS)
+        ],
     }
+
+
+def _candidate_within_days(cand: dict[str, Any], now: datetime, days: int) -> bool:
+    """候选日期是否落在 (今天, 今天+days] 内（解析失败按保留处理）。"""
+    try:
+        d = date.fromisoformat(str(cand.get("extracted_date") or ""))
+    except ValueError:
+        return True
+    return (d - now.date()).days <= days
 
 
 def render_daily_digest_md(digest: dict[str, Any]) -> str:
