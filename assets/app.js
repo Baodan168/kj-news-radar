@@ -65,7 +65,7 @@ function intentBadgeOf(labelOrCategory) {
 function dimensionBadgeOf(it) {
   const dim = it.cross_dimension;
   if (!dim || !DIM_EMOJI[dim]) return "";
-  return `<span class="dim-badge">${DIM_EMOJI[dim]}${esc(dim)}</span>`;
+  return `<span class="dim-badge">${DIM_EMOJI[dim]} ${esc(dim)}</span>`;
 }
 
 /** 市场视图映射（对应打分器 cross_relevance.py 的 SITE_KEYWORDS 检测键） */
