@@ -85,6 +85,33 @@ python3 -m http.server 8080
 - 周末采集量自然偏低（约为工作日 1/3，各源发文少），raw 40 条左右属正常；工作日基线 raw ≈ 140
 - v3：改 JS/CSS 后跑 `python scripts/update_crossborder.py --output-dir data --bump-cache`，`?v=` 按内容 hash 自动 bump（`?v=N` 手动 bump 时代结束）
 
+## v5 升级（2026-12-20，参考项目调研后的五项落地）
+
+参考调研：SHCSCA/AIHot（AIHOT 亚马逊版镜像）、lanfuli/follow-amazon-daily、hooper-lee/crosspulse、chnjames/tradehot-skill、Jax-amz/ecom-market-pulse-skill、MarketplaceBeta。按"对目的的直接贡献"筛后落地五项，全部纯规则、零 LLM。
+
+**1. 每日行动日报（P0-1，`build_daily_digest`/`render_daily_digest_md`）**
+- 产物：`data/daily-digest.json` + `daily-digest.md`，纯规则编排不调模型
+- 编排规则（借鉴 AIHOT 日报 + crosspulse 结构）：头条+看点 5 条（非 repeat 按 分数→热度 降序，一件事一条）/ 快讯 8 条一行式（含 repeat 老闻重炒 ⏳ 标记）/ 🔴风险 🟢机会分组 / 📋政策提醒（近 30 天待生效）
+- **群推送**：Hermes cron「跨境雷达-行动日报」（id c8b9087cecfc，no_agent，08:55 周一~六）读 daily-digest.md 原样投递跨境资讯群（oc_0d271281fd2a6e797347eba2fc675d67），脚本 `~/.hermes/scripts/kj_digest_push.py`
+- ⚠️ 与既有推送的关系：09:15「UK运营-雷达情报增强」（agent）+ 10:00「跨境政策-早报」（agent，搜索式深读）保持不动；本日报是 08:55 的**纯数据速览**，三者形成 速览→增强→深读 层次，不重复
+
+**2. 热度接入前端（P0-2，app.js renderCrossPicks）**
+- 跨源事件面板：分数同级时按 heat 降序；多源事件显示 `🔥N源在说` 徽章 + 趋势徽章（↑升温/✨新）
+
+**3. 风险/机会分流（P0-3，前后端同口径）**
+- 后端 `classify_intent`（update_crossborder.py）：policy_update/compliance_deadline/fee_logistics/seller_action=风险；platform_trend/listing_product/advertising/tiktok/walmart/temu=机会
+- 前端 `intentOf`/`intentBadgeOf`（app.js）同映射，卡片显示 🔴风险/🟢机会徽章；日报风险/机会分组同规则
+
+**4. 政策候选自动登记（P1-1，`build_policy_candidates` → data/policy-candidates.json）**
+- ⚠️ **设计修正**：原设想"自动抽取日期入日历"被否——`generate_policy_calendar` 的既有约定明确"政策生效日期无法从采集源可靠抽取，事实本体必须人工维护"。故降级为**待确认候选清单**：标题含政策语境词 + 可解析未来日期（ISO/中文/英文格式，cn_short 无年份自动推断未来最近年份）→ `policy-candidates.json`（status=待确认，in_seed 标记），**人工确认后才进 policy-seed.json**
+- 实测正确抽取：EUDR"12月30日前"→2026-12-30；CBP"1月5日起"→2027-01-05
+
+**5. 决策维度标注（P1-2，cross_relevance.py `compute_dimension`）**
+- 六维度（借鉴 ecom-market-pulse）：💰钱 / 📦货 / 🔐号 / 📣流量 / ⚙️效率 / ⚔️竞争
+- 标题关键词优先、cross_label 兜底；`cross_dimension` 进产物白名单，前端卡片显示维度徽章；纯标注不参与打分准入（golden set 45/45 保持全绿）
+
+**明确不做的**（调研后否决，防过度设计）：领域知识库（关税/汇率，非平台卖家主链路）、AI 搜索/newsletter/社区（商业形态升级超出当前目的）、认证内容抓取（无场景）、红绿黄灯大盘判断（24h 单波数据撑不起，日报已带轻量结构）
+
 ## v4 升级（2026-12-20，机制对齐 AIHOT 开源引擎）
 
 四个升级全部落在脚本层，不动现有架构，改完跑 golden set + 真实管道验证。
