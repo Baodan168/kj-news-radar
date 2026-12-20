@@ -1017,6 +1017,40 @@ PICK_THRESHOLD_AMAZON = 0.60   # 亚马逊生态内容
 PICK_THRESHOLD_OTHER = 0.75    # 非目标平台内容（eMAG/拼多多等），需更强证据
 PICK_THRESHOLD_UGC = 2.0       # community 源整体出精选（仅留全量视图）
 
+# 决策维度（v5 P1-2，借鉴 ecom-market-pulse 六维度）。纯规则标注，不参与
+# 打分与准入，只服务下游"为什么值得关注"的结构化展示。
+# 命中顺序即优先级：费用/物流类优先判"钱/货"，合规类判"号"，以此类推。
+DIMENSION_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("money", ("费用", "成本", "关税", "vat", "gst", "利润", "价格", "佣金",
+               "tax", "price", "fee", "margin", "清关", "汇率")),
+    ("goods", ("fba", "物流", "仓储", "库存", "补货", "货代", "运输",
+               "shipping", "logistics", "delivery", "fulfillment", "入仓")),
+    ("account", ("封号", "账号", "合规", "审核", "验证", "资质", "禁售",
+                 "下架", "违规", "政策", "policy", "compliance", "新规", "规定")),
+    ("traffic", ("广告", "ppc", "流量", "关键词", "搜索", "acos", "曝光",
+                 "转化", "ads", "advertising", "keyword", "listing")),
+    ("competition", ("temu", "tiktok", "walmart", "shein", "竞争", "竞品",
+                     "市场份额", "marketplace")),
+    ("efficiency", ("工具", "自动化", "运营", "erp", "软件", "工作流",
+                    "效率", "ai ")),
+]
+DIMENSION_ZH = {"money": "钱", "goods": "货", "account": "号",
+                "traffic": "流量", "efficiency": "效率", "competition": "竞争"}
+
+
+def compute_dimension(title: str, label: str | None) -> str:
+    """按标题关键词判决策维度，返回中文（钱/货/号/流量/效率/竞争）或空串。"""
+    text = str(title or "").lower()
+    for dim, words in DIMENSION_RULES:
+        if any(w in text for w in words):
+            return DIMENSION_ZH[dim]
+    # 标题判不出时用标签兜底：政策/合规→号，费用→钱，广告→流量
+    fallback = {"policy_update": "号", "compliance_deadline": "号",
+                "fee_logistics": "钱", "advertising": "流量",
+                "listing_product": "效率", "platform_trend": "竞争",
+                "seller_action": "效率"}
+    return fallback.get(str(label or ""), "")
+
 # 亚马逊生态平台键（含中文写法）：命中任一即按亚马逊线 0.60 准入。
 # 若只认英文 "amazon"，中文标题会全部被判成"非目标平台"而误杀（实测）。
 AMAZON_PLATFORM_KEYS = {"amazon", "亚马逊", "fba", "fbm", "prime"}
@@ -1097,6 +1131,10 @@ def add_cross_relevance_fields(record: dict[str, Any]) -> dict[str, Any]:
     # 市场分层分（2026-10-23 新增）：{"uk": 0.45, "au": 0.62}，
     # 前端市场视图按对应市场分排序
     out["cross_market_scores"] = compute_market_scores(record, relevance)
+
+    # 决策维度（v5 P1-2）：钱/货/号/流量/效率/竞争，纯规则标注
+    out["cross_dimension"] = compute_dimension(
+        str(record.get("title") or ""), relevance.get("label"))
 
     # Platform detection
     text = f"{out.get('title','')} {out.get('source','')} {out.get('site_name','')}".lower()
