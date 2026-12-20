@@ -1,27 +1,21 @@
 {
-"generated_at": "2026-12-19T10:01:00.374120Z",
+"generated_at": "2026-12-20T00:40:48.191474Z",
 "window_hours": 24,
-"total_items": 8,
-"total_items_cross_raw": 50,
-"total_items_raw": 139,
-"total_items_all_mode": 138,
+"total_items": 6,
+"total_items_cross_raw": 41,
+"total_items_raw": 84,
+"total_items_all_mode": 84,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3594,
+"archive_total": 3522,
 "site_count": 36,
-"source_count": 13,
+"source_count": 6,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 3,
-"raw_count": 72
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 2,
-"raw_count": 10
+"count": 4,
+"raw_count": 59
 },
 {
 "site_id": "cifnews",
@@ -30,67 +24,60 @@
 "raw_count": 8
 },
 {
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
+"site_id": "amalert",
+"site_name": "Amalert UK",
 "count": 1,
-"raw_count": 3
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"count": 1,
-"raw_count": 2
-},
-{
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
-"count": 0,
-"raw_count": 2
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"count": 0,
 "raw_count": 1
 },
 {
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "count": 0,
-"raw_count": 24
-},
-{
-"site_id": "channelx",
-"site_name": "ChannelX",
-"count": 0,
-"raw_count": 1
+"raw_count": 4
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 4
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"count": 0,
-"raw_count": 5
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"count": 0,
-"raw_count": 1
+"raw_count": 3
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 6
+"raw_count": 9
 }
 ],
 "items": [
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国8家运输物流企业申请破产",
+"url": "https://www.amz123.com/kx/y6GwXVa5",
+"published_at": null,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_sites": [
+"us"
+],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+},
+"story_status": "new"
+},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
@@ -114,7 +101,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -146,7 +133,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -172,7 +159,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -198,54 +185,28 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
-"source": "英国产品安全",
-"title": "Product safety advice for businesses",
-"title_zh": "面向企业的产品安全建议",
-"url": "https://www.gov.uk/guidance/product-safety-advice-for-businesses",
-"published_at": "2026-12-18T17:12:55Z",
-"cross_score": 1.0,
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
+"title": "Amazon and Zipline sign agreement to bring Amazon’s ultrafast delivery to more customers",
+"title_zh": "亚马逊与Zipline签署协议，将亚马逊的超快速配送服务带给更多客户",
+"url": "https://amalert.co.uk/updates/null",
+"published_at": "2026-12-18T17:03:08Z",
+"cross_score": 0.67,
 "cross_label": "general",
 "cross_sites": [
 "uk"
 ],
-"cross_why": "行业动态｜命中 product safety｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.4
-},
-"cross_signals": [
-"product safety"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"product safety"
-],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"source": "Amazon官方",
-"title": "Amazon and Zipline sign agreement to bring Amazon’s ultrafast delivery to more customers",
-"title_zh": "亚马逊与Zipline签署协议，将亚马逊的超快速配送服务带给更多客户",
-"url": "https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement",
-"published_at": "2026-12-18T17:03:08Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
+"cross_why": "行业动态｜命中 amazon｜UK",
 "cross_platforms": [
 "amazon"
 ],
-"cross_market_scores": {},
+"cross_market_scores": {
+"uk": 0.55
+},
 "cross_signals": [
 "amazon"
 ],
@@ -254,65 +215,7 @@
 "action": [],
 "backing": "official_source"
 },
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Corporate report: HMRC's response to the Information Commission report",
-"title_zh": "企业报告：英国税务与海关总署（HMRC）对信息专员办公室报告的回应",
-"url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report",
-"published_at": "2026-12-18T10:05:22Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 hmrc｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [
-"hmrc"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Transparency data: Trade Specialised Committee on Administrative Co-operation in VAT and Recovery of Taxes and Duties",
-"title_zh": "透明度数据：增值税及税费追缴行政合作贸易专门委员会",
-"url": "https://www.gov.uk/government/publications/trade-specialised-committee-on-administrative-co-operation-in-vat-and-recovery-of-taxes-and-duties-third-meeting",
-"published_at": "2026-12-18T10:00:10Z",
-"cross_score": 0.98,
-"cross_label": "policy_update",
-"cross_sites": [
-"uk"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.65
-},
-"cross_signals": [
-"vat"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"vat"
-],
-"backing": "official_source"
-},
-"story_status": "new"
+"story_status": "repeat"
 }
 ],
 "all_mode_data_url": "data/latest-24h-all.json",
@@ -360,11 +263,18 @@
 "item_count": 7
 },
 {
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"tier": 1,
+"ok": true,
+"item_count": 3
+},
+{
 "site_id": "amazon_newsroom",
 "site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
-"item_count": 6
+"item_count": 2
 },
 {
 "site_id": "about_amazon_uk",
@@ -379,13 +289,6 @@
 "tier": 1,
 "ok": true,
 "item_count": 1
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"tier": 1,
-"ok": true,
-"item_count": 0
 },
 {
 "site_id": "amz123",
@@ -409,18 +312,18 @@
 "item_count": 25
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"tier": 2,
-"ok": true,
-"item_count": 25
-},
-{
 "site_id": "amz123_policy",
 "site_name": "AMZ123 政策",
 "tier": 2,
 "ok": true,
 "item_count": 25
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"tier": 2,
+"ok": true,
+"item_count": 22
 },
 {
 "site_id": "ecomengine",
@@ -434,25 +337,11 @@
 "site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
-"item_count": 14
+"item_count": 11
 },
 {
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
-"tier": 2,
-"ok": true,
-"item_count": 10
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"tier": 2,
-"ok": true,
-"item_count": 10
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -479,18 +368,18 @@
 "item_count": 10
 },
 {
-"site_id": "jdn_fr",
-"site_name": "JDN Retail",
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
 "tier": 2,
 "ok": true,
-"item_count": 9
+"item_count": 7
 },
 {
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
-"item_count": 7
+"item_count": 6
 },
 {
 "site_id": "insidefmcg_au",
@@ -500,18 +389,11 @@
 "item_count": 6
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "tier": 2,
 "ok": true,
-"item_count": 4
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 4
+"item_count": 5
 },
 {
 "site_id": "internetretailing_au",
@@ -521,39 +403,18 @@
 "item_count": 4
 },
 {
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"tier": 2,
-"ok": true,
-"item_count": 3
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"tier": 2,
-"ok": true,
-"item_count": 3
-},
-{
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
+"site_id": "jdn_fr",
+"site_name": "JDN Retail",
 "tier": 2,
 "ok": true,
 "item_count": 2
 },
 {
-"site_id": "emarketing_fr",
-"site_name": "E-Marketing FR",
+"site_id": "channelx",
+"site_name": "ChannelX",
 "tier": 2,
 "ok": true,
-"item_count": 2
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"tier": 2,
-"ok": true,
-"item_count": 2
+"item_count": 1
 },
 {
 "site_id": "t3n_de",
@@ -563,6 +424,48 @@
 "item_count": 1
 },
 {
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"tier": 2,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "emarketing_fr",
+"site_name": "E-Marketing FR",
+"tier": 2,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "tamebay",
+"site_name": "TameBay",
+"tier": 2,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"tier": 2,
+"ok": true,
+"item_count": 1
+},
+{
+"site_id": "ecommercenews",
+"site_name": "Ecommerce News Europe",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -570,5 +473,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 135
+"total_stories": 82
 }
