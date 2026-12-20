@@ -1,27 +1,27 @@
 {
-"generated_at": "2026-12-20T00:40:48.191474Z",
+"generated_at": "2026-12-20T10:00:53.085053Z",
 "window_hours": 24,
-"total_items": 6,
-"total_items_cross_raw": 41,
-"total_items_raw": 84,
-"total_items_all_mode": 84,
+"total_items": 9,
+"total_items_cross_raw": 59,
+"total_items_raw": 124,
+"total_items_all_mode": 124,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3522,
+"archive_total": 3562,
 "site_count": 36,
 "source_count": 6,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 4,
-"raw_count": 59
+"count": 7,
+"raw_count": 84
 },
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "count": 1,
-"raw_count": 8
+"raw_count": 11
 },
 {
 "site_id": "amalert",
@@ -39,13 +39,13 @@
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 3
+"raw_count": 4
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 9
+"raw_count": 20
 }
 ],
 "items": [
@@ -53,9 +53,103 @@
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
+"title": "亚马逊提醒：通过Lily Maas清关的小微卖家也须在12月30日前提交EUDR尽职调查声明",
+"url": "https://www.amz123.com/kx/pKBIjijB",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.99,
+"cross_label": "seller_action",
+"cross_sites": [],
+"cross_why": "卖家操作事项｜命中 亚马逊/卖家/清关",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"卖家",
+"清关",
+"卖家",
+"清关"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"清关"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊广告DVA+进入公开测试，美国站合规广告主可率先在Amazon Ads Agent中启用",
+"url": "https://www.amz123.com/kx/ltFKtMqO",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "policy_update",
+"cross_sites": [
+"us"
+],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [
+"amazon",
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"amazon",
+"亚马逊",
+"合规"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"合规"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "央视调查：宣称日韩直邮的女装实际从青岛发货，伪造物流轨迹5元起",
+"url": "https://www.amz123.com/kx/po9E2TvQ",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
 "title": "美国8家运输物流企业申请破产",
 "url": "https://www.amz123.com/kx/y6GwXVa5",
 "published_at": null,
+"date_trusted": false,
 "cross_score": 0.73,
 "cross_label": "fee_logistics",
 "cross_sites": [
@@ -85,6 +179,7 @@
 "title": "Trimble拟以22亿美元剥离运输物流业务，专注建筑科技",
 "url": "https://www.amz123.com/kx/k8lKZFXG",
 "published_at": null,
+"date_trusted": false,
 "cross_score": 0.73,
 "cross_label": "fee_logistics",
 "cross_sites": [],
@@ -110,6 +205,7 @@
 "title": "美国扩大关税退款范围，小型进口商最高可退300亿美元",
 "url": "https://www.amz123.com/kx/S71hxkId",
 "published_at": null,
+"date_trusted": false,
 "cross_score": 0.73,
 "cross_label": "policy_update",
 "cross_sites": [
@@ -142,6 +238,7 @@
 "title": "Wayfair入驻审核要点：材料准备、常见误区与合规落地思路",
 "url": "https://www.cifnews.com/article/190770",
 "published_at": null,
+"date_trusted": false,
 "cross_score": 0.73,
 "cross_label": "policy_update",
 "cross_sites": [],
@@ -168,6 +265,7 @@
 "title": "细分市场竞品集体涨价 卖家转向利润优先",
 "url": "https://www.amz123.com/kx/U9vHEyoE",
 "published_at": null,
+"date_trusted": false,
 "cross_score": 0.68,
 "cross_label": "platform_trend",
 "cross_sites": [],
@@ -333,13 +431,6 @@
 "item_count": 20
 },
 {
-"site_id": "dynamicbiz_au",
-"site_name": "Dynamic Business AU",
-"tier": 2,
-"ok": true,
-"item_count": 11
-},
-{
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
 "tier": 2,
@@ -368,8 +459,8 @@
 "item_count": 10
 },
 {
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
+"site_id": "dynamicbiz_au",
+"site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
 "item_count": 7
@@ -379,35 +470,7 @@
 "site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
-"item_count": 6
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"tier": 2,
-"ok": true,
-"item_count": 6
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"tier": 2,
-"ok": true,
-"item_count": 5
-},
-{
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
-"tier": 2,
-"ok": true,
 "item_count": 4
-},
-{
-"site_id": "jdn_fr",
-"site_name": "JDN Retail",
-"tier": 2,
-"ok": true,
-"item_count": 2
 },
 {
 "site_id": "channelx",
@@ -419,13 +482,6 @@
 {
 "site_id": "t3n_de",
 "site_name": "t3n E-Commerce",
-"tier": 2,
-"ok": true,
-"item_count": 1
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
 "tier": 2,
 "ok": true,
 "item_count": 1
@@ -445,15 +501,36 @@
 "item_count": 1
 },
 {
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"tier": 2,
-"ok": true,
-"item_count": 1
-},
-{
 "site_id": "ecommercenews",
 "site_name": "Ecommerce News Europe",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "jdn_fr",
+"site_name": "JDN Retail",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -466,6 +543,27 @@
 "item_count": 0
 },
 {
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -473,5 +571,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 82
+"total_stories": 122
 }
