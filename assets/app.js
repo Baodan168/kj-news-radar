@@ -40,6 +40,34 @@ const LABEL_EMOJI = {
   general:         "📰",
 };
 
+/** 决策维度/意图徽章（v5 P0-3/P1-2，对应 cross_relevance.py 与 update_crossborder.py 的规则） */
+const DIM_EMOJI = { "钱": "💰", "货": "📦", "号": "🔐", "流量": "📣", "效率": "⚙️", "竞争": "⚔️" };
+const INTENT_LABELS = {
+  "风险": { cls: "intent-risk", emoji: "🔴", text: "风险" },
+  "机会": { cls: "intent-opp", emoji: "🟢", text: "机会" },
+};
+/** 与后端 classify_intent 同口径的标签→意图映射 */
+const INTENT_RULES = {
+  policy_update: "风险", compliance_deadline: "风险",
+  fee_logistics: "风险", seller_action: "风险",
+  platform_trend: "机会", listing_product: "机会", advertising: "机会",
+  tiktok: "机会", walmart: "机会", temu: "机会",
+};
+function intentOf(labelOrCategory) {
+  return INTENT_RULES[labelOrCategory] || "";
+}
+function intentBadgeOf(labelOrCategory) {
+  const intent = intentOf(labelOrCategory);
+  if (!intent) return "";
+  const m = INTENT_LABELS[intent];
+  return `<span class="intent-badge ${m.cls}">${m.emoji} ${m.text}</span>`;
+}
+function dimensionBadgeOf(it) {
+  const dim = it.cross_dimension;
+  if (!dim || !DIM_EMOJI[dim]) return "";
+  return `<span class="dim-badge">${DIM_EMOJI[dim]}${esc(dim)}</span>`;
+}
+
 /** 市场视图映射（对应打分器 cross_relevance.py 的 SITE_KEYWORDS 检测键） */
 const MARKETS = {
   "home": { name: "本站优先", short: "本站优先" },
@@ -793,6 +821,10 @@ function renderItemNode(it) {
   marketSpan.className = "market-badge";
   marketSpan.textContent = marketOf(it);
   metaRow.insertBefore(marketSpan, timeEl);
+  // v5 P0-3/P1-2：意图（风险/机会）+ 决策维度（钱/货/号…）徽章
+  const badgeWrap = document.createElement("span");
+  badgeWrap.innerHTML = intentBadgeOf(it.cross_label) + dimensionBadgeOf(it);
+  if (badgeWrap.innerHTML) metaRow.insertBefore(badgeWrap, timeEl);
   const platformTags = (it.cross_platforms || []).map(p => `<span class="platform-tag">${esc(p)}</span>`).join("");
   if (platformTags) {
     const platformSpan = document.createElement("span");
@@ -862,11 +894,14 @@ function renderCrossPicks() {
   // 面板语义：跨源事件面板（非推送通知）——展示当前 24h 窗口内得分最高的
   // 跨源事件，状态只作徽章（新/有进展/持续跟进）不作过滤；窗口内容与
   // 已入库内容重叠是滚动窗口的正常现象，封顶只防版面过长（10 条）。
+  // v5 P0-2：分数同级时按事件热度降序（多源在说的事件靠前）
   stories.sort((a, b) => {
     const sa = a.status === "repeat" ? 1 : 0;
     const sb = b.status === "repeat" ? 1 : 0;
     if (sa !== sb) return sa - sb;
-    return (b.max_score || 0) - (a.max_score || 0);
+    const sd = (b.max_score || 0) - (a.max_score || 0);
+    if (Math.abs(sd) > 0.001) return sd;
+    return (b.heat || 0) - (a.heat || 0);
   });
   stories = stories.slice(0, 10);
 
@@ -897,8 +932,11 @@ function renderCrossPicks() {
         <div class="pick-row-body">
           <div class="pick-row-meta">
             <span>#${idx + 1}</span>
+            ${intentBadgeOf(st.category)}
             <span>${esc(label)}</span>
             <span>${st.source_count} 个来源</span>
+            ${st.participant_count > 1 ? `<span class="heat-badge" title="事件热度（独立来源计一次，24h半衰期）">🔥${st.participant_count}源在说</span>` : ""}
+            ${st.heat_trend === "up" ? '<span class="trend-badge">↑升温</span>' : st.heat_trend === "new" ? '<span class="trend-badge">✨新</span>' : ""}
             <strong>${score} 分</strong>
             ${sourceHits}
           </div>
