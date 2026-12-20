@@ -105,6 +105,7 @@ python3 -m http.server 8080
 **4. 政策候选自动登记（P1-1，`build_policy_candidates` → data/policy-candidates.json）**
 - ⚠️ **设计修正**：原设想"自动抽取日期入日历"被否——`generate_policy_calendar` 的既有约定明确"政策生效日期无法从采集源可靠抽取，事实本体必须人工维护"。故降级为**待确认候选清单**：标题含政策语境词 + 可解析未来日期（ISO/中文/英文格式，cn_short 无年份自动推断未来最近年份）→ `policy-candidates.json`（status=待确认，in_seed 标记），**人工确认后才进 policy-seed.json**
 - 实测正确抽取：EUDR"12月30日前"→2026-12-30；CBP"1月5日起"→2027-01-05
+- **分发自动化（2026-12-20 追加）**：当日候选自动附在每日行动日报末尾（`📥 政策候选` 节，随 08:55 群推送分发），只推未入 seed 的（in_seed 过滤），确认属实的加进 policy-seed.json 即进日历与行动清单——无需人工翻 JSON
 
 **5. 决策维度标注（P1-2，cross_relevance.py `compute_dimension`）**
 - 六维度（借鉴 ecom-market-pulse）：💰钱 / 📦货 / 🔐号 / 📣流量 / ⚙️效率 / ⚔️竞争
