@@ -783,3 +783,49 @@ input:focus, select:focus, button:focus-visible {
 /* 市场筛选栏与其他筛选栏保持一致节奏 */
 .market-bar { margin-top: -4px; }
 .market-bar .filter-label { color: var(--oa-primary, #2563eb); font-weight: 700; }
+
+/* ============ v5 徽章：意图 / 维度 / 热度 / 趋势 ============ */
+/* 意图：风险红 / 机会绿 */
+.intent-badge {
+  font-size: 11px; font-weight: 600;
+  border-radius: 999px; padding: 1px 8px;
+  white-space: nowrap;
+}
+.intent-badge.intent-risk {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+.intent-badge.intent-opp {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+/* 决策维度：钱/货/号/流量/效率/竞争 */
+.dim-badge {
+  font-size: 11px; font-weight: 600;
+  color: var(--oa-primary, #2563eb);
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+/* 事件热度（多源在说） */
+.heat-badge {
+  font-size: 11px; font-weight: 600;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+/* 热度趋势 */
+.trend-badge {
+  font-size: 11px; font-weight: 600;
+  color: #0e7490;
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
