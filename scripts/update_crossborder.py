@@ -2520,7 +2520,9 @@ def build_daily_digest(items_cross: list[dict[str, Any]],
                        stories: list[dict[str, Any]],
                        scored_all: list[dict[str, Any]],
                        policy_calendar: list[dict[str, Any]],
-                       now: datetime, sources_ok: int = 0) -> dict[str, Any]:
+                       now: datetime, sources_ok: int = 0,
+                       policy_candidates: list[dict[str, Any]] | None = None,
+                       ) -> dict[str, Any]:
     """纯规则编排每日行动日报。
 
     规则：
@@ -2528,6 +2530,7 @@ def build_daily_digest(items_cross: list[dict[str, Any]],
     - 快讯：剩余条目一行式（含老闻重炒 repeat——不占正文版面）
     - 风险/机会：按 label 分流，各自取前 5 供扫读
     - 政策提醒：日历中近 30 天待生效条目
+    - 政策候选：当日抽出的"待确认"条目随日报分发（省掉人工翻 JSON）
     不调用模型，条目全部带原文链接。
     """
     url_story: dict[str, dict[str, Any]] = {}
@@ -2578,6 +2581,9 @@ def build_daily_digest(items_cross: list[dict[str, Any]],
         "risk": risk,
         "opportunity": opp,
         "policy": policy,
+        # 当日政策候选（待确认）：只推未入 seed 的，已入日历的不重复提醒
+        "policy_candidates": [c for c in (policy_candidates or [])
+                              if not c.get("in_seed")],
     }
 
 
@@ -2624,6 +2630,14 @@ def render_daily_digest_md(digest: dict[str, Any]) -> str:
             days = int(p.get("days_until") or 0)
             when = "今日生效" if days <= 0 else f"{days}天后生效"
             lines.append(f"- {p['title']}（{p.get('effective_date')}，{when}）")
+        lines.append("")
+    cands = digest.get("policy_candidates") or []
+    if cands:
+        lines.append("**📥 政策候选（待确认，未入日历）**")
+        for c in cands:
+            lines.append(f"- {c['title']}（抽到日期 {c['extracted_date']}，{c['site_name']}）"
+                         f"  来源：{c['url']}")
+        lines.append("_确认属实的加进 data/policy-seed.json 即进日历与行动清单_")
         lines.append("")
     lines.append("—— 数据由跨境雷达自动生成，详见门户 https://Baodan168.github.io/kj-news-radar/")
     return "\n".join(lines)
@@ -2742,6 +2756,7 @@ def main() -> int:
     # 政策候选清单（v5 P1-1）：从窗口条目规则抽取"政策+明确日期"作为待确认
     # 候选，不并入人工维护的日历（日历事实本体必须人工确认，见
     # generate_policy_calendar 的设计约定）
+    policy_candidates: list[dict[str, Any]] = []
     try:
         policy_candidates = build_policy_candidates(window_records, now)
         (output_dir / "policy-candidates.json").write_text(
@@ -2756,7 +2771,8 @@ def main() -> int:
     try:
         digest = build_daily_digest(items_cross_final, stories, scored_all,
                                     policy_calendar, now,
-                                    sources_ok=source_status["successful_sites"])
+                                    sources_ok=source_status["successful_sites"],
+                                    policy_candidates=policy_candidates)
         digest_md = render_daily_digest_md(digest)
         (output_dir / "daily-digest.json").write_text(
             json.dumps(digest, ensure_ascii=False, indent=False), encoding="utf-8")
