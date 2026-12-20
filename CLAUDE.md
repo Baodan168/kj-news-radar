@@ -85,6 +85,32 @@ python3 -m http.server 8080
 - 周末采集量自然偏低（约为工作日 1/3，各源发文少），raw 40 条左右属正常；工作日基线 raw ≈ 140
 - v3：改 JS/CSS 后跑 `python scripts/update_crossborder.py --output-dir data --bump-cache`，`?v=` 按内容 hash 自动 bump（`?v=N` 手动 bump 时代结束）
 
+## v4 升级（2026-12-20，机制对齐 AIHOT 开源引擎）
+
+四个升级全部落在脚本层，不动现有架构，改完跑 golden set + 真实管道验证。
+
+**1. 新源首次导入上限（AIHOT initialBackfill）**
+- `update_crossborder.py`：`INITIAL_BACKFILL_LIMIT=30 / INITIAL_BACKFILL_MAX_AGE_DAYS=90`
+- 采集前算存量 `known_sites`，新源首导只收前 30 条、90 天内的；之后每次采集不受限
+- 防新源接入当天历史存量刷屏（AIHOT 用 30 条/12 个月，我们按 21 天归档窗口收成 90 天）
+
+**2. 无可信日期：软标记不硬隔离（AIHOT 旧文治理的实测修正）**
+- `collect_window_records` 派生 `date_trusted` 字段（有源端 published_at = true）
+- ⚠️ **实测修正**：曾按 AIHOT 硬隔离（无日期不进精选），管道实测精选从 8 条掉到 1 条——本雷达 93% 条目无源端发布时间（列表抓取不供日期，靠 first_seen 兜底新鲜度），AIHOT 能硬隔离是因为它会回头读原文补日期，我们不会。故降级为**软标记**：不挡精选，`date_trusted=false` 随全量线产物下发供下游使用
+- 这是"先试规则、看数据、再改"的示例：AIHOT 的机制要按自己源的数据现实做修正
+
+**3. ROUNDUP 汇总稿 + 事件热度（AIHOT grouping + hot）**
+- `stories_merger.py`：`is_roundup_title()` 识别早报/周报/合集类汇总稿；汇总稿挂具体事件用宽松阈值 `ROUNDUP_ATTACH_THRESHOLD=0.18`（两边都是汇总稿维持主阈值，两个早报不互并）；纯汇总稿故事标 `kind="roundup"`，`dedupe_cross_by_story` 让它们退出精选（汇总稿不单独成事件，仅挂事件）
+- `compute_heat()`：热度按事件算——48h 窗口内**每个独立来源只计一次**，24h 半衰期衰减；对比 6h 前快照出 `heat_trend`（new/up/flat/down，down=6h 前有热度现在掉出窗口）；字段 `heat/participant_count/heat_trend/heat_badges` 进 stories-merged.json
+- 单测：`python3 scripts/stories_merger.py`（含 roundup 挂载、双早报不互并、热度衰减/窗口边界断言）
+- 注意：cron 日更节奏下 trend 多为 new/flat（6h 粒度对日更偏粗），热度数值（多源事件≥单源）才是主要价值
+
+**4. eval 阈值扫描 + 完整准确率（AIHOT eval-selection 口径）**
+- `tools/eval/run_eval.py`：打分失败的样本计入**完整准确率**分母（不隐藏失败）；输出覆盖率/有效输出准确率/完整准确率三指标
+- 门槛扫描：亚马逊线 0.40→0.85 步长 0.05（非亚马逊线 +0.15 间距），逐点输出准确率
+- 实测结论：现行 0.60/0.75 **恰好是 golden set 上的准确率峰值（100%）**，0.80 以上掉到 82%——门槛从此有校准证据，调门槛先看扫描
+- pre-commit 钩子不变（仍跑 golden set 基线回归，`--no-sweep` 可跳过扫描加速）
+
 ## v2 架构（2026-09-27 全面对标升级，参考 aihot/ai-news-radar/ai-safety-radar）
 
 | 新增产物 | 说明 |
