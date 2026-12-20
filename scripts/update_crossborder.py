@@ -1993,10 +1993,44 @@ def collect_sources(session: requests.Session, now: datetime, args: argparse.Nam
     return raw_items, statuses, rss_feed_statuses
 
 
+# 新源首次导入上限（借鉴 AIHOT initialBackfill：只收前 N 条、超龄不收，
+# 防一次性导入历史内容刷屏；之后每次采集不受此限）
+INITIAL_BACKFILL_LIMIT = 30
+INITIAL_BACKFILL_MAX_AGE_DAYS = 90
+
+
 def archive_items(archive: dict[str, dict[str, Any]], raw_items: list[RawItem],
-                  now: datetime, archive_days: int) -> dict[str, dict[str, Any]]:
-    """新条目归入 archive（upsert），并裁剪超出保留窗口的旧归档。"""
-    for raw in raw_items:
+                  now: datetime, archive_days: int,
+                  known_sites: set[str] | None = None) -> dict[str, dict[str, Any]]:
+    """新条目归入 archive（upsert），并裁剪超出保留窗口的旧归档。
+
+    known_sites 传入采集前的存量 site_id 集合：首次出现的新源只收前
+    INITIAL_BACKFILL_LIMIT 条、且发布时间不早于 INITIAL_BACKFILL_MAX_AGE_DAYS
+    （存量列表里更早的旧文不再进来，防止新源接入当天刷屏）。
+    """
+    # 新源首导：按采集顺序逐源限额
+    new_site_counts: dict[str, int] = {}
+    accepted: list[RawItem] = []
+    if known_sites is not None:
+        for raw in raw_items:
+            if raw.site_id in known_sites:
+                accepted.append(raw)
+                continue
+            used = new_site_counts.get(raw.site_id, 0)
+            if used >= INITIAL_BACKFILL_LIMIT:
+                continue
+            if raw.published_at and \
+                    (now - raw.published_at) > timedelta(days=INITIAL_BACKFILL_MAX_AGE_DAYS):
+                continue
+            new_site_counts[raw.site_id] = used + 1
+            accepted.append(raw)
+        if new_site_counts:
+            print(f"[INFO] 新源首导限额: "
+                  f"{ {k: v for k, v in new_site_counts.items()} } (上限 {INITIAL_BACKFILL_LIMIT} 条/源)")
+    else:
+        accepted = raw_items
+
+    for raw in accepted:
         title = raw.title.strip()
         url = normalize_url(raw.url)
         if not title or not url or not url.startswith("http"):
@@ -2035,7 +2069,12 @@ def archive_items(archive: dict[str, dict[str, Any]], raw_items: list[RawItem],
 def collect_window_records(archive: dict[str, dict[str, Any]], now: datetime,
                             window_hours: int) -> list[dict[str, Any]]:
     """24h 窗口记录 — display_time 口径（72h内收录的慢推源仍算"今天"，
-    超过72h的历史回填归位到原文发布日，防止旧文冒充新信号）。"""
+    超过72h的历史回填归位到原文发布日，防止旧文冒充新信号）。
+
+    date_trusted（借鉴 AIHOT 旧文治理）：派生字段，标记条目是否有源端
+    可信发布时间。本雷达多数列表源不供日期，故只做软标记不硬隔离
+    （见 pick_cross_items 的实测说明）。
+    """
     window_start = now - timedelta(hours=window_hours)
     out: list[dict[str, Any]] = []
     for record in archive.values():
@@ -2043,7 +2082,9 @@ def collect_window_records(archive: dict[str, dict[str, Any]], now: datetime,
             continue
         ts = display_time(record)
         if ts and ts >= window_start:
-            out.append(dict(record))
+            rec = dict(record)
+            rec["date_trusted"] = bool(parse_iso(rec.get("published_at")))
+            out.append(rec)
     return out
 
 
@@ -2078,7 +2119,10 @@ def pick_cross_items(scored_all: list[dict[str, Any]]) -> list[dict[str, Any]]:
     community_site_ids = {s["site_id"] for s in BUILTIN_SOURCES if s.get("kind") == "community"}
     official_site_ids = {s["site_id"] for s in BUILTIN_SOURCES if s.get("kind") == "official"}
     items_cross: list[dict[str, Any]] = []
+    undated_count = 0
     for item in scored_all:
+        if not item.get("date_trusted", True):
+            undated_count += 1
         eligible, threshold, reason = pick_verdict(item, community_site_ids, official_site_ids)
         if not eligible:
             item["cross_pick_reject"] = reason
@@ -2095,6 +2139,11 @@ def pick_cross_items(scored_all: list[dict[str, Any]]) -> list[dict[str, Any]]:
             continue
         per_site_count[sid] = per_site_count.get(sid, 0) + 1
         capped.append(item)
+    if undated_count:
+        # 软标记不挡精选：本雷达 93% 条目无源端发布时间（列表抓取不供日期，
+        # 靠 first_seen 兜底新鲜度），硬隔离会抽干精选（实测 8→1 条）。
+        # date_trusted=false 随产物下发，供前端/下游区分。
+        print(f"[INFO] 无可信日期标记: {undated_count} 条带 date_trusted=false 入全量线")
     return dedupe_items(capped)
 
 
@@ -2130,7 +2179,9 @@ def enrich_and_stories(items_cross: list[dict[str, Any]], items_all: list[dict[s
     try:
         # 故事合并：同一事件多源报道合并为故事线
         stories = merge_stories(items_all_enriched)
-        from stories_merger import classify_stories
+        from stories_merger import classify_stories, compute_heat
+        # 事件热度（借鉴 AIHOT：48h 窗口 / 24h 半衰期 / 独立来源计一次）
+        compute_heat(stories, now)
         # 台账复现判定: 30天窗口 new/update/repeat (老闻重炒不再占精选)
         imp_reg: dict[str, Any] = {}
         try:
@@ -2196,8 +2247,13 @@ def enrich_and_stories(items_cross: list[dict[str, Any]], items_all: list[dict[s
                 "source_names": st.get("source_names"),
                 "max_score": st.get("max_score"),
                 "category": st.get("category"),
+                "kind": st.get("kind"),
                 "status": st.get("status") or "new",
                 "sites": sites,
+                "heat": st.get("heat"),
+                "participant_count": st.get("participant_count"),
+                "heat_trend": st.get("heat_trend"),
+                "heat_badges": st.get("heat_badges"),
                 "items": [slim_for_payload(it) for it in story_items],
                 "earliest_time": st.get("earliest_time"),
                 "latest_time": st.get("latest_time"),
@@ -2222,15 +2278,20 @@ def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
 
     （原为 latest-24h.json 写盘后的二次收敛 hack；Phase 1 移到 emit 前，
     产物一次成稿。）
+
+    v4：纯汇总稿故事（kind=roundup，全部成员是早报/合集类）不占精选版面
+    ——借鉴 AIHOT ROUNDUP 规则，汇总稿挂事件、不单独成事件。
     """
     try:
         url_story: dict[str, str] = {}
         story_sources: dict[str, int] = {}
+        story_kind: dict[str, str] = {}
         for story in stories:
             story_key = str(story.get("story_id") or "")
             if not story_key:
                 continue
             story_sources[story_key] = max(1, int(story.get("source_count") or 1))
+            story_kind[story_key] = story.get("kind") or "event"
             for story_item in story.get("items", []):
                 story_url = story_item.get("url")
                 if story_url:
@@ -2238,9 +2299,14 @@ def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
 
         seen_stories: set[str] = set()
         deduped_items: list[dict[str, Any]] = []
+        roundup_skipped = 0
         for item in items_cross:
             matched = url_story.get(item.get("url") or "")
             if matched:
+                if story_kind.get(matched) == "roundup":
+                    item["cross_pick_reject"] = "roundup_story"
+                    roundup_skipped += 1
+                    continue
                 if matched in seen_stories:
                     continue
                 seen_stories.add(matched)
@@ -2249,7 +2315,8 @@ def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
             deduped_items.append(item)
         removed = len(items_cross) - len(deduped_items)
         if removed:
-            print(f"[INFO] 精选故事级去重: 合并 {removed} 条同事件重复报道")
+            print(f"[INFO] 精选故事级去重: 合并 {removed} 条同事件重复报道"
+                  + (f"（含 {roundup_skipped} 条纯汇总稿）" if roundup_skipped else ""))
         return deduped_items
     except Exception as e:
         print(f"  [WARN] 故事去重失败(主数据不受影响): {e}")
@@ -2262,7 +2329,8 @@ def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
 # 实测：删 items_all 死数组 + 白名单裁剪，510KB → ≤250KB。
 PAYLOAD_ITEM_FIELDS = (
     "site_id", "site_name", "source", "title", "title_zh", "url",
-    "published_at", "cross_score", "cross_label", "cross_sites",
+    "published_at", "date_trusted",
+    "cross_score", "cross_label", "cross_sites",
     "cross_why", "cross_platforms", "cross_market_scores",
     "cross_signals", "cross_evidence",
     "story_status", "related_sources",
@@ -2274,6 +2342,9 @@ def slim_for_payload(item: dict[str, Any]) -> dict[str, Any]:
     out = {k: item[k] for k in PAYLOAD_ITEM_FIELDS if k in item}
     if out.get("title_zh") == out.get("title"):
         out.pop("title_zh", None)
+    # date_trusted 只在有疑点(False)时输出，正常条目不占字节
+    if out.get("date_trusted", True):
+        out.pop("date_trusted", None)
     return out
 
 
@@ -2338,7 +2409,10 @@ def main() -> int:
     raw_items, statuses, rss_feed_statuses = collect_sources(session, now, args, active_sources)
     collect_ms = int((time.monotonic() - t_collect) * 1000)
 
-    archive = archive_items(archive, raw_items, now, args.archive_days)
+    # 存量站点集合（采集前的 archive 状态），传给新源首导限额
+    known_sites = {str(rec.get("site_id")) for rec in archive.values() if rec.get("site_id")}
+    archive = archive_items(archive, raw_items, now, args.archive_days,
+                            known_sites=known_sites)
     window_records = collect_window_records(archive, now, args.window_hours)
 
     # 打分（含 archive 增量持久化）→ 精选准入 → 翻译/故事增强
