@@ -1549,6 +1549,115 @@ def generate_policy_calendar(now: datetime, grace_days: int = 90) -> list[dict[s
 
 
 # ---------------------------------------------------------------------------
+# 政策候选抽取（v5 P1-1）：从窗口条目里规则抽取"政策 + 明确日期"，
+# 产出待确认候选清单，不自动并入日历——日历事实本体必须人工确认
+# （generate_policy_calendar 的既有设计约定：日期无法可靠抽取，宁缺毋滥）。
+# ---------------------------------------------------------------------------
+
+# 政策语境词（标题级粗筛，避免普通新闻误入）
+_POLICY_CANDIDATE_KEYWORDS = (
+    "生效", "截止", "须在", "前提交", "deadline", "effective", "实施",
+    "申报", "合规", "新规", "禁令", "政策", "规定", "要求", "强制",
+    "recall", "ban", "regulation", "compliance", "requirement",
+)
+# 日期模式：ISO / 中文 / 英文
+_DATE_PATTERNS = (
+    (re.compile(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b"), "iso"),
+    (re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?"), "cn_full"),
+    (re.compile(r"(\d{1,2})\s*月\s*(\d{1,2})\s*日"), "cn_short"),
+    (re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})\b", re.I), "en_mdY"),
+    (re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d{2})\b", re.I), "en_dMY"),
+)
+_MONTHS_EN = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun",
+     "jul", "aug", "sep", "oct", "nov", "dec"])}
+POLICY_CANDIDATES_MAX = 20
+
+
+def _extract_policy_dates(title: str) -> tuple[str | None, str]:
+    """从标题抽取第一个可解析日期，返回 (YYYY-MM-DD, 原文片段)。"""
+    today = date.today()
+    for pat, kind in _DATE_PATTERNS:
+        m = pat.search(title)
+        if not m:
+            continue
+        try:
+            if kind in ("iso", "cn_full", "en_mdY", "en_dMY"):
+                if kind == "iso":
+                    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                elif kind == "cn_full":
+                    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                elif kind == "en_mdY":
+                    mo, d, y = _MONTHS_EN[m.group(1).lower()], int(m.group(2)), int(m.group(3))
+                else:
+                    d, mo, y = int(m.group(1)), _MONTHS_EN[m.group(2).lower()], int(m.group(3))
+                return date(y, mo, d).isoformat(), m.group(0)
+            if kind == "cn_short":
+                mo, d = int(m.group(1)), int(m.group(2))
+                # 无年份：取未来最近的那个候选年份
+                for y in (today.year, today.year + 1):
+                    cand = date(y, mo, d)
+                    if cand >= today:
+                        return cand.isoformat(), m.group(0)
+        except (ValueError, KeyError):
+            continue
+    return None, ""
+
+
+def build_policy_candidates(window_records: list[dict[str, Any]],
+                            now: datetime) -> list[dict[str, Any]]:
+    """抽"政策语境 + 明确未来日期"的条目为待确认候选。
+
+    只抽标题里有政策语境词且带可解析日期的条目；日期已过去的不收；
+    与现有种子日历同题的不重复登记（是否入日历仍由人工决定）。
+    """
+    try:
+        seed = json.loads(POLICY_SEED_PATH.read_text(encoding="utf-8"))
+        seed_policies = seed.get("policies") if isinstance(seed, dict) else seed
+        known_titles = {str(p.get("title") or "")
+                        for p in (seed_policies or [])
+                        if isinstance(p, dict)}
+    except Exception:
+        known_titles = set()
+
+    today = now.date()
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for rec in window_records:
+        title = str(rec.get("title") or "")
+        if not title or title in seen:
+            continue
+        if not contains_policy_keyword(title):
+            continue
+        extracted, fragment = _extract_policy_dates(title)
+        if not extracted:
+            continue
+        try:
+            if date.fromisoformat(extracted) < today:
+                continue  # 已过去的日期不进候选
+        except ValueError:
+            continue
+        seen.add(title)
+        out.append({
+            "title": title,
+            "url": rec.get("url") or "",
+            "site_name": rec.get("site_name") or rec.get("site_id") or "",
+            "extracted_date": extracted,
+            "matched_text": fragment,
+            "status": "待确认",
+            "first_seen": now.strftime("%Y-%m-%d"),
+            "in_seed": title in known_titles,
+        })
+        if len(out) >= POLICY_CANDIDATES_MAX:
+            break
+    return out
+
+
+def contains_policy_keyword(title: str) -> bool:
+    return any(k in str(title or "").lower() for k in _POLICY_CANDIDATE_KEYWORDS)
+
+
+# ---------------------------------------------------------------------------
 # 主采集流程
 # ---------------------------------------------------------------------------
 
@@ -2330,7 +2439,7 @@ def dedupe_cross_by_story(items_cross: list[dict[str, Any]],
 PAYLOAD_ITEM_FIELDS = (
     "site_id", "site_name", "source", "title", "title_zh", "url",
     "published_at", "date_trusted",
-    "cross_score", "cross_label", "cross_sites",
+    "cross_score", "cross_label", "cross_dimension", "cross_sites",
     "cross_why", "cross_platforms", "cross_market_scores",
     "cross_signals", "cross_evidence",
     "story_status", "related_sources",
@@ -2371,6 +2480,153 @@ def bump_asset_cache(repo_root: Path) -> None:
             print(f"[INFO] cache bump: {rel} ?v={digest}")
     if changed:
         index_path.write_text(html, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 每日行动日报（v5，纯规则编排，不调模型）
+# 借鉴 AIHOT 日报规则（一件事一条、老闻重炒降为快讯、头条取最高分）与
+# crosspulse 结构（风险/机会分流、政策提醒），数据全部来自当日精选+故事线。
+# 与 10:00「跨境政策-早报」cron 互补：本日报=覆盖面速览，政策早报=深读。
+# ---------------------------------------------------------------------------
+
+# 意图分组（v5 风险/机会分流）：标签级规则，不改打分口径
+RISK_LABELS = {"policy_update", "compliance_deadline", "fee_logistics", "seller_action"}
+OPP_LABELS = {"platform_trend", "listing_product", "advertising",
+              "tiktok", "walmart", "temu"}
+DIGEST_MAIN_ENTRIES = 5      # 正文：头条1 + 看点4
+DIGEST_FLASH_ENTRIES = 8     # 快讯上限
+DIGEST_POLICY_WINDOW_DAYS = 30  # 政策提醒：近 30 天内生效
+
+_LABEL_ZH = {
+    "policy_update": "政策", "compliance_deadline": "合规",
+    "fee_logistics": "费用/物流", "seller_action": "行动",
+    "platform_trend": "平台趋势", "listing_product": "运营",
+    "advertising": "广告", "tiktok": "TikTok", "walmart": "Walmart",
+    "temu": "Temu", "general": "资讯",
+}
+
+
+def classify_intent(label: str | None) -> str:
+    """风险/机会分流：政策合规费用类=风险（要行动），趋势平台类=机会（可看）。"""
+    lb = str(label or "")
+    if lb in RISK_LABELS:
+        return "风险"
+    if lb in OPP_LABELS:
+        return "机会"
+    return ""
+
+
+def build_daily_digest(items_cross: list[dict[str, Any]],
+                       stories: list[dict[str, Any]],
+                       scored_all: list[dict[str, Any]],
+                       policy_calendar: list[dict[str, Any]],
+                       now: datetime, sources_ok: int = 0) -> dict[str, Any]:
+    """纯规则编排每日行动日报。
+
+    规则：
+    - 正文（头条+看点）：非 repeat 条目按 (分数, 热度) 降序取前 N，一件事一条
+    - 快讯：剩余条目一行式（含老闻重炒 repeat——不占正文版面）
+    - 风险/机会：按 label 分流，各自取前 5 供扫读
+    - 政策提醒：日历中近 30 天待生效条目
+    不调用模型，条目全部带原文链接。
+    """
+    url_story: dict[str, dict[str, Any]] = {}
+    for st in stories:
+        for it in st.get("items", []):
+            if it.get("url"):
+                url_story[it["url"]] = st
+
+    entries: list[dict[str, Any]] = []
+    for it in items_cross:
+        st = url_story.get(it.get("url") or "") or {}
+        entries.append({
+            "title": it.get("title_zh") or it.get("title") or "",
+            "url": it.get("url") or "",
+            "label": it.get("cross_label") or "general",
+            "label_zh": _LABEL_ZH.get(it.get("cross_label") or "general", "资讯"),
+            "score": float(it.get("cross_score") or 0),
+            "why": it.get("cross_why") or "",
+            "site_name": it.get("site_name") or it.get("site_id") or "",
+            "sites": it.get("cross_sites") or [],
+            "intent": classify_intent(it.get("cross_label")),
+            "repeat": str(st.get("status") or "") == "repeat",
+            "heat": st.get("heat") or 0,
+            "participants": st.get("participant_count") or 1,
+        })
+
+    entries.sort(key=lambda e: (1 if e["repeat"] else 0,
+                                -e["score"], -e["heat"]))
+    non_repeat = [e for e in entries if not e["repeat"]]
+    main = non_repeat[:DIGEST_MAIN_ENTRIES]
+    flash = entries[len(main):len(main) + DIGEST_FLASH_ENTRIES]
+    risk = [e for e in entries if e["intent"] == "风险"][:5]
+    opp = [e for e in entries if e["intent"] == "机会"][:5]
+    policy = [p for p in policy_calendar
+              if 0 <= int(p.get("days_until") or 0) <= DIGEST_POLICY_WINDOW_DAYS]
+
+    return {
+        "generated_at": iso(now),
+        "date": now.strftime("%Y-%m-%d"),
+        "stats": {
+            "raw_items": len(scored_all),
+            "cross_items": len(items_cross),
+            "stories": len(stories),
+            "sources_ok": sources_ok,
+        },
+        "main": main,
+        "flash": flash,
+        "risk": risk,
+        "opportunity": opp,
+        "policy": policy,
+    }
+
+
+def render_daily_digest_md(digest: dict[str, Any]) -> str:
+    """日报 Markdown 渲染（给群推送用，条目全部带链接）。"""
+    st = digest["stats"]
+    header = (f"**📡 跨境雷达日报 · {digest['date']}**\n"
+              f"{st['sources_ok']} 源采集 · {st['raw_items']} 条信号 · "
+              f"精选 {st['cross_items']} 条 · {st['stories']} 个事件")
+
+    lines: list[str] = [header, ""]
+    main = digest["main"]
+    if main:
+        lines.append("**🏠 头条与看点**")
+        for i, e in enumerate(main):
+            heat = f" · {e['participants']}源在说🔥" if e["participants"] > 1 else ""
+            lines.append(f"**{i + 1}. {e['title']}**"
+                         f"（{e['label_zh']} · {e['score']:.2f}分{heat}）")
+            if e["why"]:
+                lines.append(f"   {e['why']}")
+            lines.append(f"   📎 {e['site_name']}：{e['url']}")
+        lines.append("")
+    flash = digest["flash"]
+    if flash:
+        lines.append("**🏃 快讯**")
+        for e in flash:
+            tag = "⏳" if e["repeat"] else "·"
+            lines.append(f"- {tag} [{e['title']}]({e['url']})（{e['label_zh']}）")
+        lines.append("")
+    if digest["risk"]:
+        lines.append("**🔴 风险关注**")
+        for e in digest["risk"][:3]:
+            lines.append(f"- {e['title']} ｜ {e['site_name']}")
+        lines.append("")
+    if digest["opportunity"]:
+        lines.append("**🟢 机会观察**")
+        for e in digest["opportunity"][:3]:
+            lines.append(f"- {e['title']} ｜ {e['site_name']}")
+        lines.append("")
+    policy = digest["policy"]
+    if policy:
+        lines.append("**📋 政策提醒（近30天）**")
+        for p in policy:
+            days = int(p.get("days_until") or 0)
+            when = "今日生效" if days <= 0 else f"{days}天后生效"
+            lines.append(f"- {p['title']}（{p.get('effective_date')}，{when}）")
+        lines.append("")
+    lines.append("—— 数据由跨境雷达自动生成，详见门户 https://Baodan168.github.io/kj-news-radar/")
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -2482,6 +2738,33 @@ def main() -> int:
         (output_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
     except Exception as e:
         print(f"  [WARN] RSS feed生成失败(跳过): {e}")
+
+    # 政策候选清单（v5 P1-1）：从窗口条目规则抽取"政策+明确日期"作为待确认
+    # 候选，不并入人工维护的日历（日历事实本体必须人工确认，见
+    # generate_policy_calendar 的设计约定）
+    try:
+        policy_candidates = build_policy_candidates(window_records, now)
+        (output_dir / "policy-candidates.json").write_text(
+            json.dumps(policy_candidates, ensure_ascii=False, indent=False),
+            encoding="utf-8")
+        if policy_candidates:
+            print(f"[INFO] 政策候选(待确认): {len(policy_candidates)} 条 → policy-candidates.json")
+    except Exception as e:
+        print(f"  [WARN] 政策候选生成失败(跳过): {e}")
+
+    # 每日行动日报（v5 P0-1）：纯规则编排，json + markdown 双产物
+    try:
+        digest = build_daily_digest(items_cross_final, stories, scored_all,
+                                    policy_calendar, now,
+                                    sources_ok=source_status["successful_sites"])
+        digest_md = render_daily_digest_md(digest)
+        (output_dir / "daily-digest.json").write_text(
+            json.dumps(digest, ensure_ascii=False, indent=False), encoding="utf-8")
+        (output_dir / "daily-digest.md").write_text(digest_md, encoding="utf-8")
+        print(f"[INFO] 每日行动日报: 头条 {len(digest['main'])} / 快讯 {len(digest['flash'])}"
+              f" / 风险 {len(digest['risk'])} / 机会 {len(digest['opportunity'])}")
+    except Exception as e:
+        print(f"  [WARN] 日报生成失败(跳过): {e}")
 
     if args.bump_cache:
         bump_asset_cache(Path(__file__).resolve().parent.parent)
