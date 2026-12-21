@@ -1,54 +1,217 @@
 {
-"generated_at": "2026-12-20T10:00:53.085053Z",
+"generated_at": "2026-12-21T00:41:45.988846Z",
 "window_hours": 24,
-"total_items": 9,
-"total_items_cross_raw": 59,
-"total_items_raw": 124,
-"total_items_all_mode": 124,
+"total_items": 8,
+"total_items_cross_raw": 36,
+"total_items_raw": 80,
+"total_items_all_mode": 80,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3562,
+"archive_total": 3550,
 "site_count": 36,
-"source_count": 6,
+"source_count": 8,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
 "count": 7,
-"raw_count": 84
+"raw_count": 51
 },
 {
-"site_id": "cifnews",
-"site_name": "雨果跨境",
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "count": 1,
-"raw_count": 11
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"count": 1,
-"raw_count": 1
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"count": 0,
 "raw_count": 4
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 4
+"raw_count": 3
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"count": 0,
+"raw_count": 3
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 20
+"raw_count": 16
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
+"count": 0,
+"raw_count": 1
 }
 ],
 "items": [
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Ozon丢损赔付新算法推迟至2027年1月1日 已交物流的取消、未取货订单也计入实际价值核算",
+"url": "https://www.amz123.com/kx/eCEpZ7R2",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.85,
+"cross_label": "fee_logistics",
+"cross_dimension": "货",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"ozon"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"ozon",
+"物流"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"物流"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊美国站约4596件发光派对横幅被召回，儿童可接触纽扣电池",
+"url": "https://www.amz123.com/kx/B363ZXYD",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "general",
+"cross_dimension": "",
+"cross_sites": [
+"us"
+],
+"cross_why": "行业动态｜命中 亚马逊/召回｜US",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {
+"us": 0.18
+},
+"cross_signals": [
+"亚马逊",
+"召回"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"召回"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊公布2027年SPN规划，AI工具类目首批5家上线",
+"url": "https://www.amz123.com/kx/oMBsvR3k",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "general",
+"cross_dimension": "效率",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 亚马逊",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"上线"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "央视曝光5元虚假海外物流轨迹 中通国际业务负责人停职",
+"url": "https://www.amz123.com/kx/4IXOCaSl",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_dimension": "货",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"source": "澳洲商业",
+"title": "Australia’s billionaires are $686 billion richer. So how much tax do they actually pay?",
+"title_zh": "澳大利亚亿万富翁的财富增加了6860亿美元。那么，他们实际上缴纳了多少税呢？",
+"url": "https://www.smartcompany.com.au/tax/australias-billionaires-686-billion-richer-how-much-tax-do-they-pay",
+"published_at": "2026-12-20T23:45:54Z",
+"cross_score": 0.79,
+"cross_label": "general",
+"cross_dimension": "钱",
+"cross_sites": [
+"au"
+],
+"cross_why": "行业动态｜命中 tax｜AU",
+"cross_platforms": [],
+"cross_market_scores": {
+"au": 0.5
+},
+"cross_signals": [
+"tax"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"tax"
+],
+"backing": null
+},
+"story_status": "new"
+},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
@@ -59,6 +222,7 @@
 "date_trusted": false,
 "cross_score": 0.99,
 "cross_label": "seller_action",
+"cross_dimension": "钱",
 "cross_sites": [],
 "cross_why": "卖家操作事项｜命中 亚马逊/卖家/清关",
 "cross_platforms": [
@@ -79,7 +243,7 @@
 ],
 "backing": "explicit_date"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -91,6 +255,7 @@
 "date_trusted": false,
 "cross_score": 0.79,
 "cross_label": "policy_update",
+"cross_dimension": "号",
 "cross_sites": [
 "us"
 ],
@@ -114,7 +279,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -126,6 +291,7 @@
 "date_trusted": false,
 "cross_score": 0.73,
 "cross_label": "fee_logistics",
+"cross_dimension": "货",
 "cross_sites": [],
 "cross_why": "FBA/物流动态，影响补货和时效",
 "cross_platforms": [],
@@ -139,179 +305,6 @@
 "物流"
 ],
 "backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美国8家运输物流企业申请破产",
-"url": "https://www.amz123.com/kx/y6GwXVa5",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "fee_logistics",
-"cross_sites": [
-"us"
-],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.38
-},
-"cross_signals": [
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"物流"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "Trimble拟以22亿美元剥离运输物流业务，专注建筑科技",
-"url": "https://www.amz123.com/kx/k8lKZFXG",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "fee_logistics",
-"cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"物流"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "美国扩大关税退款范围，小型进口商最高可退300亿美元",
-"url": "https://www.amz123.com/kx/S71hxkId",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_sites": [
-"us"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.38
-},
-"cross_signals": [
-"关税",
-"退款",
-"关税"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"税"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "Wayfair入驻审核要点：材料准备、常见误区与合规落地思路",
-"url": "https://www.cifnews.com/article/190770",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_sites": [],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"合规"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"合规",
-"审核"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "细分市场竞品集体涨价 卖家转向利润优先",
-"url": "https://www.amz123.com/kx/U9vHEyoE",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.68,
-"cross_label": "platform_trend",
-"cross_sites": [],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"涨价"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"source": "Amazon官方聚合",
-"title": "Amazon and Zipline sign agreement to bring Amazon’s ultrafast delivery to more customers",
-"title_zh": "亚马逊与Zipline签署协议，将亚马逊的超快速配送服务带给更多客户",
-"url": "https://amalert.co.uk/updates/null",
-"published_at": "2026-12-18T17:03:08Z",
-"cross_score": 0.67,
-"cross_label": "general",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 amazon｜UK",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {
-"uk": 0.55
-},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
 },
 "story_status": "repeat"
 }
@@ -365,21 +358,14 @@
 "site_name": "Amalert UK",
 "tier": 1,
 "ok": true,
-"item_count": 3
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"tier": 1,
-"ok": true,
-"item_count": 2
+"item_count": 1
 },
 {
 "site_id": "about_amazon_uk",
 "site_name": "Amazon UK 新闻",
 "tier": 1,
 "ok": true,
-"item_count": 2
+"item_count": 1
 },
 {
 "site_id": "sp_api",
@@ -387,6 +373,13 @@
 "tier": 1,
 "ok": true,
 "item_count": 1
+},
+{
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
+"tier": 1,
+"ok": true,
+"item_count": 0
 },
 {
 "site_id": "amz123",
@@ -403,25 +396,11 @@
 "item_count": 30
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"tier": 2,
-"ok": true,
-"item_count": 25
-},
-{
 "site_id": "amz123_policy",
 "site_name": "AMZ123 政策",
 "tier": 2,
 "ok": true,
 "item_count": 25
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"tier": 2,
-"ok": true,
-"item_count": 22
 },
 {
 "site_id": "ecomengine",
@@ -463,21 +442,28 @@
 "site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
-"item_count": 7
+"item_count": 6
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"tier": 2,
+"ok": true,
+"item_count": 5
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"tier": 2,
+"ok": true,
+"item_count": 4
 },
 {
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
-"item_count": 4
-},
-{
-"site_id": "channelx",
-"site_name": "ChannelX",
-"tier": 2,
-"ok": true,
-"item_count": 1
+"item_count": 2
 },
 {
 "site_id": "t3n_de",
@@ -487,22 +473,15 @@
 "item_count": 1
 },
 {
-"site_id": "emarketing_fr",
-"site_name": "E-Marketing FR",
-"tier": 2,
-"ok": true,
-"item_count": 1
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 1
-},
-{
 "site_id": "ecommercenews",
 "site_name": "Ecommerce News Europe",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "channelx",
+"site_name": "ChannelX",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -522,36 +501,15 @@
 "item_count": 0
 },
 {
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
+"site_id": "tamebay",
+"site_name": "TameBay",
 "tier": 2,
 "ok": true,
 "item_count": 0
 },
 {
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
+"site_id": "emarketing_fr",
+"site_name": "E-Marketing FR",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -564,6 +522,41 @@
 "item_count": 0
 },
 {
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -571,5 +564,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 122
+"total_stories": 79
 }
