@@ -942,19 +942,6 @@ function renderCrossPicks() {
           </div>
           <div class="pick-row-title">${esc(primary.title_zh || primary.title || st.primary_title || "")}</div>
           ${st.status === "update" ? '<div class="pick-row-repeat">🔁 事件有新进展</div>' : st.status === "repeat" ? '<div class="pick-row-repeat">⏳ 持续跟进</div>' : ""}
-          ${(() => {
-            const e = state.enrichMap && state.enrichMap[primary.url];
-            if (!e) return "";
-            let extra = "";
-            if (e.topic || e.action || (Array.isArray(e.sites) && e.sites.length)) {
-              extra += `<div class="pick-row-impact">🎯 影响${(e.sites||[]).join("/").toUpperCase()} · ${esc(e.topic || "")}${e.action ? " → " + esc(e.action) : ""}</div>`;
-            }
-            if (e.brief) extra += `<div class="pick-row-brief">📌 ${esc(String(e.brief))}</div>`;
-            if (Array.isArray(e.timeline) && e.timeline.length) {
-              extra += `<div class="pick-row-timeline">${e.timeline.slice(0, 5).map(t => `<div>· ${esc(String(t))}</div>`).join("")}</div>`;
-            }
-            return extra;
-          })()}
         </div>
       </a>`;
   });
@@ -1174,7 +1161,8 @@ async function init() {
     }
 
     // 并行加载 AI 数据、来源状态、政策日历
-    const [aiRes, statusRes, policyRes, sourcesRes, storiesRes, enrichRes] = await Promise.allSettled([
+    // 2026-12-21 清理：stories-enriched.json（0915 情报增强 cron 已删）不再加载
+    const [aiRes, statusRes, policyRes, sourcesRes, storiesRes] = await Promise.allSettled([
       fetch("data/latest-24h.json").then(r => {
         if (!r.ok) throw new Error(`AI data HTTP ${r.status}`);
         return r.json();
@@ -1195,8 +1183,6 @@ async function init() {
         if (!r.ok) throw new Error(`Stories HTTP ${r.status}`);
         return r.json();
       }),
-      // 2026-12-04 情报增强层(LLM每日生成,v3.1恢复前端消费;失败/缺文件静默——主流程不依赖)
-      fetch("data/stories-enriched.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
     ]);
 
     // 处理 AI 数据
@@ -1243,10 +1229,7 @@ async function init() {
       console.warn("加载故事线失败:", storiesRes.reason);
     }
 
-    // 情报增强层（v3.1 恢复）：{items:[{url,tier,sites,topic,action,timeline,brief}]} → url 索引
-    if (enrichRes && enrichRes.status === "fulfilled" && enrichRes.value && Array.isArray(enrichRes.value.items)) {
-      state.enrichMap = Object.fromEntries(enrichRes.value.items.map(x => [x.url, x]));
-    }
+    // 2026-12-21 清理：情报增强层（stories-enriched.json，0915 cron 已删）不再处理
 
     // 首次渲染
     renderAll();
