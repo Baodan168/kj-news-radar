@@ -1,30 +1,32 @@
 {
-"generated_at": "2026-12-21T00:41:45.988846Z",
-"date": "2026-12-21",
+"generated_at": "2026-12-22T00:40:26.072081Z",
+"date": "2026-12-22",
 "stats": {
-"raw_items": 80,
-"cross_items": 8,
-"stories": 79,
+"raw_items": 173,
+"cross_items": 13,
+"stories": 166,
 "sources_ok": 36
 },
 "main": [
 {
-"title": "Ozon丢损赔付新算法推迟至2027年1月1日 已交物流的取消、未取货订单也计入实际价值核算",
-"url": "https://www.amz123.com/kx/eCEpZ7R2",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.85,
-"why": "FBA/物流动态，影响补货和时效",
+"title": "亚马逊澳洲站黑五销售额同比增长40.6%，销售高峰提前至首周三",
+"url": "https://www.amz123.com/kx/BBZK7fv5",
+"label": "advertising",
+"label_zh": "广告",
+"score": 0.83,
+"why": "行业趋势/大促节点，提前布局参考",
 "site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
+"sites": [
+"au"
+],
+"intent": "机会",
 "repeat": false,
-"heat": 1.0,
-"participants": 1
+"heat": 1.79,
+"participants": 2
 },
 {
-"title": "亚马逊美国站约4596件发光派对横幅被召回，儿童可接触纽扣电池",
-"url": "https://www.amz123.com/kx/B363ZXYD",
+"title": "美国CPSC召回10.1万台亚马逊在售HALO充电宝",
+"url": "https://www.amz123.com/kx/slzUXPcp",
 "label": "general",
 "label_zh": "资讯",
 "score": 0.79,
@@ -39,45 +41,45 @@
 "participants": 1
 },
 {
-"title": "亚马逊公布2027年SPN规划，AI工具类目首批5家上线",
-"url": "https://www.amz123.com/kx/oMBsvR3k",
+"title": "Amazon Business上调FBA优惠运费门槛：企业客户多件订单折扣最低5%",
+"url": "https://www.ennews.com/news-151496.html",
 "label": "general",
 "label_zh": "资讯",
 "score": 0.79,
-"why": "行业动态｜命中 亚马逊",
-"site_name": "AMZ123",
+"why": "费用调整，直接影响利润率",
+"site_name": "亿恩网",
 "sites": [],
 "intent": "",
+"repeat": false,
+"heat": 0.79,
+"participants": 1
+},
+{
+"title": "Block因反洗钱合规漏洞与美司法部达成9.64亿美元和解",
+"url": "https://www.amz123.com/kx/oQnwBiaw",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 },
 {
-"title": "澳大利亚亿万富翁的财富增加了6860亿美元。那么，他们实际上缴纳了多少税呢？",
-"url": "https://www.smartcompany.com.au/tax/australias-billionaires-686-billion-richer-how-much-tax-do-they-pay",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.79,
-"why": "行业动态｜命中 tax｜AU",
-"site_name": "SmartCompany AU",
-"sites": [
-"au"
-],
-"intent": "",
-"repeat": false,
-"heat": 0.97,
-"participants": 1
-},
-{
-"title": "央视曝光5元虚假海外物流轨迹 中通国际业务负责人停职",
-"url": "https://www.amz123.com/kx/4IXOCaSl",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.73,
-"why": "FBA/物流动态，影响补货和时效",
+"title": "亚马逊欧洲客户回购率达94%，Temu与TikTok仅约60%",
+"url": "https://www.amz123.com/kx/wzGcPrFu",
+"label": "temu",
+"label_zh": "Temu",
+"score": 0.63,
+"why": "行业动态｜命中 temu/亚马逊｜EU",
 "site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
+"sites": [
+"eu"
+],
+"intent": "机会",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
@@ -85,51 +87,49 @@
 ],
 "flash": [
 {
-"title": "亚马逊提醒：通过Lily Maas清关的小微卖家也须在12月30日前提交EUDR尽职调查声明",
-"url": "https://www.amz123.com/kx/pKBIjijB",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.99,
-"why": "卖家操作事项｜命中 亚马逊/卖家/清关",
-"site_name": "AMZ123",
+"title": "亚马逊就全国劳资关系委员会（NLRB）关于“卡车司机工会”在亚马逊设施内非法阻挠并危及工人安全的投诉所作出的回应",
+"url": "https://www.aboutamazon.com/news/workplace/nlrb-complaint-teamsters-blocking-amazon-facilities",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.61,
+"why": "行业动态｜命中 amazon",
+"site_name": "Amazon Newsroom",
 "sites": [],
-"intent": "风险",
-"repeat": true,
-"heat": 0.65,
+"intent": "",
+"repeat": false,
+"heat": 0.84,
 "participants": 1
 },
 {
-"title": "亚马逊广告DVA+进入公开测试，美国站合规广告主可率先在Amazon Ads Agent中启用",
-"url": "https://www.amz123.com/kx/ltFKtMqO",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.79,
-"why": "平台或监管政策变动，需评估运营影响",
-"site_name": "AMZ123",
+"title": "亚马逊与Instinct合作，让自主购物更便捷",
+"url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.61,
+"why": "行业动态｜命中 amazon",
+"site_name": "Amazon Newsroom",
+"sites": [],
+"intent": "",
+"repeat": false,
+"heat": 0.72,
+"participants": 1
+},
+{
+"title": "透明度数据：英国税务与海关总署（HMRC）：人力资源管理信息，2026年11月",
+"url": "https://www.gov.uk/government/publications/hmrc-workforce-management-information-november-2026",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.61,
+"why": "行业动态｜命中 hmrc｜UK",
+"site_name": "HMRC 官方",
 "sites": [
-"us"
+"uk"
 ],
-"intent": "风险",
-"repeat": true,
+"intent": "",
+"repeat": false,
 "heat": 0.65,
 "participants": 1
 },
-{
-"title": "央视调查：宣称日韩直邮的女装实际从青岛发货，伪造物流轨迹5元起",
-"url": "https://www.amz123.com/kx/po9E2TvQ",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.73,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": true,
-"heat": 0.65,
-"participants": 1
-}
-],
-"risk": [
 {
 "title": "Ozon丢损赔付新算法推迟至2027年1月1日 已交物流的取消、未取货订单也计入实际价值核算",
 "url": "https://www.amz123.com/kx/eCEpZ7R2",
@@ -140,8 +140,54 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
+"participants": 1
+},
+{
+"title": "亚马逊美国站约4596件发光派对横幅被召回，儿童可接触纽扣电池",
+"url": "https://www.amz123.com/kx/B363ZXYD",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.79,
+"why": "行业动态｜命中 亚马逊/召回｜US",
+"site_name": "AMZ123",
+"sites": [
+"us"
+],
+"intent": "",
+"repeat": true,
+"heat": 0.5,
+"participants": 1
+},
+{
+"title": "亚马逊公布2027年SPN规划，AI工具类目首批5家上线",
+"url": "https://www.amz123.com/kx/oMBsvR3k",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.79,
+"why": "行业动态｜命中 亚马逊",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "",
+"repeat": true,
+"heat": 0.5,
+"participants": 1
+},
+{
+"title": "澳大利亚亿万富翁的财富增加了6860亿美元。那么，他们实际上缴纳了多少税呢？",
+"url": "https://www.smartcompany.com.au/tax/australias-billionaires-686-billion-richer-how-much-tax-do-they-pay",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.74,
+"why": "行业动态｜命中 tax｜AU",
+"site_name": "SmartCompany AU",
+"sites": [
+"au"
+],
+"intent": "",
+"repeat": true,
+"heat": 0.49,
 "participants": 1
 },
 {
@@ -154,43 +200,43 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
+"repeat": true,
+"heat": 0.5,
+"participants": 1
+}
+],
+"risk": [
+{
+"title": "Block因反洗钱合规漏洞与美司法部达成9.64亿美元和解",
+"url": "https://www.amz123.com/kx/oQnwBiaw",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 },
 {
-"title": "亚马逊提醒：通过Lily Maas清关的小微卖家也须在12月30日前提交EUDR尽职调查声明",
-"url": "https://www.amz123.com/kx/pKBIjijB",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.99,
-"why": "卖家操作事项｜命中 亚马逊/卖家/清关",
+"title": "Ozon丢损赔付新算法推迟至2027年1月1日 已交物流的取消、未取货订单也计入实际价值核算",
+"url": "https://www.amz123.com/kx/eCEpZ7R2",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.85,
+"why": "FBA/物流动态，影响补货和时效",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
 "repeat": true,
-"heat": 0.65,
+"heat": 0.5,
 "participants": 1
 },
 {
-"title": "亚马逊广告DVA+进入公开测试，美国站合规广告主可率先在Amazon Ads Agent中启用",
-"url": "https://www.amz123.com/kx/ltFKtMqO",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.79,
-"why": "平台或监管政策变动，需评估运营影响",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": true,
-"heat": 0.65,
-"participants": 1
-},
-{
-"title": "央视调查：宣称日韩直邮的女装实际从青岛发货，伪造物流轨迹5元起",
-"url": "https://www.amz123.com/kx/po9E2TvQ",
+"title": "央视曝光5元虚假海外物流轨迹 中通国际业务负责人停职",
+"url": "https://www.amz123.com/kx/4IXOCaSl",
 "label": "fee_logistics",
 "label_zh": "费用/物流",
 "score": 0.73,
@@ -199,11 +245,44 @@
 "sites": [],
 "intent": "风险",
 "repeat": true,
-"heat": 0.65,
+"heat": 0.5,
 "participants": 1
 }
 ],
-"opportunity": [],
+"opportunity": [
+{
+"title": "亚马逊澳洲站黑五销售额同比增长40.6%，销售高峰提前至首周三",
+"url": "https://www.amz123.com/kx/BBZK7fv5",
+"label": "advertising",
+"label_zh": "广告",
+"score": 0.83,
+"why": "行业趋势/大促节点，提前布局参考",
+"site_name": "AMZ123",
+"sites": [
+"au"
+],
+"intent": "机会",
+"repeat": false,
+"heat": 1.79,
+"participants": 2
+},
+{
+"title": "亚马逊欧洲客户回购率达94%，Temu与TikTok仅约60%",
+"url": "https://www.amz123.com/kx/wzGcPrFu",
+"label": "temu",
+"label_zh": "Temu",
+"score": 0.63,
+"why": "行业动态｜命中 temu/亚马逊｜EU",
+"site_name": "AMZ123",
+"sites": [
+"eu"
+],
+"intent": "机会",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+}
+],
 "policy": [
 {
 "title": "欧盟 ViDA 数字时代增值税生效：平台视同供应商范围扩大",
@@ -215,7 +294,7 @@
 "impact_level": "high",
 "description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
 "source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 11
+"days_until": 10
 },
 {
 "title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
@@ -227,7 +306,7 @@
 "impact_level": "medium",
 "description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
 "source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 11
+"days_until": 10
 },
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
@@ -242,29 +321,8 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 19
+"days_until": 18
 }
 ],
-"policy_candidates": [
-{
-"title": "亚马逊提醒：通过Lily Maas清关的小微卖家也须在12月30日前提交EUDR尽职调查声明",
-"url": "https://www.amz123.com/kx/pKBIjijB",
-"site_name": "AMZ123",
-"extracted_date": "2026-12-30",
-"matched_text": "12月30日",
-"status": "待确认",
-"first_seen": "2026-12-21",
-"in_seed": false
-},
-{
-"title": "CBP拟分阶段执行外国IOR新规 1月5日起须在ACE申报身份",
-"url": "https://www.amz123.com/kx/bYlR0xdI",
-"site_name": "AMZ123",
-"extracted_date": "2027-01-05",
-"matched_text": "1月5日",
-"status": "待确认",
-"first_seen": "2026-12-21",
-"in_seed": false
-}
-]
+"policy_candidates": []
 }
