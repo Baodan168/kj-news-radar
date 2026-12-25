@@ -1,27 +1,165 @@
 {
-"generated_at": "2026-12-24T00:42:03.255229Z",
-"date": "2026-12-24",
+"generated_at": "2026-12-25T00:41:01.818617Z",
+"date": "2026-12-25",
 "stats": {
-"raw_items": 125,
-"cross_items": 13,
-"stories": 124,
-"sources_ok": 36
+"raw_items": 230,
+"cross_items": 20,
+"stories": 224,
+"sources_ok": 37
 },
 "main": [
+{
+"title": "2027年亚马逊欧洲站销售佣金和亚马逊物流费用变更",
+"url": "https://globalselling.amazon.com/news/news-notics-261204",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 1.0,
+"why": "费用调整，直接影响利润率",
+"site_name": "亚马逊全球开店",
+"sites": [
+"eu"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "卖家自配送必读：亚马逊 Easy Ship 全新上线！",
+"url": "https://globalselling.amazon.com/news/news-brand-251221",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 1.0,
+"why": "FBA/物流动态，影响补货和时效",
+"site_name": "亚马逊全球开店",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊澳洲站移动电源合规截止日期为2027年1月8日",
+"url": "https://www.amz123.com/kx/zSUU3drB",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 1.0,
+"why": "合规截止临近，需立即确认是否受影响",
+"site_name": "AMZ123",
+"sites": [
+"au"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "俄罗斯延长谷物出口浮动关税豁免至2027年3月31日",
+"url": "https://www.ennews.com/news-151820.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.85,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "亿恩网",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 0.78,
+"participants": 1
+},
+{
+"title": "亚马逊在澳大利亚下架内置人工智能的儿童玩具",
+"url": "https://www.ennews.com/news-151819.html",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.83,
+"why": "行业动态｜命中 亚马逊｜AU",
+"site_name": "亿恩网",
+"sites": [
+"au"
+],
+"intent": "",
+"repeat": false,
+"heat": 0.78,
+"participants": 1
+}
+],
+"flash": [
+{
+"title": "Wildberries在欧盟制裁创始人Kim后仍售德国品牌，德企面临合规风险",
+"url": "https://www.ennews.com/news-151818.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.77,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "亿恩网",
+"sites": [
+"eu"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 0.78,
+"participants": 1
+},
+{
+"title": "亚马逊关键词排名下滑：7大原因及相应解决方法",
+"url": "https://amalert.co.uk/updates/amazon-keyword-rank-drop-7-causes-how-to-fix-each-one-f1097336",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.67,
+"why": "行业动态｜命中 amazon｜UK",
+"site_name": "Amalert UK",
+"sites": [
+"uk"
+],
+"intent": "",
+"repeat": false,
+"heat": 0.34,
+"participants": 1
+},
+{
+"title": "亚马逊源仓全球履约服务FFO开启试运营",
+"url": "https://globalselling.amazon.com/news/news-brand-261217",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.61,
+"why": "行业动态｜命中 亚马逊",
+"site_name": "亚马逊全球开店",
+"sites": [],
+"intent": "",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊全球开店发布“开售即全球”，并宣布",
+"url": "https://globalselling.amazon.com/news/news-brand-261216",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.61,
+"why": "行业动态｜命中 亚马逊/全球开店",
+"site_name": "亚马逊全球开店",
+"sites": [],
+"intent": "",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
 {
 "title": "提供报关软件的软件开发商",
 "url": "https://www.gov.uk/guidance/list-of-software-developers-providing-customs-declaration-support",
 "label": "general",
 "label_zh": "资讯",
-"score": 1.0,
+"score": 0.98,
 "why": "行业动态｜命中 —｜UK",
 "site_name": "HMRC 官方",
 "sites": [
 "uk"
 ],
 "intent": "",
-"repeat": false,
-"heat": 0.76,
+"repeat": true,
+"heat": 0.38,
 "participants": 1
 },
 {
@@ -29,15 +167,15 @@
 "url": "https://www.ennews.com/news-151717.html",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.93,
+"score": 0.9,
 "why": "税务/关税变动，影响成本核算",
 "site_name": "亿恩网",
 "sites": [
 "us"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 0.79,
+"repeat": true,
+"heat": 0.4,
 "participants": 1
 },
 {
@@ -50,8 +188,8 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 },
 {
@@ -66,219 +204,79 @@
 "us"
 ],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊美国上线AI聊天商品推荐服务，交易仍回流站内",
-"url": "https://www.amz123.com/kx/Q9eOrj6G",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.79,
-"why": "行业动态｜命中 亚马逊｜US",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 }
 ],
-"flash": [
+"risk": [
 {
-"title": "亚马逊企业购多件订单折扣门槛上调至5%",
-"url": "https://www.amz123.com/kx/CsYZtpyp",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.79,
-"why": "费用调整，直接影响利润率",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊集中审核P-4账户 部分账号已被冻结",
-"url": "https://www.amz123.com/kx/Iyicg8QX",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.79,
-"why": "账号安全类信号，涉及封号/申诉风险",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "京东物流与美的在欧洲新开两大海外仓",
-"url": "https://www.amz123.com/kx/ScmEfRDA",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.77,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "AMZ123",
-"sites": [
-"eu"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "波兰2027年起要求外国电商卖家指定EPR当地代表",
-"url": "https://www.ennews.com/news-151718.html",
+"title": "2027年亚马逊欧洲站销售佣金和亚马逊物流费用变更",
+"url": "https://globalselling.amazon.com/news/news-notics-261204",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.77,
-"why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
-"site_name": "亿恩网",
+"score": 1.0,
+"why": "费用调整，直接影响利润率",
+"site_name": "亚马逊全球开店",
 "sites": [
 "eu"
 ],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "卖家自配送必读：亚马逊 Easy Ship 全新上线！",
+"url": "https://globalselling.amazon.com/news/news-brand-251221",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 1.0,
+"why": "FBA/物流动态，影响补货和时效",
+"site_name": "亚马逊全球开店",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊澳洲站移动电源合规截止日期为2027年1月8日",
+"url": "https://www.amz123.com/kx/zSUU3drB",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 1.0,
+"why": "合规截止临近，需立即确认是否受影响",
+"site_name": "AMZ123",
+"sites": [
+"au"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "俄罗斯延长谷物出口浮动关税豁免至2027年3月31日",
+"url": "https://www.ennews.com/news-151820.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.85,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "亿恩网",
+"sites": [],
 "intent": "风险",
 "repeat": false,
 "heat": 0.78,
 "participants": 1
 },
 {
-"title": "TikTok美区卖家入仓时间或延迟一周，IOR新规设过渡期",
-"url": "https://www.amz123.com/kx/vX4hV5LV",
+"title": "Wildberries在欧盟制裁创始人Kim后仍售德国品牌，德企面临合规风险",
+"url": "https://www.ennews.com/news-151818.html",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.73,
+"score": 0.77,
 "why": "平台或监管政策变动，需评估运营影响",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "美哥结束互惠贸易谈判 21亿美元出口产品免12.5%关税",
-"url": "https://www.amz123.com/kx/pDK85Bh1",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.73,
-"why": "税务/关税变动，影响成本核算",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "美区物流炸锅！百万件包裹可能受影响，卖家直呼这一年白干了！",
-"url": "https://www.ennews.com/article-32110-1.html",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.68,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "亿恩网",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 0.69,
-"participants": 1
-},
-{
-"title": "进出口玩具和游戏的分类",
-"url": "https://www.gov.uk/guidance/classifying-toys-games-and-festive-articles-for-import-and-export",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.61,
-"why": "行业动态｜命中 —｜UK",
-"site_name": "HMRC 官方",
-"sites": [
-"uk"
-],
-"intent": "",
-"repeat": false,
-"heat": 0.68,
-"participants": 1
-}
-],
-"risk": [
-{
-"title": "泰国拟于1月5日前请求美国对另外6至7类产品豁免关税",
-"url": "https://www.ennews.com/news-151717.html",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.93,
-"why": "税务/关税变动，影响成本核算",
-"site_name": "亿恩网",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 0.79,
-"participants": 1
-},
-{
-"title": "亚马逊FBA配送费减免门槛升至5% 数量折扣扩展至普通买家",
-"url": "https://www.amz123.com/kx/oV73Ww0z",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.79,
-"why": "费用调整，直接影响利润率",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊集中审核P-4账户 部分账号已被冻结",
-"url": "https://www.amz123.com/kx/Iyicg8QX",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.79,
-"why": "账号安全类信号，涉及封号/申诉风险",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "京东物流与美的在欧洲新开两大海外仓",
-"url": "https://www.amz123.com/kx/ScmEfRDA",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.77,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "AMZ123",
-"sites": [
-"eu"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "波兰2027年起要求外国电商卖家指定EPR当地代表",
-"url": "https://www.ennews.com/news-151718.html",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.77,
-"why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
 "site_name": "亿恩网",
 "sites": [
 "eu"
@@ -302,8 +300,8 @@
 "us"
 ],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 }
 ],
@@ -318,7 +316,7 @@
 "impact_level": "high",
 "description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
 "source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 8
+"days_until": 7
 },
 {
 "title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
@@ -330,7 +328,7 @@
 "impact_level": "medium",
 "description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
 "source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 8
+"days_until": 7
 },
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
@@ -345,8 +343,19 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 16
+"days_until": 15
 }
 ],
-"policy_candidates": []
+"policy_candidates": [
+{
+"title": "亚马逊澳洲站移动电源合规截止日期为2027年1月8日",
+"url": "https://www.amz123.com/kx/zSUU3drB",
+"site_name": "AMZ123",
+"extracted_date": "2027-01-08",
+"matched_text": "2027年1月8日",
+"status": "待确认",
+"first_seen": "2026-12-25",
+"in_seed": false
+}
+]
 }
