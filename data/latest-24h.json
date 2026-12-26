@@ -1,179 +1,86 @@
 {
-"generated_at": "2026-12-25T00:41:01.818617Z",
+"generated_at": "2026-12-26T00:41:06.014066Z",
 "window_hours": 24,
-"total_items": 20,
-"total_items_cross_raw": 111,
-"total_items_raw": 230,
-"total_items_all_mode": 230,
+"total_items": 7,
+"total_items_cross_raw": 45,
+"total_items_raw": 90,
+"total_items_all_mode": 90,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3433,
-"site_count": 37,
-"source_count": 15,
+"archive_total": 3415,
+"site_count": 36,
+"source_count": 6,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 8,
-"raw_count": 72
+"count": 5,
+"raw_count": 38
 },
 {
 "site_id": "ennews",
 "site_name": "亿恩网",
-"count": 6,
-"raw_count": 43
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"count": 4,
-"raw_count": 6
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"count": 1,
-"raw_count": 11
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"count": 1,
-"raw_count": 3
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "sp_api",
-"site_name": "SP-API Changelog",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"count": 0,
-"raw_count": 5
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"count": 0,
-"raw_count": 13
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"count": 0,
-"raw_count": 1
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"count": 0,
-"raw_count": 5
-},
-{
-"site_id": "baijing",
-"site_name": "白鲸出海",
-"count": 0,
-"raw_count": 20
+"count": 2,
+"raw_count": 23
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 4
+"raw_count": 1
+},
+{
+"site_id": "baijing",
+"site_name": "白鲸出海",
+"count": 0,
+"raw_count": 10
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"count": 0,
+"raw_count": 1
 },
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "count": 0,
-"raw_count": 13
+"raw_count": 7
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 31
+"raw_count": 10
 }
 ],
 "items": [
 {
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "2027年亚马逊欧洲站销售佣金和亚马逊物流费用变更",
-"url": "https://globalselling.amazon.com/news/news-notics-261204",
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "Shopify Analytics 12月22日上线商品会话报告：可按单个商品查看浏览、加购、结账与购买情况",
+"url": "https://www.amz123.com/kx/CbARRrr5",
 "published_at": null,
 "date_trusted": false,
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [
-"eu"
-],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"eu": 0.4
-},
-"cross_signals": [
-"亚马逊",
-"物流"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"佣金",
-"变更",
-"物流",
-"费用"
-],
-"backing": "official_source"
-},
-"story_status": "update"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "卖家自配送必读：亚马逊 Easy Ship 全新上线！",
-"url": "https://globalselling.amazon.com/news/news-brand-251221",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 1.0,
-"cross_label": "fee_logistics",
-"cross_dimension": "钱",
+"cross_score": 0.93,
+"cross_label": "platform_trend",
+"cross_dimension": "竞争",
 "cross_sites": [],
-"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_why": "平台趋势｜命中 shopify",
 "cross_platforms": [
-"亚马逊"
+"shopify"
 ],
 "cross_market_scores": {},
 "cross_signals": [
-"亚马逊",
-"卖家",
-"卖家"
+"shopify"
 ],
 "cross_evidence": {
 "tier": "hard",
 "action": [
 "上线"
 ],
-"backing": "official_source"
+"backing": "explicit_date"
 },
 "story_status": "new"
 },
@@ -181,301 +88,23 @@
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "亚马逊澳洲站移动电源合规截止日期为2027年1月8日",
-"url": "https://www.amz123.com/kx/zSUU3drB",
+"title": "亚马逊欧洲五站企业购多件折扣门槛上调至5%",
+"url": "https://www.amz123.com/kx/Uyj1dExH",
 "published_at": null,
 "date_trusted": false,
-"cross_score": 1.0,
-"cross_label": "policy_update",
-"cross_dimension": "号",
-"cross_sites": [
-"au"
-],
-"cross_why": "合规截止临近，需立即确认是否受影响",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"au": 0.4
-},
-"cross_signals": [
-"亚马逊",
-"合规"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"合规",
-"截止"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "亚马逊源仓全球履约服务FFO开启试运营",
-"url": "https://globalselling.amazon.com/news/news-brand-261217",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_dimension": "效率",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "new"
-},
-{
-"site_id": "gs_amazon",
-"site_name": "亚马逊全球开店",
-"source": "全球开店公告",
-"title": "亚马逊全球开店发布“开售即全球”，并宣布",
-"url": "https://globalselling.amazon.com/news/news-brand-261216",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 亚马逊/全球开店",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"全球开店"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "update"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "俄罗斯延长谷物出口浮动关税豁免至2027年3月31日",
-"url": "https://www.ennews.com/news-151820.html",
-"published_at": "2026-12-24T16:09:26Z",
-"cross_score": 0.85,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"关税"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"关税",
-"税"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "亚马逊在澳大利亚下架内置人工智能的儿童玩具",
-"url": "https://www.ennews.com/news-151819.html",
-"published_at": "2026-12-24T16:04:26Z",
 "cross_score": 0.83,
 "cross_label": "general",
-"cross_dimension": "号",
-"cross_sites": [
-"au"
-],
-"cross_why": "行业动态｜命中 亚马逊｜AU",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"au": 0.2
-},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"下架"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "Wildberries在欧盟制裁创始人Kim后仍售德国品牌，德企面临合规风险",
-"url": "https://www.ennews.com/news-151818.html",
-"published_at": "2026-12-24T15:58:03Z",
-"cross_score": 0.77,
-"cross_label": "policy_update",
-"cross_dimension": "号",
+"cross_dimension": "",
 "cross_sites": [
 "eu"
 ],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [
-"wildberries"
-],
-"cross_market_scores": {
-"eu": 0.38
-},
-"cross_signals": [
-"wildberries",
-"制裁",
-"合规"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"合规"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊FBA配送费减免门槛升至5% 数量折扣扩展至普通买家",
-"url": "https://www.amz123.com/kx/oV73Ww0z",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.79,
-"cross_label": "fee_logistics",
-"cross_dimension": "货",
-"cross_sites": [],
-"cross_why": "费用调整，直接影响利润率",
-"cross_platforms": [
-"亚马逊",
-"fba"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"fba",
-"亚马逊",
-"买家"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"配送费"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊美国站数量折扣向所有消费者开放，买赠促销每场收取5美元",
-"url": "https://www.amz123.com/kx/PpYrQKfg",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_dimension": "流量",
-"cross_sites": [
-"us"
-],
-"cross_why": "广告投放变化｜命中 亚马逊｜US",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"us": 0.21
-},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"开放"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊美国上线AI聊天商品推荐服务，交易仍回流站内",
-"url": "https://www.amz123.com/kx/Q9eOrj6G",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [
-"us"
-],
-"cross_why": "行业动态｜命中 亚马逊｜US",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {
-"us": 0.18
-},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"上线"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊企业购多件订单折扣门槛上调至5%",
-"url": "https://www.amz123.com/kx/CsYZtpyp",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.79,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [],
 "cross_why": "费用调整，直接影响利润率",
 "cross_platforms": [
 "亚马逊"
 ],
-"cross_market_scores": {},
+"cross_market_scores": {
+"eu": 0.33
+},
 "cross_signals": [
 "亚马逊"
 ],
@@ -486,21 +115,21 @@
 ],
 "backing": null
 },
-"story_status": "repeat"
+"story_status": "update"
 },
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "亚马逊集中审核P-4账户 部分账号已被冻结",
-"url": "https://www.amz123.com/kx/Iyicg8QX",
+"title": "亚马逊P-4审核穿透核查账号历史",
+"url": "https://www.amz123.com/kx/iKX4vTdU",
 "published_at": null,
 "date_trusted": false,
 "cross_score": 0.79,
-"cross_label": "seller_action",
+"cross_label": "general",
 "cross_dimension": "号",
 "cross_sites": [],
-"cross_why": "账号安全类信号，涉及封号/申诉风险",
+"cross_why": "行业动态｜命中 亚马逊",
 "cross_platforms": [
 "亚马逊"
 ],
@@ -511,117 +140,21 @@
 "cross_evidence": {
 "tier": "medium",
 "action": [
-"冻结",
 "审核"
 ],
 "backing": null
 },
-"story_status": "repeat"
+"story_status": "new"
 },
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "京东物流与美的在欧洲新开两大海外仓",
-"url": "https://www.amz123.com/kx/ScmEfRDA",
+"title": "波兰自2027年起要求外国电商卖家指定EPR当地代表",
+"url": "https://www.amz123.com/kx/eOKw63ce",
 "published_at": null,
 "date_trusted": false,
 "cross_score": 0.77,
-"cross_label": "fee_logistics",
-"cross_dimension": "货",
-"cross_sites": [
-"eu"
-],
-"cross_why": "FBA/物流动态，影响补货和时效",
-"cross_platforms": [],
-"cross_market_scores": {
-"eu": 0.38
-},
-"cross_signals": [
-"海外仓",
-"物流"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"物流"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "TikTok美区卖家入仓时间或延迟一周，IOR新规设过渡期",
-"url": "https://www.amz123.com/kx/vX4hV5LV",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_dimension": "货",
-"cross_sites": [
-"us"
-],
-"cross_why": "平台或监管政策变动，需评估运营影响",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.38
-},
-"cross_signals": [
-"卖家",
-"卖家"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"新规"
-],
-"backing": null
-},
-"story_status": "repeat"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "泰国拟于1月5日前请求美国对另外6至7类产品豁免关税",
-"url": "https://www.ennews.com/news-151717.html",
-"published_at": "2026-12-23T16:44:05Z",
-"cross_score": 0.9,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [
-"us"
-],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {
-"us": 0.3
-},
-"cross_signals": [
-"关税",
-"关税"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"关税",
-"税"
-],
-"backing": "explicit_date"
-},
-"story_status": "repeat"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "波兰2027年起要求外国电商卖家指定EPR当地代表",
-"url": "https://www.ennews.com/news-151718.html",
-"published_at": "2026-12-23T16:17:22Z",
-"cross_score": 0.74,
 "cross_label": "policy_update",
 "cross_dimension": "号",
 "cross_sites": [
@@ -649,56 +182,48 @@
 "story_status": "repeat"
 },
 {
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Software developers providing customs declaration software",
-"title_zh": "提供报关软件的软件开发商",
-"url": "https://www.gov.uk/guidance/list-of-software-developers-providing-customs-declaration-support",
-"published_at": "2026-12-23T15:08:43Z",
-"cross_score": 0.98,
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "俄铁下调经下列宁斯科耶-同江口岸对华货运费率，最高折扣20%",
+"url": "https://www.amz123.com/kx/UuAeoP5N",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
 "cross_label": "general",
 "cross_dimension": "",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 —｜UK",
+"cross_sites": [],
+"cross_why": "费用调整，直接影响利润率",
 "cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.6
-},
-"cross_signals": [],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"customs"
+"cross_market_scores": {},
+"cross_signals": [
+"货运"
 ],
-"backing": "official_source"
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"费率",
+"运费"
+],
+"backing": null
 },
-"story_status": "repeat"
+"story_status": "new"
 },
 {
 "site_id": "ennews",
 "site_name": "亿恩网",
 "source": "跨境资讯",
-"title": "美区物流炸锅！百万件包裹可能受影响，卖家直呼这一年白干了！",
-"url": "https://www.ennews.com/article-32110-1.html",
-"published_at": "2026-12-23T11:45:35Z",
-"cross_score": 0.65,
+"title": "RWB支持建立欧亚经济联盟统一物流网络",
+"url": "https://www.ennews.com/news-151932.html",
+"published_at": "2026-12-25T16:10:22Z",
+"cross_score": 0.73,
 "cross_label": "fee_logistics",
 "cross_dimension": "货",
-"cross_sites": [
-"us"
-],
+"cross_sites": [],
 "cross_why": "FBA/物流动态，影响补货和时效",
 "cross_platforms": [],
-"cross_market_scores": {
-"us": 0.3
-},
+"cross_market_scores": {},
 "cross_signals": [
-"卖家",
-"卖家",
-"包裹",
 "物流"
 ],
 "cross_evidence": {
@@ -708,36 +233,37 @@
 ],
 "backing": null
 },
-"story_status": "repeat"
+"story_status": "new"
 },
 {
-"site_id": "amalert",
-"site_name": "Amalert UK",
-"source": "Amazon官方聚合",
-"title": "Amazon Keyword Rank Drop: 7 Causes & How to Fix Each One",
-"title_zh": "亚马逊关键词排名下滑：7大原因及相应解决方法",
-"url": "https://amalert.co.uk/updates/amazon-keyword-rank-drop-7-causes-how-to-fix-each-one-f1097336",
-"published_at": "2026-12-23T11:30:00Z",
-"cross_score": 0.67,
-"cross_label": "general",
-"cross_dimension": "流量",
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "欧洲自由贸易联盟明年起对92.5%泰国税目商品减免进口关税",
+"url": "https://www.ennews.com/news-151923.html",
+"published_at": "2026-12-25T15:26:42Z",
+"cross_score": 0.77,
+"cross_label": "policy_update",
+"cross_dimension": "钱",
 "cross_sites": [
-"uk"
+"eu"
 ],
-"cross_why": "行业动态｜命中 amazon｜UK",
-"cross_platforms": [
-"amazon"
-],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
 "cross_market_scores": {
-"uk": 0.4
+"eu": 0.38
 },
 "cross_signals": [
-"amazon"
+"关税",
+"关税"
 ],
 "cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
 },
 "story_status": "new"
 }
@@ -756,7 +282,7 @@
 "site_name": "HMRC 官方",
 "tier": 1,
 "ok": true,
-"item_count": 20
+"item_count": 14
 },
 {
 "site_id": "opss_uk",
@@ -794,18 +320,18 @@
 "item_count": 3
 },
 {
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"tier": 1,
-"ok": true,
-"item_count": 1
-},
-{
 "site_id": "sp_api",
 "site_name": "SP-API Changelog",
 "tier": 1,
 "ok": true,
 "item_count": 1
+},
+{
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
+"tier": 1,
+"ok": true,
+"item_count": 0
 },
 {
 "site_id": "about_amazon_uk",
@@ -840,7 +366,7 @@
 "site_name": "亿恩网",
 "tier": 2,
 "ok": true,
-"item_count": 23
+"item_count": 24
 },
 {
 "site_id": "ecomengine",
@@ -848,20 +374,6 @@
 "tier": 2,
 "ok": true,
 "item_count": 20
-},
-{
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"tier": 2,
-"ok": true,
-"item_count": 15
-},
-{
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"tier": 2,
-"ok": true,
-"item_count": 13
 },
 {
 "site_id": "marketplace_pulse",
@@ -885,36 +397,36 @@
 "item_count": 10
 },
 {
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"tier": 2,
+"ok": true,
+"item_count": 6
+},
+{
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
-"item_count": 7
+"item_count": 5
 },
 {
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "tier": 2,
 "ok": true,
-"item_count": 5
+"item_count": 3
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
-"tier": 2,
-"ok": true,
-"item_count": 4
-},
-{
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
-"tier": 2,
-"ok": true,
-"item_count": 2
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
 "tier": 2,
 "ok": true,
 "item_count": 1
@@ -934,15 +446,15 @@
 "item_count": 0
 },
 {
-"site_id": "ecommercenews_nl",
-"site_name": "EcommerceNews NL",
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
 "tier": 2,
 "ok": true,
 "item_count": 0
 },
 {
-"site_id": "t3n_de",
-"site_name": "t3n E-Commerce",
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -962,6 +474,13 @@
 "item_count": 0
 },
 {
+"site_id": "channelx",
+"site_name": "ChannelX",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "smartcompany_au",
 "site_name": "SmartCompany AU",
 "tier": 2,
@@ -976,8 +495,8 @@
 "item_count": 0
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -1004,5 +523,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 224
+"total_stories": 87
 }
