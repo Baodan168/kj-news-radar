@@ -1,13 +1,59 @@
 {
-"generated_at": "2026-12-26T00:41:06.014066Z",
-"date": "2026-12-26",
+"generated_at": "2026-12-27T00:40:12.700789Z",
+"date": "2026-12-27",
 "stats": {
-"raw_items": 90,
-"cross_items": 7,
-"stories": 87,
-"sources_ok": 36
+"raw_items": 145,
+"cross_items": 10,
+"stories": 140,
+"sources_ok": 33
 },
 "main": [
+{
+"title": "欧亚经济委员会确认跨境电商新规：预计2027年1月1日生效，新增电子商务商品报关单与电商运营商制度",
+"url": "https://www.amz123.com/kx/d2TODwb7",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.93,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "eBay全站点禁售16岁以下AI聊天机器人玩具，亚马逊转向事前审批通道",
+"url": "https://www.amz123.com/kx/CJlFK2pp",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.79,
+"why": "行业动态｜命中 ebay/亚马逊",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "美国对进口无烟煤加征最高100%关税",
+"url": "https://www.amz123.com/kx/7y45YNWU",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "AMZ123",
+"sites": [
+"us"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+}
+],
+"flash": [
 {
 "title": "Shopify Analytics 12月22日上线商品会话报告：可按单个商品查看浏览、加购、结账与购买情况",
 "url": "https://www.amz123.com/kx/CbARRrr5",
@@ -18,8 +64,8 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 },
 {
@@ -34,8 +80,8 @@
 "eu"
 ],
 "intent": "",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 },
 {
@@ -48,8 +94,24 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
+"participants": 1
+},
+{
+"title": "波兰自2027年起要求外国电商卖家指定EPR当地代表",
+"url": "https://www.amz123.com/kx/eOKw63ce",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.77,
+"why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
+"site_name": "AMZ123",
+"sites": [
+"eu"
+],
+"intent": "风险",
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 },
 {
@@ -57,15 +119,15 @@
 "url": "https://www.ennews.com/news-151923.html",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.77,
+"score": 0.74,
 "why": "税务/关税变动，影响成本核算",
 "site_name": "亿恩网",
 "sites": [
 "eu"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 0.77,
+"repeat": true,
+"heat": 0.38,
 "participants": 1
 },
 {
@@ -78,24 +140,54 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
-}
-],
-"flash": [
+},
 {
 "title": "RWB支持建立欧亚经济联盟统一物流网络",
 "url": "https://www.ennews.com/news-151932.html",
 "label": "fee_logistics",
 "label_zh": "费用/物流",
-"score": 0.73,
+"score": 0.7,
 "why": "FBA/物流动态，影响补货和时效",
 "site_name": "亿恩网",
 "sites": [],
 "intent": "风险",
+"repeat": true,
+"heat": 0.39,
+"participants": 1
+}
+],
+"risk": [
+{
+"title": "欧亚经济委员会确认跨境电商新规：预计2027年1月1日生效，新增电子商务商品报关单与电商运营商制度",
+"url": "https://www.amz123.com/kx/d2TODwb7",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.93,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
 "repeat": false,
-"heat": 0.78,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "美国对进口无烟煤加征最高100%关税",
+"url": "https://www.amz123.com/kx/7y45YNWU",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "AMZ123",
+"sites": [
+"us"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
 "participants": 1
 },
 {
@@ -111,25 +203,23 @@
 ],
 "intent": "风险",
 "repeat": true,
-"heat": 1.0,
+"heat": 0.5,
 "participants": 1
-}
-],
-"risk": [
+},
 {
 "title": "欧洲自由贸易联盟明年起对92.5%泰国税目商品减免进口关税",
 "url": "https://www.ennews.com/news-151923.html",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.77,
+"score": 0.74,
 "why": "税务/关税变动，影响成本核算",
 "site_name": "亿恩网",
 "sites": [
 "eu"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 0.77,
+"repeat": true,
+"heat": 0.38,
 "participants": 1
 },
 {
@@ -137,29 +227,13 @@
 "url": "https://www.ennews.com/news-151932.html",
 "label": "fee_logistics",
 "label_zh": "费用/物流",
-"score": 0.73,
+"score": 0.7,
 "why": "FBA/物流动态，影响补货和时效",
 "site_name": "亿恩网",
 "sites": [],
 "intent": "风险",
-"repeat": false,
-"heat": 0.78,
-"participants": 1
-},
-{
-"title": "波兰自2027年起要求外国电商卖家指定EPR当地代表",
-"url": "https://www.amz123.com/kx/eOKw63ce",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.77,
-"why": "EU/UK 合规要求，影响 UK/EU 站在售产品",
-"site_name": "AMZ123",
-"sites": [
-"eu"
-],
-"intent": "风险",
 "repeat": true,
-"heat": 1.0,
+"heat": 0.39,
 "participants": 1
 }
 ],
@@ -174,8 +248,8 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.5,
 "participants": 1
 }
 ],
@@ -190,7 +264,7 @@
 "impact_level": "high",
 "description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
 "source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 6
+"days_until": 5
 },
 {
 "title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
@@ -202,7 +276,7 @@
 "impact_level": "medium",
 "description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
 "source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 6
+"days_until": 5
 },
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
@@ -217,7 +291,7 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 14
+"days_until": 13
 }
 ],
 "policy_candidates": [
@@ -228,7 +302,27 @@
 "extracted_date": "2027-01-01",
 "matched_text": "2027年1月1日",
 "status": "待确认",
-"first_seen": "2026-12-26",
+"first_seen": "2026-12-27",
+"in_seed": false
+},
+{
+"title": "欧亚经济委员会确认跨境电商新规：预计2027年1月1日生效，新增电子商务商品报关单与电商运营商制度",
+"url": "https://www.amz123.com/kx/d2TODwb7",
+"site_name": "AMZ123",
+"extracted_date": "2027-01-01",
+"matched_text": "2027年1月1日",
+"status": "待确认",
+"first_seen": "2026-12-27",
+"in_seed": false
+},
+{
+"title": "印度要求折扣旁标注30天最低价，2027年1月1日起实施",
+"url": "https://www.amz123.com/kx/3WLEoYEw",
+"site_name": "AMZ123",
+"extracted_date": "2027-01-01",
+"matched_text": "2027年1月1日",
+"status": "待确认",
+"first_seen": "2026-12-27",
 "in_seed": false
 }
 ]

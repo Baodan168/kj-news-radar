@@ -1,21 +1,21 @@
 {
-"generated_at": "2026-12-26T00:41:06.014066Z",
+"generated_at": "2026-12-27T00:40:12.700789Z",
 "window_hours": 24,
-"total_items": 7,
-"total_items_cross_raw": 45,
-"total_items_raw": 90,
-"total_items_all_mode": 90,
+"total_items": 10,
+"total_items_cross_raw": 66,
+"total_items_raw": 145,
+"total_items_all_mode": 145,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3415,
-"site_count": 36,
-"source_count": 6,
+"archive_total": 3470,
+"site_count": 33,
+"source_count": 7,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 5,
-"raw_count": 38
+"count": 8,
+"raw_count": 78
 },
 {
 "site_id": "ennews",
@@ -27,7 +27,7 @@
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 1
+"raw_count": 3
 },
 {
 "site_id": "baijing",
@@ -45,16 +45,118 @@
 "site_id": "cifnews",
 "site_name": "雨果跨境",
 "count": 0,
-"raw_count": 7
+"raw_count": 9
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 10
+"raw_count": 17
+},
+{
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"count": 0,
+"raw_count": 4
 }
 ],
 "items": [
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "欧亚经济委员会确认跨境电商新规：预计2027年1月1日生效，新增电子商务商品报关单与电商运营商制度",
+"url": "https://www.amz123.com/kx/d2TODwb7",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.93,
+"cross_label": "policy_update",
+"cross_dimension": "号",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"报关",
+"跨境",
+"跨境电商",
+"电商",
+"报关"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"新规",
+"生效"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "eBay全站点禁售16岁以下AI聊天机器人玩具，亚马逊转向事前审批通道",
+"url": "https://www.amz123.com/kx/CJlFK2pp",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "general",
+"cross_dimension": "号",
+"cross_sites": [],
+"cross_why": "行业动态｜命中 ebay/亚马逊",
+"cross_platforms": [
+"亚马逊",
+"ebay"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"ebay",
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"禁售"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国对进口无烟煤加征最高100%关税",
+"url": "https://www.amz123.com/kx/7y45YNWU",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_dimension": "钱",
+"cross_sites": [
+"us"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
+},
+"story_status": "new"
+},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
@@ -82,7 +184,7 @@
 ],
 "backing": "explicit_date"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -115,7 +217,7 @@
 ],
 "backing": null
 },
-"story_status": "update"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -144,7 +246,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -207,7 +309,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "ennews",
@@ -216,7 +318,7 @@
 "title": "RWB支持建立欧亚经济联盟统一物流网络",
 "url": "https://www.ennews.com/news-151932.html",
 "published_at": "2026-12-25T16:10:22Z",
-"cross_score": 0.73,
+"cross_score": 0.7,
 "cross_label": "fee_logistics",
 "cross_dimension": "货",
 "cross_sites": [],
@@ -233,7 +335,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "ennews",
@@ -242,7 +344,7 @@
 "title": "欧洲自由贸易联盟明年起对92.5%泰国税目商品减免进口关税",
 "url": "https://www.ennews.com/news-151923.html",
 "published_at": "2026-12-25T15:26:42Z",
-"cross_score": 0.77,
+"cross_score": 0.74,
 "cross_label": "policy_update",
 "cross_dimension": "钱",
 "cross_sites": [
@@ -265,7 +367,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 }
 ],
 "all_mode_data_url": "data/latest-24h-all.json",
@@ -276,13 +378,6 @@
 "tier": 1,
 "ok": true,
 "item_count": 30
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"tier": 1,
-"ok": true,
-"item_count": 14
 },
 {
 "site_id": "opss_uk",
@@ -306,8 +401,8 @@
 "item_count": 9
 },
 {
-"site_id": "amalert",
-"site_name": "Amalert UK",
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
 "tier": 1,
 "ok": true,
 "item_count": 3
@@ -341,6 +436,13 @@
 "item_count": 0
 },
 {
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"tier": 1,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "amz123",
 "site_name": "AMZ123",
 "tier": 2,
@@ -366,7 +468,7 @@
 "site_name": "亿恩网",
 "tier": 2,
 "ok": true,
-"item_count": 24
+"item_count": 23
 },
 {
 "site_id": "ecomengine",
@@ -374,6 +476,13 @@
 "tier": 2,
 "ok": true,
 "item_count": 20
+},
+{
+"site_id": "amzdh",
+"site_name": "AMZDH",
+"tier": 2,
+"ok": true,
+"item_count": 15
 },
 {
 "site_id": "marketplace_pulse",
@@ -397,57 +506,29 @@
 "item_count": 10
 },
 {
-"site_id": "amzdh",
-"site_name": "AMZDH",
-"tier": 2,
-"ok": true,
-"item_count": 10
-},
-{
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "tier": 2,
 "ok": true,
-"item_count": 6
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"tier": 2,
-"ok": true,
 "item_count": 5
-},
-{
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"tier": 2,
-"ok": true,
-"item_count": 3
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
+"item_count": 3
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"tier": 2,
+"ok": true,
 "item_count": 1
 },
 {
-"site_id": "ecommercenews",
-"site_name": "Ecommerce News Europe",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "jdn_fr",
-"site_name": "JDN Retail",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "t3n_de",
-"site_name": "t3n E-Commerce",
+"site_id": "channelx",
+"site_name": "ChannelX",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -460,50 +541,8 @@
 "item_count": 0
 },
 {
-"site_id": "emarketing_fr",
-"site_name": "E-Marketing FR",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "channelx",
-"site_name": "ChannelX",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "retailbiz_au",
-"site_name": "RetailBiz AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -516,6 +555,48 @@
 "item_count": 0
 },
 {
+"site_id": "insideretail_au",
+"site_name": "Inside Retail AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "internetretailing_au",
+"site_name": "Internet Retailing AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "insidefmcg_au",
+"site_name": "Inside FMCG AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -523,5 +604,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 87
+"total_stories": 140
 }
