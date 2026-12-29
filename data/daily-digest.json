@@ -1,63 +1,65 @@
 {
-"generated_at": "2026-12-28T00:40:24.420295Z",
-"date": "2026-12-28",
+"generated_at": "2026-12-29T00:40:25.539335Z",
+"date": "2026-12-29",
 "stats": {
-"raw_items": 49,
-"cross_items": 6,
-"stories": 49,
+"raw_items": 102,
+"cross_items": 8,
+"stories": 101,
 "sources_ok": 33
 },
 "main": [
 {
-"title": "亚马逊欧美站下调部分佣金与配送费",
-"url": "https://www.amz123.com/kx/cxm6251u",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.79,
-"why": "费用调整，直接影响利润率",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "eBay多站点禁售儿童AI陪伴玩具，亚马逊转为事前审批",
-"url": "https://www.amz123.com/kx/bnI8SbqF",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.79,
-"why": "行业动态｜命中 ebay/亚马逊",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊启动P-4审核，对主体变更老店展开穿透式核查",
-"url": "https://www.amz123.com/kx/4oj4gqJ5",
+"title": "亚马逊英国站误将12月25日圣诞节计为工作日：系统已修正，历史订单发货截止日不变，受影响订单豁免迟发考核",
+"url": "https://www.amz123.com/kx/PTphZ5gw",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.79,
-"why": "政策变动｜命中 亚马逊",
+"score": 1.0,
+"why": "合规截止临近，需立即确认是否受影响",
 "site_name": "AMZ123",
-"sites": [],
+"sites": [
+"uk"
+],
 "intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 },
 {
-"title": "亚马逊启动P-4账户审核，部分卖家店铺遭限售",
-"url": "https://www.amz123.com/kx/Fq8r75DB",
+"title": "亚马逊推出广告预审等三项测试能力",
+"url": "https://www.amz123.com/kx/VSb5atUT",
+"label": "advertising",
+"label_zh": "广告",
+"score": 0.79,
+"why": "广告政策/工具变化，影响投放策略",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "机会",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊FFO新模式上线，卖家无需海外备货",
+"url": "https://www.ennews.com/article-32119-1.html",
 "label": "seller_action",
 "label_zh": "行动",
 "score": 0.79,
 "why": "卖家操作事项｜命中 亚马逊/卖家/卖家",
-"site_name": "AMZ123",
+"site_name": "亿恩网",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 0.63,
+"participants": 1
+},
+{
+"title": "税务合规之下、利润承压，亚马逊卖家如何破局？",
+"url": "https://www.cifnews.com/article/190845",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.74,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "雨果跨境",
 "sites": [],
 "intent": "风险",
 "repeat": false,
@@ -65,12 +67,12 @@
 "participants": 1
 },
 {
-"title": "Swift推迟跨境汇款结构化地址强制生效：SR2027仅增设文字规则、不做技术拦截，暂无停用日期；敦煌网已要求补全收款人国家、城市地址",
-"url": "https://www.amz123.com/kx/LykrMKr2",
-"label": "policy_update",
-"label_zh": "政策",
+"title": "孟买高院对百余涉假卖家发出禁令，平台须在72小时内下架并冻结相关款项",
+"url": "https://www.amz123.com/kx/92wDCqnG",
+"label": "seller_action",
+"label_zh": "行动",
 "score": 0.73,
-"why": "政策变动｜命中 跨境",
+"why": "账号安全类信号，涉及封号/申诉风险",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
@@ -81,59 +83,102 @@
 ],
 "flash": [
 {
-"title": "亚马逊英国及欧洲站自动处置7064件FBA库存",
-"url": "https://www.amz123.com/kx/d3oCoyjV",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.68,
-"why": "UK 市场动态，与英国站业务直接相关",
+"title": "国务院关税税则委员会公布2027年进出口税则",
+"url": "https://www.amz123.com/kx/tWUuckTS",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
 "site_name": "AMZ123",
-"sites": [
-"uk",
-"eu"
-],
+"sites": [],
 "intent": "风险",
 "repeat": false,
 "heat": 1.0,
+"participants": 1
+},
+{
+"title": "2027年我国调整部分商品关税，936项实施进口暂定税率",
+"url": "https://www.ennews.com/news-152047.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "亿恩网",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 0.81,
+"participants": 1
+},
+{
+"title": "屏蔽数亿条虚假评论：亚马逊如何清理其市场平台",
+"url": "https://t3n.de/news/hunderte-millionen-fake-rezensionen-blockiert-so-raeumt-amazon-auf-dem-marktplatz-auf-1780094",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.63,
+"why": "行业动态｜命中 amazon｜EU",
+"site_name": "t3n E-Commerce",
+"sites": [
+"eu"
+],
+"intent": "",
+"repeat": false,
+"heat": 0.66,
 "participants": 1
 }
 ],
 "risk": [
 {
-"title": "亚马逊欧美站下调部分佣金与配送费",
-"url": "https://www.amz123.com/kx/cxm6251u",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.79,
-"why": "费用调整，直接影响利润率",
-"site_name": "AMZ123",
-"sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊启动P-4审核，对主体变更老店展开穿透式核查",
-"url": "https://www.amz123.com/kx/4oj4gqJ5",
+"title": "亚马逊英国站误将12月25日圣诞节计为工作日：系统已修正，历史订单发货截止日不变，受影响订单豁免迟发考核",
+"url": "https://www.amz123.com/kx/PTphZ5gw",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.79,
-"why": "政策变动｜命中 亚马逊",
+"score": 1.0,
+"why": "合规截止临近，需立即确认是否受影响",
 "site_name": "AMZ123",
-"sites": [],
+"sites": [
+"uk"
+],
 "intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 },
 {
-"title": "亚马逊启动P-4账户审核，部分卖家店铺遭限售",
-"url": "https://www.amz123.com/kx/Fq8r75DB",
+"title": "亚马逊FFO新模式上线，卖家无需海外备货",
+"url": "https://www.ennews.com/article-32119-1.html",
 "label": "seller_action",
 "label_zh": "行动",
 "score": 0.79,
 "why": "卖家操作事项｜命中 亚马逊/卖家/卖家",
+"site_name": "亿恩网",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 0.63,
+"participants": 1
+},
+{
+"title": "税务合规之下、利润承压，亚马逊卖家如何破局？",
+"url": "https://www.cifnews.com/article/190845",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.74,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "雨果跨境",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "孟买高院对百余涉假卖家发出禁令，平台须在72小时内下架并冻结相关款项",
+"url": "https://www.amz123.com/kx/92wDCqnG",
+"label": "seller_action",
+"label_zh": "行动",
+"score": 0.73,
+"why": "账号安全类信号，涉及封号/申诉风险",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
@@ -142,38 +187,36 @@
 "participants": 1
 },
 {
-"title": "Swift推迟跨境汇款结构化地址强制生效：SR2027仅增设文字规则、不做技术拦截，暂无停用日期；敦煌网已要求补全收款人国家、城市地址",
-"url": "https://www.amz123.com/kx/LykrMKr2",
+"title": "国务院关税税则委员会公布2027年进出口税则",
+"url": "https://www.amz123.com/kx/tWUuckTS",
 "label": "policy_update",
 "label_zh": "政策",
 "score": 0.73,
-"why": "政策变动｜命中 跨境",
+"why": "税务/关税变动，影响成本核算",
 "site_name": "AMZ123",
 "sites": [],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "亚马逊英国及欧洲站自动处置7064件FBA库存",
-"url": "https://www.amz123.com/kx/d3oCoyjV",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.68,
-"why": "UK 市场动态，与英国站业务直接相关",
-"site_name": "AMZ123",
-"sites": [
-"uk",
-"eu"
-],
 "intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 }
 ],
-"opportunity": [],
+"opportunity": [
+{
+"title": "亚马逊推出广告预审等三项测试能力",
+"url": "https://www.amz123.com/kx/VSb5atUT",
+"label": "advertising",
+"label_zh": "广告",
+"score": 0.79,
+"why": "广告政策/工具变化，影响投放策略",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "机会",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+}
+],
 "policy": [
 {
 "title": "欧盟 ViDA 数字时代增值税生效：平台视同供应商范围扩大",
@@ -185,7 +228,7 @@
 "impact_level": "high",
 "description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
 "source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 4
+"days_until": 3
 },
 {
 "title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
@@ -197,7 +240,7 @@
 "impact_level": "medium",
 "description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
 "source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 4
+"days_until": 3
 },
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
@@ -212,8 +255,19 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 12
+"days_until": 11
 }
 ],
-"policy_candidates": []
+"policy_candidates": [
+{
+"title": "美国自2027年1月5日起要求IOR具备CTPAT资质",
+"url": "https://www.amz123.com/kx/W8oL6zCf",
+"site_name": "AMZ123",
+"extracted_date": "2027-01-05",
+"matched_text": "2027年1月5日",
+"status": "待确认",
+"first_seen": "2026-12-29",
+"in_seed": false
+}
+]
 }
