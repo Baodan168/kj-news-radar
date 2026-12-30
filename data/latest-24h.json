@@ -1,39 +1,33 @@
 {
-"generated_at": "2026-12-29T00:40:25.539335Z",
+"generated_at": "2026-12-30T00:41:39.742275Z",
 "window_hours": 24,
-"total_items": 8,
-"total_items_cross_raw": 34,
-"total_items_raw": 102,
-"total_items_all_mode": 102,
+"total_items": 4,
+"total_items_cross_raw": 39,
+"total_items_raw": 101,
+"total_items_all_mode": 101,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3448,
+"archive_total": 3220,
 "site_count": 33,
-"source_count": 8,
+"source_count": 9,
 "site_stats": [
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 4,
-"raw_count": 34
+"count": 3,
+"raw_count": 39
 },
 {
-"site_id": "ennews",
-"site_name": "亿恩网",
-"count": 2,
-"raw_count": 23
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
 "count": 1,
-"raw_count": 12
+"raw_count": 7
 },
 {
-"site_id": "t3n_de",
-"site_name": "t3n E-Commerce",
-"count": 1,
-"raw_count": 1
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"count": 0,
+"raw_count": 4
 },
 {
 "site_id": "retailbiz_au",
@@ -45,7 +39,19 @@
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "count": 0,
-"raw_count": 4
+"raw_count": 6
+},
+{
+"site_id": "modernretail_us",
+"site_name": "Modern Retail",
+"count": 0,
+"raw_count": 2
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"count": 0,
+"raw_count": 22
 },
 {
 "site_id": "baijing",
@@ -54,16 +60,10 @@
 "raw_count": 10
 },
 {
-"site_id": "modernretail_us",
-"site_name": "Modern Retail",
-"count": 0,
-"raw_count": 3
-},
-{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 14
+"raw_count": 10
 }
 ],
 "items": [
@@ -71,121 +71,31 @@
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "亚马逊英国站误将12月25日圣诞节计为工作日：系统已修正，历史订单发货截止日不变，受影响订单豁免迟发考核",
-"url": "https://www.amz123.com/kx/PTphZ5gw",
+"title": "亚马逊澳大利亚站下架两款AI儿童玩具并出台新规",
+"url": "https://www.amz123.com/kx/JweLg2mX",
 "published_at": null,
 "date_trusted": false,
-"cross_score": 1.0,
+"cross_score": 0.83,
 "cross_label": "policy_update",
 "cross_dimension": "号",
 "cross_sites": [
-"uk"
+"au"
 ],
-"cross_why": "合规截止临近，需立即确认是否受影响",
+"cross_why": "平台或监管政策变动，需评估运营影响",
 "cross_platforms": [
 "亚马逊"
 ],
 "cross_market_scores": {
-"uk": 0.38
+"au": 0.4
 },
 "cross_signals": [
 "亚马逊"
-],
-"cross_evidence": {
-"tier": "hard",
-"action": [
-"截止"
-],
-"backing": "explicit_date"
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "亚马逊推出广告预审等三项测试能力",
-"url": "https://www.amz123.com/kx/VSb5atUT",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.79,
-"cross_label": "advertising",
-"cross_dimension": "流量",
-"cross_sites": [],
-"cross_why": "广告政策/工具变化，影响投放策略",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"推出"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "cifnews",
-"site_name": "雨果跨境",
-"source": "跨境资讯",
-"title": "税务合规之下、利润承压，亚马逊卖家如何破局？",
-"url": "https://www.cifnews.com/article/190845",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.74,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [
-"亚马逊"
-],
-"cross_market_scores": {},
-"cross_signals": [
-"亚马逊",
-"卖家",
-"卖家",
-"合规"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"合规",
-"税"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "amz123",
-"site_name": "AMZ123",
-"source": "跨境快讯",
-"title": "孟买高院对百余涉假卖家发出禁令，平台须在72小时内下架并冻结相关款项",
-"url": "https://www.amz123.com/kx/92wDCqnG",
-"published_at": null,
-"date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "seller_action",
-"cross_dimension": "号",
-"cross_sites": [],
-"cross_why": "账号安全类信号，涉及封号/申诉风险",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"卖家",
-"卖家"
 ],
 "cross_evidence": {
 "tier": "medium",
 "action": [
 "下架",
-"冻结"
+"新规"
 ],
 "backing": null
 },
@@ -195,99 +105,10 @@
 "site_id": "amz123",
 "site_name": "AMZ123",
 "source": "跨境快讯",
-"title": "国务院关税税则委员会公布2027年进出口税则",
-"url": "https://www.amz123.com/kx/tWUuckTS",
+"title": "亚马逊向大批卖家发出Vine绩效警告",
+"url": "https://www.amz123.com/kx/IKv1GRYD",
 "published_at": null,
 "date_trusted": false,
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"进出口",
-"关税"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"税"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "2027年我国调整部分商品关税，936项实施进口暂定税率",
-"url": "https://www.ennews.com/news-152047.html",
-"published_at": "2026-12-28T17:13:26Z",
-"cross_score": 0.73,
-"cross_label": "policy_update",
-"cross_dimension": "钱",
-"cross_sites": [],
-"cross_why": "税务/关税变动，影响成本核算",
-"cross_platforms": [],
-"cross_market_scores": {},
-"cross_signals": [
-"关税",
-"关税"
-],
-"cross_evidence": {
-"tier": "medium",
-"action": [
-"关税",
-"实施",
-"税"
-],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "t3n_de",
-"site_name": "t3n E-Commerce",
-"source": "德国数字商业",
-"title": "Hunderte Millionen Fake-Rezensionen blockiert: So räumt Amazon auf dem Marktplatz auf",
-"title_zh": "屏蔽数亿条虚假评论：亚马逊如何清理其市场平台",
-"url": "https://t3n.de/news/hunderte-millionen-fake-rezensionen-blockiert-so-raeumt-amazon-auf-dem-marktplatz-auf-1780094",
-"published_at": "2026-12-28T10:30:20Z",
-"cross_score": 0.63,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [
-"eu"
-],
-"cross_why": "行业动态｜命中 amazon｜EU",
-"cross_platforms": [
-"amazon"
-],
-"cross_market_scores": {
-"eu": 0.25
-},
-"cross_signals": [
-"amazon"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": null
-},
-"story_status": "new"
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"source": "跨境资讯",
-"title": "亚马逊FFO新模式上线，卖家无需海外备货",
-"url": "https://www.ennews.com/article-32119-1.html",
-"published_at": "2026-12-28T08:56:32Z",
 "cross_score": 0.79,
 "cross_label": "seller_action",
 "cross_dimension": "效率",
@@ -305,9 +126,69 @@
 "cross_evidence": {
 "tier": "medium",
 "action": [
-"上线"
+"警告"
 ],
 "backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "波兰2027年起实施废弃物新规，外国卖家须指定当地代表",
+"url": "https://www.amz123.com/kx/VFpnPX3J",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_dimension": "号",
+"cross_sites": [],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [],
+"cross_market_scores": {},
+"cross_signals": [
+"卖家",
+"卖家"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"实施",
+"新规"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Thousands wrap up their tax returns over Christmas",
+"title_zh": "圣诞节期间，数千人完成了纳税申报",
+"url": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
+"published_at": "2026-12-29T10:59:15Z",
+"cross_score": 1.0,
+"cross_label": "general",
+"cross_dimension": "钱",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 tax｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_signals": [
+"tax"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"tax"
+],
+"backing": "official_source"
 },
 "story_status": "new"
 }
@@ -322,13 +203,6 @@
 "item_count": 30
 },
 {
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
-"tier": 1,
-"ok": true,
-"item_count": 11
-},
-{
 "site_id": "amazon_seller_blog",
 "site_name": "Amazon卖家博客",
 "tier": 1,
@@ -336,11 +210,25 @@
 "item_count": 11
 },
 {
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"tier": 1,
+"ok": true,
+"item_count": 9
+},
+{
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
+"tier": 1,
+"ok": true,
+"item_count": 9
+},
+{
 "site_id": "eu_taxud",
 "site_name": "EU 关税税务总司",
 "tier": 1,
 "ok": true,
-"item_count": 8
+"item_count": 7
 },
 {
 "site_id": "eu_single_market",
@@ -357,22 +245,8 @@
 "item_count": 1
 },
 {
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"tier": 1,
-"ok": true,
-"item_count": 0
-},
-{
 "site_id": "amazon_newsroom",
 "site_name": "Amazon Newsroom",
-"tier": 1,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "about_amazon_uk",
-"site_name": "Amazon UK 新闻",
 "tier": 1,
 "ok": true,
 "item_count": 0
@@ -385,6 +259,13 @@
 "item_count": 0
 },
 {
+"site_id": "about_amazon_uk",
+"site_name": "Amazon UK 新闻",
+"tier": 1,
+"ok": true,
+"item_count": 0
+},
+{
 "site_id": "amz123",
 "site_name": "AMZ123",
 "tier": 2,
@@ -392,11 +273,11 @@
 "item_count": 40
 },
 {
-"site_id": "cifnews",
-"site_name": "雨果跨境",
+"site_id": "ennews",
+"site_name": "亿恩网",
 "tier": 2,
 "ok": true,
-"item_count": 30
+"item_count": 25
 },
 {
 "site_id": "amz123_policy",
@@ -404,13 +285,6 @@
 "tier": 2,
 "ok": true,
 "item_count": 25
-},
-{
-"site_id": "ennews",
-"site_name": "亿恩网",
-"tier": 2,
-"ok": true,
-"item_count": 23
 },
 {
 "site_id": "ecomengine",
@@ -427,8 +301,8 @@
 "item_count": 10
 },
 {
-"site_id": "kjds365",
-"site_name": "跨境电商365",
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -441,6 +315,13 @@
 "item_count": 10
 },
 {
+"site_id": "kjds365",
+"site_name": "跨境电商365",
+"tier": 2,
+"ok": true,
+"item_count": 10
+},
+{
 "site_id": "amzdh",
 "site_name": "AMZDH",
 "tier": 2,
@@ -448,18 +329,18 @@
 "item_count": 10
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
-"tier": 2,
-"ok": true,
-"item_count": 4
-},
-{
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "tier": 2,
 "ok": true,
-"item_count": 3
+"item_count": 5
+},
+{
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
+"tier": 2,
+"ok": true,
+"item_count": 4
 },
 {
 "site_id": "t3n_de",
@@ -473,18 +354,32 @@
 "site_name": "RetailBiz AU",
 "tier": 2,
 "ok": true,
+"item_count": 2
+},
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"tier": 2,
+"ok": true,
 "item_count": 1
 },
 {
-"site_id": "ecommercemag_fr",
-"site_name": "EcommerceMag FR",
+"site_id": "channelx",
+"site_name": "ChannelX",
 "tier": 2,
 "ok": true,
 "item_count": 0
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
+"site_id": "tamebay",
+"site_name": "TameBay",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "ecommercemag_fr",
+"site_name": "EcommerceMag FR",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -504,22 +399,15 @@
 "item_count": 0
 },
 {
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
+"tier": 2,
+"ok": true,
+"item_count": 0
+},
+{
+"site_id": "smartcompany_au",
+"site_name": "SmartCompany AU",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -532,13 +420,6 @@
 "item_count": 0
 },
 {
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "tier": 3,
@@ -546,5 +427,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 101
+"total_stories": 99
 }
