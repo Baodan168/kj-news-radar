@@ -1,16 +1,32 @@
 {
-"generated_at": "2026-12-30T00:41:39.742275Z",
-"date": "2026-12-30",
+"generated_at": "2026-12-31T00:41:40.827313Z",
+"date": "2026-12-31",
 "stats": {
-"raw_items": 101,
-"cross_items": 4,
-"stories": 99,
-"sources_ok": 33
+"raw_items": 107,
+"cross_items": 18,
+"stories": 102,
+"sources_ok": 32
 },
 "main": [
 {
-"title": "圣诞节期间，数千人完成了纳税申报",
-"url": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
+"title": "欧盟委员会实施条例（EU）2026/2646——若干修订和废止的条例（关税公告第14号）",
+"url": "https://www.gov.uk/guidance/commission-implementing-regulation-eu-20262646-various-amended-and-repealed-regulations-tariff-notice-14",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 1.0,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "HMRC 官方",
+"sites": [
+"uk"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 0.76,
+"participants": 1
+},
+{
+"title": "跨国补充税与国内补充税",
+"url": "https://www.gov.uk/hmrc-internal-manuals/multinational-top-up-tax-and-domestic-top-up-tax",
 "label": "general",
 "label_zh": "资讯",
 "score": 1.0,
@@ -21,19 +37,19 @@
 ],
 "intent": "",
 "repeat": false,
-"heat": 0.67,
+"heat": 0.68,
 "participants": 1
 },
 {
-"title": "亚马逊澳大利亚站下架两款AI儿童玩具并出台新规",
-"url": "https://www.amz123.com/kx/JweLg2mX",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.83,
-"why": "平台或监管政策变动，需评估运营影响",
+"title": "eBay：大方广物流美国仓自2027年3月起不再列入认证对接仓",
+"url": "https://www.amz123.com/kx/hPJkOAu1",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.85,
+"why": "FBA/物流动态，影响补货和时效",
 "site_name": "AMZ123",
 "sites": [
-"au"
+"us"
 ],
 "intent": "风险",
 "repeat": false,
@@ -41,26 +57,28 @@
 "participants": 1
 },
 {
-"title": "亚马逊向大批卖家发出Vine绩效警告",
-"url": "https://www.amz123.com/kx/IKv1GRYD",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.79,
-"why": "卖家操作事项｜命中 亚马逊/卖家/卖家",
-"site_name": "AMZ123",
-"sites": [],
+"title": "欧洲FBA头程成本怎么算？海运涨价后，单件物流成本增加多少？",
+"url": "https://www.cifnews.com/article/190964",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.83,
+"why": "费用调整，直接影响利润率",
+"site_name": "雨果跨境",
+"sites": [
+"eu"
+],
 "intent": "风险",
 "repeat": false,
 "heat": 1.0,
 "participants": 1
 },
 {
-"title": "波兰2027年起实施废弃物新规，外国卖家须指定当地代表",
-"url": "https://www.amz123.com/kx/VFpnPX3J",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.73,
-"why": "平台或监管政策变动，需评估运营影响",
+"title": "亚马逊集中开展P-4账户审核，部分老店账号销售受限",
+"url": "https://www.amz123.com/kx/IHCgyzzK",
+"label": "seller_action",
+"label_zh": "行动",
+"score": 0.79,
+"why": "账号安全类信号，涉及封号/申诉风险",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
@@ -69,18 +87,152 @@
 "participants": 1
 }
 ],
-"flash": [],
+"flash": [
+{
+"title": "亚马逊将调整BD促销扣费规则，跨月活动扣费或延后二十余天",
+"url": "https://www.amz123.com/kx/CDAKNzEk",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.79,
+"why": "政策变动｜命中 亚马逊",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊GWD政策更新后，FBA卖家如何优化库存与补货方案？",
+"url": "https://www.cifnews.com/article/190973",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.79,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "雨果跨境",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "被诉美国发明专利侵权？亚马逊不侵权报告申诉指南",
+"url": "https://www.cifnews.com/article/190969",
+"label": "platform_trend",
+"label_zh": "平台趋势",
+"score": 0.79,
+"why": "账号安全类信号，涉及封号/申诉风险",
+"site_name": "雨果跨境",
+"sites": [
+"us"
+],
+"intent": "机会",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊Q3税务申报从“总数”升级为「逐单明细」",
+"url": "https://www.cifnews.com/article/190968",
+"label": "compliance_deadline",
+"label_zh": "合规",
+"score": 0.79,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "雨果跨境",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊新品冷启动：直评的价值边界、链接风险与合规自查",
+"url": "https://www.cifnews.com/article/190963",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.79,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "雨果跨境",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "Etsy 隐私政策更新：欧洲会员内容部分排除于 AI 训练，美国卖家仍无通用退出选项",
+"url": "https://www.amz-123.com/news/746b16a3-928c-4cb9-8ffe-e8dd07a7acd9",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.77,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123 政策",
+"sites": [
+"eu",
+"us"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "发记运输创立77周年，业务覆盖电商物流与保税仓储",
+"url": "https://www.amz123.com/kx/IAPYdibM",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "阿根廷2027年零关税混电汽车配额分配起争议",
+"url": "https://www.ennews.com/news-152265.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "亿恩网",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 0.8,
+"participants": 1
+}
+],
 "risk": [
 {
-"title": "亚马逊澳大利亚站下架两款AI儿童玩具并出台新规",
-"url": "https://www.amz123.com/kx/JweLg2mX",
+"title": "欧盟委员会实施条例（EU）2026/2646——若干修订和废止的条例（关税公告第14号）",
+"url": "https://www.gov.uk/guidance/commission-implementing-regulation-eu-20262646-various-amended-and-repealed-regulations-tariff-notice-14",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.83,
-"why": "平台或监管政策变动，需评估运营影响",
+"score": 1.0,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "HMRC 官方",
+"sites": [
+"uk"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 0.76,
+"participants": 1
+},
+{
+"title": "eBay：大方广物流美国仓自2027年3月起不再列入认证对接仓",
+"url": "https://www.amz123.com/kx/hPJkOAu1",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.85,
+"why": "FBA/物流动态，影响补货和时效",
 "site_name": "AMZ123",
 "sites": [
-"au"
+"us"
 ],
 "intent": "风险",
 "repeat": false,
@@ -88,12 +240,28 @@
 "participants": 1
 },
 {
-"title": "亚马逊向大批卖家发出Vine绩效警告",
-"url": "https://www.amz123.com/kx/IKv1GRYD",
+"title": "欧洲FBA头程成本怎么算？海运涨价后，单件物流成本增加多少？",
+"url": "https://www.cifnews.com/article/190964",
+"label": "fee_logistics",
+"label_zh": "费用/物流",
+"score": 0.83,
+"why": "费用调整，直接影响利润率",
+"site_name": "雨果跨境",
+"sites": [
+"eu"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "亚马逊集中开展P-4账户审核，部分老店账号销售受限",
+"url": "https://www.amz123.com/kx/IHCgyzzK",
 "label": "seller_action",
 "label_zh": "行动",
 "score": 0.79,
-"why": "卖家操作事项｜命中 亚马逊/卖家/卖家",
+"why": "账号安全类信号，涉及封号/申诉风险",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
@@ -102,12 +270,12 @@
 "participants": 1
 },
 {
-"title": "波兰2027年起实施废弃物新规，外国卖家须指定当地代表",
-"url": "https://www.amz123.com/kx/VFpnPX3J",
+"title": "亚马逊将调整BD促销扣费规则，跨月活动扣费或延后二十余天",
+"url": "https://www.amz123.com/kx/CDAKNzEk",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.73,
-"why": "平台或监管政策变动，需评估运营影响",
+"score": 0.79,
+"why": "政策变动｜命中 亚马逊",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
@@ -116,7 +284,24 @@
 "participants": 1
 }
 ],
-"opportunity": [],
+"opportunity": [
+{
+"title": "被诉美国发明专利侵权？亚马逊不侵权报告申诉指南",
+"url": "https://www.cifnews.com/article/190969",
+"label": "platform_trend",
+"label_zh": "平台趋势",
+"score": 0.79,
+"why": "账号安全类信号，涉及封号/申诉风险",
+"site_name": "雨果跨境",
+"sites": [
+"us"
+],
+"intent": "机会",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+}
+],
 "policy": [
 {
 "title": "欧盟 ViDA 数字时代增值税生效：平台视同供应商范围扩大",
@@ -128,7 +313,7 @@
 "impact_level": "high",
 "description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
 "source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 2
+"days_until": 1
 },
 {
 "title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
@@ -140,7 +325,7 @@
 "impact_level": "medium",
 "description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
 "source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 2
+"days_until": 1
 },
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
@@ -155,19 +340,8 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 10
+"days_until": 9
 }
 ],
-"policy_candidates": [
-{
-"title": "阿里国际站：2027年1月4日起六个类目新签会员适用新准入要求",
-"url": "https://www.ennews.com/news-152155.html",
-"site_name": "亿恩网",
-"extracted_date": "2027-01-04",
-"matched_text": "2027年1月4日",
-"status": "待确认",
-"first_seen": "2026-12-30",
-"in_seed": false
-}
-]
+"policy_candidates": []
 }
