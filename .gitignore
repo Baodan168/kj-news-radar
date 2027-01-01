@@ -7,3 +7,18 @@ feeds/follow.opml
 # 运行期状态文件（正常在 ~/.hermes/state/，防旧版误落仓库）
 .source-health-history.json
 .source-health*.json
+
+# Local-only files
+.env*
+!.env.example
+.claude/
+*.pem
+*.key
+*.bundle
+*.local.json
+HANDOFF.md
+DEPLOY-CHECKLIST.md
+DEPLOY_STATUS.md
+PROPOSAL-*.md
+**/feishu_push.py
+**/discovery_feishu_push.py
