@@ -1,96 +1,373 @@
 {
-"generated_at": "2026-12-31T00:41:40.827313Z",
+"generated_at": "2027-01-01T00:40:29.125061Z",
 "window_hours": 24,
-"total_items": 18,
-"total_items_cross_raw": 47,
-"total_items_raw": 107,
-"total_items_all_mode": 107,
+"total_items": 24,
+"total_items_cross_raw": 81,
+"total_items_raw": 210,
+"total_items_all_mode": 210,
 "topic_filter": "cross_relevance_scoring_v1_0",
 "cross_relevance_threshold": 0.6,
-"archive_total": 3152,
-"site_count": 32,
-"source_count": 12,
+"archive_total": 3087,
+"site_count": 27,
+"source_count": 16,
 "site_stats": [
 {
 "site_id": "cifnews",
 "site_name": "雨果跨境",
-"count": 6,
-"raw_count": 20
+"count": 7,
+"raw_count": 24
 },
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
-"count": 4,
-"raw_count": 32
+"count": 7,
+"raw_count": 65
 },
 {
 "site_id": "hmrc_uk",
 "site_name": "HMRC 官方",
 "count": 4,
-"raw_count": 5
+"raw_count": 13
 },
 {
 "site_id": "amz123_policy",
 "site_name": "AMZ123 政策",
-"count": 1,
-"raw_count": 1
-},
-{
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"count": 1,
-"raw_count": 3
-},
-{
-"site_id": "sp_api",
-"site_name": "SP-API Changelog",
-"count": 1,
-"raw_count": 1
+"count": 2,
+"raw_count": 2
 },
 {
 "site_id": "ennews",
 "site_name": "亿恩网",
-"count": 1,
-"raw_count": 22
+"count": 2,
+"raw_count": 44
+},
+{
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"count": 2,
+"raw_count": 4
+},
+{
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
+"count": 0,
+"raw_count": 4
+},
+{
+"site_id": "sp_api",
+"site_name": "SP-API Changelog",
+"count": 0,
+"raw_count": 1
 },
 {
 "site_id": "logisticsmanager_uk",
 "site_name": "Logistics Manager UK",
 "count": 0,
-"raw_count": 4
+"raw_count": 6
 },
 {
 "site_id": "retailtimes_uk",
 "site_name": "Retail Times UK",
 "count": 0,
-"raw_count": 3
+"raw_count": 11
 },
 {
 "site_id": "modernretail_us",
 "site_name": "Modern Retail",
 "count": 0,
-"raw_count": 2
+"raw_count": 4
 },
 {
 "site_id": "baijing",
 "site_name": "白鲸出海",
 "count": 0,
-"raw_count": 10
+"raw_count": 20
 },
 {
 "site_id": "dynamicbiz_au",
 "site_name": "Dynamic Business AU",
 "count": 0,
-"raw_count": 2
+"raw_count": 3
 },
 {
 "site_id": "wearesellers",
 "site_name": "知无不言",
 "count": 0,
-"raw_count": 2
+"raw_count": 4
+},
+{
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
+"count": 0,
+"raw_count": 3
+},
+{
+"site_id": "t3n_de",
+"site_name": "t3n E-Commerce",
+"count": 0,
+"raw_count": 1
+},
+{
+"site_id": "retailbiz_au",
+"site_name": "RetailBiz AU",
+"count": 0,
+"raw_count": 1
 }
 ],
 "items": [
+{
+"site_id": "cifnews",
+"site_name": "雨果跨境",
+"source": "跨境资讯",
+"title": "美国清关再调整！2027年5月6日起不合规申报将被拒收",
+"url": "https://www.cifnews.com/article/190988",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.93,
+"cross_label": "policy_update",
+"cross_dimension": "钱",
+"cross_sites": [
+"us"
+],
+"cross_why": "平台或监管政策变动，需评估运营影响",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"清关",
+"合规",
+"清关"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"合规",
+"清关"
+],
+"backing": "explicit_date"
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123_policy",
+"site_name": "AMZ123 政策",
+"source": "平台政策",
+"title": "亚马逊旺季临时调整：国际FBA货件到达窗口延长至45天，自动关闭延长至90天",
+"url": "https://www.amz-123.com/news/d8bf657e-6371-4546-a05e-d475f462b582",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "platform_trend",
+"cross_dimension": "货",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"亚马逊",
+"fba"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"fba",
+"亚马逊"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"旺季"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "亚马逊GWD推出30天免费仓储优惠",
+"url": "https://www.amz123.com/kx/c1BxQ0Ay",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.79,
+"cross_label": "fee_logistics",
+"cross_dimension": "货",
+"cross_sites": [],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [
+"亚马逊"
+],
+"cross_market_scores": {},
+"cross_signals": [
+"亚马逊",
+"仓储"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"推出"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国对进口精炼铜加征15%关税",
+"url": "https://www.amz123.com/kx/gGYnTbJu",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "policy_update",
+"cross_dimension": "钱",
+"cross_sites": [
+"us"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"关税",
+"税"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "amz123",
+"site_name": "AMZ123",
+"source": "跨境快讯",
+"title": "美国九家物流零售企业计划裁员共1747人，配送网络加快整合",
+"url": "https://www.amz123.com/kx/0aleIKWX",
+"published_at": null,
+"date_trusted": false,
+"cross_score": 0.73,
+"cross_label": "fee_logistics",
+"cross_dimension": "货",
+"cross_sites": [
+"us"
+],
+"cross_why": "FBA/物流动态，影响补货和时效",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.38
+},
+"cross_signals": [
+"物流"
+],
+"cross_evidence": {
+"tier": "medium",
+"action": [
+"物流"
+],
+"backing": null
+},
+"story_status": "new"
+},
+{
+"site_id": "ennews",
+"site_name": "亿恩网",
+"source": "跨境资讯",
+"title": "美国将从1月1日起对精炼铜征收15%关税",
+"url": "https://www.ennews.com/news-152365.html",
+"published_at": "2026-12-31T16:07:59Z",
+"cross_score": 0.93,
+"cross_label": "policy_update",
+"cross_dimension": "钱",
+"cross_sites": [
+"us"
+],
+"cross_why": "税务/关税变动，影响成本核算",
+"cross_platforms": [],
+"cross_market_scores": {
+"us": 0.3
+},
+"cross_signals": [
+"关税",
+"关税"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"关税",
+"税"
+],
+"backing": "explicit_date"
+},
+"story_status": "repeat",
+"related_sources": 2
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "If you disagree with HMRC's decision about your tax adviser registration",
+"title_zh": "如果您不同意英国税务与海关总署（HMRC）关于您税务顾问注册的决定",
+"url": "https://www.gov.uk/guidance/if-you-disagree-with-hmrcs-decision-about-your-tax-adviser-registration",
+"published_at": "2026-12-31T11:48:55Z",
+"cross_score": 1.0,
+"cross_label": "general",
+"cross_dimension": "钱",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 hmrc/tax｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.6
+},
+"cross_signals": [
+"hmrc",
+"tax"
+],
+"cross_evidence": {
+"tier": "hard",
+"action": [
+"tax"
+],
+"backing": "official_source"
+},
+"story_status": "new"
+},
+{
+"site_id": "hmrc_uk",
+"site_name": "HMRC 官方",
+"source": "英国税务海关",
+"title": "Check genuine HMRC contact that uses more than one communication method",
+"title_zh": "检查使用多种沟通方式的真实HMRC工单",
+"url": "https://www.gov.uk/guidance/check-genuine-hmrc-contact-that-uses-more-than-one-communication-method",
+"published_at": "2026-12-31T10:52:23Z",
+"cross_score": 0.61,
+"cross_label": "general",
+"cross_dimension": "",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 hmrc｜UK",
+"cross_platforms": [],
+"cross_market_scores": {
+"uk": 0.45
+},
+"cross_signals": [
+"hmrc"
+],
+"cross_evidence": {
+"tier": "weak",
+"action": [],
+"backing": "official_source"
+},
+"story_status": "new"
+},
 {
 "site_id": "amz123",
 "site_name": "AMZ123",
@@ -123,7 +400,7 @@
 ],
 "backing": "explicit_date"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -158,7 +435,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -188,7 +465,7 @@
 ],
 "backing": null
 },
-"story_status": "update"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -217,7 +494,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -252,7 +529,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -285,7 +562,7 @@
 ],
 "backing": null
 },
-"story_status": "update"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -314,7 +591,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -344,7 +621,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123_policy",
@@ -382,7 +659,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "amz123",
@@ -413,7 +690,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "cifnews",
@@ -441,25 +718,29 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
-"source": "Amazon官方",
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
 "title": "5 ways Amazon is investing in Wyoming",
 "title_zh": "亚马逊在怀俄明州的5项投资举措",
-"url": "https://www.aboutamazon.com/news/community/amazon-investment-wyoming-jobs-infrastructure-small-business",
+"url": "https://amalert.co.uk/updates/null",
 "published_at": "2026-12-30T21:29:47Z",
-"cross_score": 0.63,
+"cross_score": 0.67,
 "cross_label": "general",
 "cross_dimension": "",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 amazon｜UK",
 "cross_platforms": [
 "amazon"
 ],
-"cross_market_scores": {},
+"cross_market_scores": {
+"uk": 0.4
+},
 "cross_signals": [
 "amazon"
 ],
@@ -468,25 +749,30 @@
 "action": [],
 "backing": "official_source"
 },
-"story_status": "new"
+"story_status": "repeat",
+"related_sources": 2
 },
 {
-"site_id": "sp_api",
-"site_name": "SP-API Changelog",
-"source": "SP-API变更",
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"source": "Amazon官方聚合",
 "title": "Login with Amazon Token Endpoint Requires TLS 1.2 or Later Starting January 15, 2027",
 "title_zh": "自 2027 年 1 月 15 日起，“通过亚马逊登录”令牌端点将要求使用 TLS 1.2 或更高版本",
-"url": "https://developer-docs.amazon/sp-api/changelog/login-with-amazon-token-endpoint-requires-tls-12-or-later-starting-january-15-2027",
+"url": "https://amalert.co.uk/updates/login-with-amazon-token-endpoint-requires-tls-1-2-or-later-starting-january-15-2027-70ed6199",
 "published_at": "2026-12-30T20:18:19Z",
-"cross_score": 0.63,
+"cross_score": 0.67,
 "cross_label": "general",
 "cross_dimension": "",
-"cross_sites": [],
-"cross_why": "行业动态｜命中 amazon",
+"cross_sites": [
+"uk"
+],
+"cross_why": "行业动态｜命中 amazon｜UK",
 "cross_platforms": [
 "amazon"
 ],
-"cross_market_scores": {},
+"cross_market_scores": {
+"uk": 0.4
+},
 "cross_signals": [
 "amazon"
 ],
@@ -495,7 +781,8 @@
 "action": [],
 "backing": "official_source"
 },
-"story_status": "new"
+"story_status": "repeat",
+"related_sources": 2
 },
 {
 "site_id": "ennews",
@@ -504,7 +791,7 @@
 "title": "阿根廷2027年零关税混电汽车配额分配起争议",
 "url": "https://www.ennews.com/news-152265.html",
 "published_at": "2026-12-30T17:01:24Z",
-"cross_score": 0.73,
+"cross_score": 0.7,
 "cross_label": "policy_update",
 "cross_dimension": "钱",
 "cross_sites": [],
@@ -523,7 +810,7 @@
 ],
 "backing": null
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "hmrc_uk",
@@ -533,7 +820,7 @@
 "title_zh": "欧盟委员会实施条例（EU）2026/2646——若干修订和废止的条例（关税公告第14号）",
 "url": "https://www.gov.uk/guidance/commission-implementing-regulation-eu-20262646-various-amended-and-repealed-regulations-tariff-notice-14",
 "published_at": "2026-12-30T15:10:49Z",
-"cross_score": 1.0,
+"cross_score": 0.88,
 "cross_label": "policy_update",
 "cross_dimension": "号",
 "cross_sites": [
@@ -555,7 +842,7 @@
 ],
 "backing": "official_source"
 },
-"story_status": "new"
+"story_status": "repeat"
 },
 {
 "site_id": "hmrc_uk",
@@ -565,7 +852,7 @@
 "title_zh": "跨国补充税与国内补充税",
 "url": "https://www.gov.uk/hmrc-internal-manuals/multinational-top-up-tax-and-domestic-top-up-tax",
 "published_at": "2026-12-30T11:09:24Z",
-"cross_score": 1.0,
+"cross_score": 0.98,
 "cross_label": "general",
 "cross_dimension": "钱",
 "cross_sites": [
@@ -586,65 +873,7 @@
 ],
 "backing": "official_source"
 },
-"story_status": "new"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Transparency data: HMRC: workforce management information, September 2026",
-"title_zh": "透明度数据： HMRC ：劳动力管理信息， 2026年9月",
-"url": "https://www.gov.uk/government/publications/hmrc-workforce-management-information-september-2026",
-"published_at": "2026-12-30T09:30:01Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 hmrc｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [
-"hmrc"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
 "story_status": "repeat"
-},
-{
-"site_id": "hmrc_uk",
-"site_name": "HMRC 官方",
-"source": "英国税务海关",
-"title": "Transparency data: HMRC: spending over £500, November 2026",
-"title_zh": "透明度数据：英国税务与海关总署（HMRC）：2026年11月500英镑以上的支出",
-"url": "https://www.gov.uk/government/publications/hmrc-spending-over-500-november-2026",
-"published_at": "2026-12-30T09:30:01Z",
-"cross_score": 0.61,
-"cross_label": "general",
-"cross_dimension": "",
-"cross_sites": [
-"uk"
-],
-"cross_why": "行业动态｜命中 hmrc｜UK",
-"cross_platforms": [],
-"cross_market_scores": {
-"uk": 0.45
-},
-"cross_signals": [
-"hmrc"
-],
-"cross_evidence": {
-"tier": "weak",
-"action": [],
-"backing": "official_source"
-},
-"story_status": "update"
 }
 ],
 "all_mode_data_url": "data/latest-24h-all.json",
@@ -661,7 +890,7 @@
 "site_name": "HMRC 官方",
 "tier": 1,
 "ok": true,
-"item_count": 18
+"item_count": 20
 },
 {
 "site_id": "amazon_seller_blog",
@@ -671,22 +900,29 @@
 "item_count": 11
 },
 {
-"site_id": "eu_taxud",
-"site_name": "EU 关税税务总司",
+"site_id": "opss_uk",
+"site_name": "UK 产品安全局",
 "tier": 1,
 "ok": true,
 "item_count": 7
 },
 {
-"site_id": "opss_uk",
-"site_name": "UK 产品安全局",
+"site_id": "amazon_newsroom",
+"site_name": "Amazon Newsroom",
 "tier": 1,
 "ok": true,
 "item_count": 5
 },
 {
-"site_id": "amazon_newsroom",
-"site_name": "Amazon Newsroom",
+"site_id": "amalert",
+"site_name": "Amalert UK",
+"tier": 1,
+"ok": true,
+"item_count": 4
+},
+{
+"site_id": "eu_taxud",
+"site_name": "EU 关税税务总司",
 "tier": 1,
 "ok": true,
 "item_count": 4
@@ -701,13 +937,6 @@
 {
 "site_id": "eu_single_market",
 "site_name": "EU 单一市场总司",
-"tier": 1,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "amalert",
-"site_name": "Amalert UK",
 "tier": 1,
 "ok": true,
 "item_count": 0
@@ -748,6 +977,13 @@
 "item_count": 20
 },
 {
+"site_id": "retailtimes_uk",
+"site_name": "Retail Times UK",
+"tier": 2,
+"ok": true,
+"item_count": 11
+},
+{
 "site_id": "marketplace_pulse",
 "site_name": "Marketplace Pulse",
 "tier": 2,
@@ -755,8 +991,8 @@
 "item_count": 10
 },
 {
-"site_id": "kjds365",
-"site_name": "跨境电商365",
+"site_id": "logisticsmanager_uk",
+"site_name": "Logistics Manager UK",
 "tier": 2,
 "ok": true,
 "item_count": 10
@@ -769,18 +1005,11 @@
 "item_count": 10
 },
 {
-"site_id": "retailtimes_uk",
-"site_name": "Retail Times UK",
+"site_id": "kjds365",
+"site_name": "跨境电商365",
 "tier": 2,
 "ok": true,
-"item_count": 9
-},
-{
-"site_id": "logisticsmanager_uk",
-"site_name": "Logistics Manager UK",
-"tier": 2,
-"ok": true,
-"item_count": 8
+"item_count": 10
 },
 {
 "site_id": "modernretail_us",
@@ -794,7 +1023,7 @@
 "site_name": "Dynamic Business AU",
 "tier": 2,
 "ok": true,
-"item_count": 2
+"item_count": 3
 },
 {
 "site_id": "t3n_de",
@@ -811,8 +1040,8 @@
 "item_count": 1
 },
 {
-"site_id": "channelx",
-"site_name": "ChannelX",
+"site_id": "ecommercenews_nl",
+"site_name": "EcommerceNews NL",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -820,41 +1049,6 @@
 {
 "site_id": "ecommercemag_fr",
 "site_name": "EcommerceMag FR",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "tamebay",
-"site_name": "TameBay",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "insideretail_au",
-"site_name": "Inside Retail AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "internetretailing_au",
-"site_name": "Internet Retailing AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "smartcompany_au",
-"site_name": "SmartCompany AU",
-"tier": 2,
-"ok": true,
-"item_count": 0
-},
-{
-"site_id": "insidefmcg_au",
-"site_name": "Inside FMCG AU",
 "tier": 2,
 "ok": true,
 "item_count": 0
@@ -874,5 +1068,5 @@
 "item_count": 25
 }
 ],
-"total_stories": 102
+"total_stories": 198
 }
