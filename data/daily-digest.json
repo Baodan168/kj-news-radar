@@ -1,27 +1,73 @@
 {
-"generated_at": "2027-01-01T00:40:29.125061Z",
-"date": "2027-01-01",
+"generated_at": "2027-01-02T00:00:26.118915Z",
+"date": "2027-01-02",
 "stats": {
-"raw_items": 210,
-"cross_items": 24,
-"stories": 198,
+"raw_items": 158,
+"cross_items": 12,
+"stories": 151,
 "sources_ok": 27
 },
 "main": [
+{
+"title": "Zalando平台规则第14版1月1日生效：退货追踪号缺失将停用渠道",
+"url": "https://www.amz123.com/kx/YOg4AS6Y",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.93,
+"why": "产品/listing 相关变化，关注运营调整",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+},
+{
+"title": "美国将从1月1日起对精炼铜征收15%关税",
+"url": "https://www.ennews.com/news-152365.html",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.9,
+"why": "税务/关税变动，影响成本核算",
+"site_name": "亿恩网",
+"sites": [
+"us"
+],
+"intent": "风险",
+"repeat": false,
+"heat": 0.4,
+"participants": 1
+},
+{
+"title": "海南自贸港跨境金融法规公布 共28条",
+"url": "https://www.amz123.com/kx/689K6qEW",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.73,
+"why": "平台或监管政策变动，需评估运营影响",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
+"participants": 1
+}
+],
+"flash": [
 {
 "title": "如果您不同意英国税务与海关总署（HMRC）关于您税务顾问注册的决定",
 "url": "https://www.gov.uk/guidance/if-you-disagree-with-hmrcs-decision-about-your-tax-adviser-registration",
 "label": "general",
 "label_zh": "资讯",
-"score": 1.0,
+"score": 0.98,
 "why": "行业动态｜命中 hmrc/tax｜UK",
 "site_name": "HMRC 官方",
 "sites": [
 "uk"
 ],
 "intent": "",
-"repeat": false,
-"heat": 0.69,
+"repeat": true,
+"heat": 0.35,
 "participants": 1
 },
 {
@@ -36,8 +82,8 @@
 "us"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
 },
 {
@@ -50,8 +96,8 @@
 "site_name": "AMZ123 政策",
 "sites": [],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
 },
 {
@@ -64,8 +110,8 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
 },
 {
@@ -80,12 +126,10 @@
 "us"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
-}
-],
-"flash": [
+},
 {
 "title": "美国九家物流零售企业计划裁员共1747人，配送网络加快整合",
 "url": "https://www.amz123.com/kx/0aleIKWX",
@@ -98,40 +142,56 @@
 "us"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
 },
 {
-"title": "检查使用多种沟通方式的真实HMRC工单",
-"url": "https://www.gov.uk/guidance/check-genuine-hmrc-contact-that-uses-more-than-one-communication-method",
+"title": "亚马逊在怀俄明州的5项投资举措",
+"url": "https://amalert.co.uk/updates/null",
 "label": "general",
 "label_zh": "资讯",
-"score": 0.61,
-"why": "行业动态｜命中 hmrc｜UK",
-"site_name": "HMRC 官方",
-"sites": [
-"uk"
-],
-"intent": "",
-"repeat": false,
-"heat": 0.67,
-"participants": 1
-},
-{
-"title": "跨国补充税与国内补充税",
-"url": "https://www.gov.uk/hmrc-internal-manuals/multinational-top-up-tax-and-domestic-top-up-tax",
-"label": "general",
-"label_zh": "资讯",
-"score": 0.98,
-"why": "行业动态｜命中 tax｜UK",
-"site_name": "HMRC 官方",
+"score": 0.67,
+"why": "行业动态｜命中 amazon｜UK",
+"site_name": "Amalert UK",
 "sites": [
 "uk"
 ],
 "intent": "",
 "repeat": true,
-"heat": 0.34,
+"heat": 0,
+"participants": 1
+},
+{
+"title": "自 2027 年 1 月 15 日起，“通过亚马逊登录”令牌端点将要求使用 TLS 1.2 或更高版本",
+"url": "https://amalert.co.uk/updates/login-with-amazon-token-endpoint-requires-tls-1-2-or-later-starting-january-15-2027-70ed6199",
+"label": "general",
+"label_zh": "资讯",
+"score": 0.67,
+"why": "行业动态｜命中 amazon｜UK",
+"site_name": "Amalert UK",
+"sites": [
+"uk"
+],
+"intent": "",
+"repeat": true,
+"heat": 0,
+"participants": 1
+}
+],
+"risk": [
+{
+"title": "Zalando平台规则第14版1月1日生效：退货追踪号缺失将停用渠道",
+"url": "https://www.amz123.com/kx/YOg4AS6Y",
+"label": "policy_update",
+"label_zh": "政策",
+"score": 0.93,
+"why": "产品/listing 相关变化，关注运营调整",
+"site_name": "AMZ123",
+"sites": [],
+"intent": "风险",
+"repeat": false,
+"heat": 1.0,
 "participants": 1
 },
 {
@@ -139,81 +199,31 @@
 "url": "https://www.ennews.com/news-152365.html",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.93,
+"score": 0.9,
 "why": "税务/关税变动，影响成本核算",
 "site_name": "亿恩网",
 "sites": [
 "us"
 ],
 "intent": "风险",
-"repeat": true,
-"heat": 1.78,
-"participants": 2
+"repeat": false,
+"heat": 0.4,
+"participants": 1
 },
 {
-"title": "欧盟委员会实施条例（EU）2026/2646——若干修订和废止的条例（关税公告第14号）",
-"url": "https://www.gov.uk/guidance/commission-implementing-regulation-eu-20262646-various-amended-and-repealed-regulations-tariff-notice-14",
+"title": "海南自贸港跨境金融法规公布 共28条",
+"url": "https://www.amz123.com/kx/689K6qEW",
 "label": "policy_update",
 "label_zh": "政策",
-"score": 0.88,
-"why": "税务/关税变动，影响成本核算",
-"site_name": "HMRC 官方",
-"sites": [
-"uk"
-],
-"intent": "风险",
-"repeat": true,
-"heat": 0.38,
-"participants": 1
-},
-{
-"title": "eBay：大方广物流美国仓自2027年3月起不再列入认证对接仓",
-"url": "https://www.amz123.com/kx/hPJkOAu1",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.85,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": true,
-"heat": 0.5,
-"participants": 1
-},
-{
-"title": "欧洲FBA头程成本怎么算？海运涨价后，单件物流成本增加多少？",
-"url": "https://www.cifnews.com/article/190964",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.83,
-"why": "费用调整，直接影响利润率",
-"site_name": "雨果跨境",
-"sites": [
-"eu"
-],
-"intent": "风险",
-"repeat": true,
-"heat": 0.5,
-"participants": 1
-},
-{
-"title": "亚马逊集中开展P-4账户审核，部分老店账号销售受限",
-"url": "https://www.amz123.com/kx/IHCgyzzK",
-"label": "seller_action",
-"label_zh": "行动",
-"score": 0.79,
-"why": "账号安全类信号，涉及封号/申诉风险",
+"score": 0.73,
+"why": "平台或监管政策变动，需评估运营影响",
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
-"repeat": true,
-"heat": 0.5,
+"repeat": false,
+"heat": 1.0,
 "participants": 1
-}
-],
-"risk": [
+},
 {
 "title": "美国清关再调整！2027年5月6日起不合规申报将被拒收",
 "url": "https://www.cifnews.com/article/190988",
@@ -226,8 +236,8 @@
 "us"
 ],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
+"repeat": true,
+"heat": 0.51,
 "participants": 1
 },
 {
@@ -240,57 +250,9 @@
 "site_name": "AMZ123",
 "sites": [],
 "intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "美国对进口精炼铜加征15%关税",
-"url": "https://www.amz123.com/kx/gGYnTbJu",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.73,
-"why": "税务/关税变动，影响成本核算",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "美国九家物流零售企业计划裁员共1747人，配送网络加快整合",
-"url": "https://www.amz123.com/kx/0aleIKWX",
-"label": "fee_logistics",
-"label_zh": "费用/物流",
-"score": 0.73,
-"why": "FBA/物流动态，影响补货和时效",
-"site_name": "AMZ123",
-"sites": [
-"us"
-],
-"intent": "风险",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "美国将从1月1日起对精炼铜征收15%关税",
-"url": "https://www.ennews.com/news-152365.html",
-"label": "policy_update",
-"label_zh": "政策",
-"score": 0.93,
-"why": "税务/关税变动，影响成本核算",
-"site_name": "亿恩网",
-"sites": [
-"us"
-],
-"intent": "风险",
 "repeat": true,
-"heat": 1.78,
-"participants": 2
+"heat": 0.51,
+"participants": 1
 }
 ],
 "opportunity": [
@@ -304,52 +266,12 @@
 "site_name": "AMZ123 政策",
 "sites": [],
 "intent": "机会",
-"repeat": false,
-"heat": 1.0,
-"participants": 1
-},
-{
-"title": "被诉美国发明专利侵权？亚马逊不侵权报告申诉指南",
-"url": "https://www.cifnews.com/article/190969",
-"label": "platform_trend",
-"label_zh": "平台趋势",
-"score": 0.79,
-"why": "账号安全类信号，涉及封号/申诉风险",
-"site_name": "雨果跨境",
-"sites": [
-"us"
-],
-"intent": "机会",
 "repeat": true,
-"heat": 0.5,
+"heat": 0.51,
 "participants": 1
 }
 ],
 "policy": [
-{
-"title": "欧盟 ViDA 数字时代增值税生效：平台视同供应商范围扩大",
-"effective_date": "2027-01-01",
-"kind": "milestone",
-"platforms": [
-"Amazon EU"
-],
-"impact_level": "high",
-"description": "欧盟指令(EU) 2025/516（ViDA）自 2027-01-01 适用：非欧盟卖家经平台/电子接口向更多类型买家（含非应税法人）供货时，平台成为视同供应商承担增值税义务。核对平台代扣代缴口径与自身申报边界，避免重复缴税。",
-"source_ref": "Council Directive (EU) 2025/516; EC Explanatory Notes on VAT e-commerce rules (July 2026)",
-"days_until": 0
-},
-{
-"title": "英国 VAT 远程销售修订条例生效（SI 2026/1204）",
-"effective_date": "2027-01-01",
-"kind": "milestone",
-"platforms": [
-"Amazon UK"
-],
-"impact_level": "medium",
-"description": "The Value Added Tax (Distance Selling) (Amendments) Regulations 2026 自 2027-01-01 生效，适用于该日起开始的申报期。远程销售 VAT 记录/申报口径调整，英国站卖家需与税务代理确认申报模板。",
-"source_ref": "legislation.gov.uk SI 2026/1204",
-"days_until": 0
-},
 {
 "title": "2027 春节供应链窗口开启（工厂陆续停产+海运抢舱）",
 "effective_date": "2027-01-09",
@@ -363,7 +285,7 @@
 "impact_level": "high",
 "description": "正月初一为 2027-02-06（官方假期 2/5-2/13，比 2026 年提前 11 天）。工厂 1 月中旬起减产停产（多数 2/4 前停工），2/20-3/6 复工爬坡，全程 6-8 周供给扰动。海运最后离港窗口约 12 月底-1 月上旬；节前补货只剩空运/快船或第三方海外仓。",
 "source_ref": "Supply Chain Dive 2026-12-07; Loadstar(Seko); chwang.com",
-"days_until": 8
+"days_until": 7
 }
 ],
 "policy_candidates": []
